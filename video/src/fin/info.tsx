@@ -9,7 +9,7 @@ import {fitT, wrap} from './props';
 // ---------- обёртка кадра: камера + вход + виньетка + зерно ----------
 export type Enter = 'cut' | 'fade' | 'whip' | 'whipL' | 'zoom' | 'drop' | 'iris';
 // scr: наезд камеры в экран переговорной/студии (сначала ведущая у экрана, затем схема на весь кадр). over — слой поверх, без наезда.
-const SCR = {meeting: {cx: 1140, cy: 440, Z: 1.708}, news: {cx: 960, cy: 400, Z: 1.633}} as const;
+const SCR = {meeting: {cx: 1140, cy: 440, Z: 1.708}, news: {cx: 960, cy: 366, Z: 1.633} // cy подобран так, чтобы бегущая строка уходила за кадр целиком, а не обрезалась пополам} as const;
 const ScreenZoom: React.FC<{kind: keyof typeof SCR; children: React.ReactNode; shake?: number[]}> = ({kind, children, shake = []}) => {
   const f = useCurrentFrame(); const {dur} = useShot(); const S = SCR[kind];
   const a = dur < 60 ? 8 : Math.min(36, Math.max(14, Math.round(dur * 0.2)));

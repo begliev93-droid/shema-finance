@@ -1,11 +1,14 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {P, OUT, SW} from './pal';
+import {P} from './pal';
 import {hash} from '../lib/util';
 import {useMouth} from '../lib/ctx';
+import {ItemDraw} from './items';
+export {ItemDraw};
 
-// Современные персонажи-марионетки для «Схемы».
-// Конечности — капсулы с обводкой в 2 прохода. «Жизнь» (моргание, покачивание) — от хэша ИМЕНИ, не от x.
+// Персонажи v2 «Схемы»: взрослые пропорции (голова ≈ 1/7 роста), суставы (локти, колени), кисти и обувь,
+// двухтоновые тени на одежде, тонкая обводка тоном темнее (2 прохода: сначала контур, потом заливка).
+// «Жизнь» (моргание, наклон головы) — от хэша ИМЕНИ, не от x.
 export type Hair = 'short' | 'slick' | 'bald' | 'side' | 'bob' | 'long' | 'bun' | 'curly' | 'ponytail' | 'buzz' | 'wavy';
 export type Top = 'suit' | 'blazer' | 'hoodie' | 'cardigan' | 'sweater' | 'shirt' | 'dress' | 'coat' | 'uniform' | 'tshirt';
 export type HPose = 'stand' | 'walk' | 'run' | 'talk' | 'point' | 'think' | 'phone' | 'hold' | 'cross' | 'shrug' | 'facepalm' | 'armsUp' | 'count' | 'present' | 'sit' | 'mic' | 'wave' | 'handsUp' | 'reach' | 'slump';
@@ -21,43 +24,63 @@ export type HumanProps = {
   gaze?: number; gazeY?: number; speed?: number; item?: Item; item2?: Item; sweat?: boolean; rot?: number; opacity?: number; shadow?: boolean; still?: boolean;
 };
 
-const Cap: React.FC<{a: number[]; b: number[]; w: number; c: string}> = ({a, b, w, c}) => (
-  <g>
-    <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={OUT} strokeWidth={w + SW * 2} strokeLinecap="round" />
-    <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={c} strokeWidth={w} strokeLinecap="round" />
-  </g>
-);
-const end = (x: number, y: number, a: number, L: number) => [x + Math.sin((a * Math.PI) / 180) * L, y + Math.cos((a * Math.PI) / 180) * L];
+// ---------- цвет ----------
+const INK = '#1A1C26';
+const hex = (c: string) => { const m = /^#([0-9a-f]{6})$/i.exec(c); const n = m ? parseInt(m[1], 16) : 0x808080; return [n >> 16, (n >> 8) & 255, n & 255]; };
+const mix = (a: string, b: string, k: number) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+const line = (c: string) => mix(c, INK, 0.55); // контур — тон темнее
+const dark = (c: string, k = 0.22) => mix(c, INK, k); // тень
+const lite = (c: string, k = 0.18) => mix(c, '#FFFFFF', k);
+const LW = 2.6; // толщина контура
+
+// ---------- геометрия ----------
+const rad = (d: number) => (d * Math.PI) / 180;
+const end = (x: number, y: number, a: number, L: number): [number, number] => [x + Math.sin(rad(a)) * L, y + Math.cos(rad(a)) * L];
+type Pt = [number, number];
+// сужающийся сегмент: трапеция + круги на концах
+const segShapes = (a: Pt, b: Pt, w1: number, w2: number, key: string, fill: string, stroke?: string, sw = 0) => {
+  const dx = b[0] - a[0], dy = b[1] - a[1]; const L = Math.hypot(dx, dy) || 1; const nx = -dy / L, ny = dx / L;
+  const pts = `${a[0] + nx * w1 / 2},${a[1] + ny * w1 / 2} ${b[0] + nx * w2 / 2},${b[1] + ny * w2 / 2} ${b[0] - nx * w2 / 2},${b[1] - ny * w2 / 2} ${a[0] - nx * w1 / 2},${a[1] - ny * w1 / 2}`;
+  const st = stroke ? {stroke, strokeWidth: sw} : {};
+  return [<polygon key={key + 'p'} points={pts} fill={fill} {...st} strokeLinejoin="round" />, <circle key={key + 'a'} cx={a[0]} cy={a[1]} r={w1 / 2} fill={fill} {...st} />, <circle key={key + 'b'} cx={b[0]} cy={b[1]} r={w2 / 2} fill={fill} {...st} />];
+};
+// конечность из нескольких сегментов: проход 1 — контур, проход 2 — заливка
+const Limb: React.FC<{segs: [Pt, Pt, number, number, string][]}> = ({segs}) => <g>
+  {segs.map(([a, b, w1, w2, c], i) => segShapes(a, b, w1, w2, 'o' + i, line(c), line(c), LW * 2))}
+  {segs.map(([a, b, w1, w2, c], i) => segShapes(a, b, w1, w2, 'f' + i, c))}
+</g>;
 
 function angles(pose: HPose, t: number, h: number, speed: number) {
-  const idle = Math.sin(t * 0.05 + h * 10) * 3;
-  let lf = 4, lb = -4, af = 10 + idle, ab = -8 - idle, ef = 8, eb = 8, tilt = 0, bob = 0, sit = false;
+  const idle = Math.sin(t * 0.05 + h * 10) * 2.5;
+  let lf = 3, lb = -3, kf = 3, kb = 3, af = 8 + idle, ab = -6 - idle, ef = 10, eb = 8, tilt = 0, bob = 0, sit = false;
   const g = Math.sin(t * 0.13 + h * 7);
   switch (pose) {
     case 'walk': case 'run': {
-      const run = pose === 'run'; const ph = t * (run ? 0.4 : 0.22) * speed + h * 6; const s = Math.sin(ph); const A = run ? 40 : 22;
-      lf = s * A; lb = -s * A; af = -s * (run ? 50 : 20); ab = s * (run ? 50 : 20); ef = run ? 70 : 15; eb = run ? 70 : 15;
-      tilt = run ? 10 : 2; bob = -(1 - Math.cos(ph * 2)) * (run ? 6 : 3); break;
+      const run = pose === 'run'; const ph = t * (run ? 0.38 : 0.2) * speed + h * 6; const s = Math.sin(ph), c = Math.cos(ph); const A = run ? 38 : 24;
+      lf = s * A; lb = -s * A;
+      kf = 4 + Math.max(0, c) * (run ? 85 : 42); kb = 4 + Math.max(0, -c) * (run ? 85 : 42);
+      af = -s * (run ? 45 : 22); ab = s * (run ? 45 : 22); ef = run ? 85 : 18 + Math.max(0, -s) * 12; eb = run ? 85 : 18 + Math.max(0, s) * 12;
+      tilt = run ? 9 : 2; bob = -Math.abs(Math.cos(ph)) * (run ? 10 : 5) + (run ? 5 : 2.5); break;
     }
-    case 'talk': af = 40 + g * 14; ef = 55 + g * 10; ab = -6; break;
-    case 'point': af = 92; ef = 0; break;
-    case 'think': af = 30; ef = 125; ab = 20; eb = 70; break;
-    case 'phone': af = 25; ef = 135; break;
-    case 'hold': af = 32; ef = 78; ab = 30; eb = 80; break;
-    case 'cross': af = 22; ef = 105; ab = 24; eb = 100; break;
-    case 'shrug': af = 45; ef = 85; ab = -45; eb = -85; break;
-    case 'facepalm': af = 12; ef = 158; ab = -6; tilt = 5; break;
-    case 'armsUp': af = 150 + g * 8; ab = -150 - g * 8; ef = 10; eb = -10; bob = -Math.abs(Math.sin(t * 0.22)) * 10; break;
-    case 'count': af = 52; ef = 42; ab = 48; eb = 46; break;
-    case 'present': af = 70; ef = -15; break;
-    case 'sit': lf = 85; lb = 88; af = 35; ef = 40; ab = 30; eb = 45; sit = true; break;
-    case 'mic': af = 28; ef = 128; ab = -40 - g * 10; eb = -30; break;
-    case 'wave': af = 155 + Math.sin(t * 0.4) * 18; ef = 10; break;
-    case 'handsUp': af = 165; ab = -165; ef = 20; eb = -20; break;
-    case 'reach': af = 80; ef = 10; ab = 70; eb = 10; tilt = 6; break;
-    case 'slump': af = 4; ab = -4; tilt = 9; bob = 6; break;
+    case 'talk': af = 32 + g * 12; ef = 62 + g * 10; ab = -4; eb = 14; break;
+    case 'point': af = 88; ef = 4; break;
+    case 'think': af = 22; ef = 140; ab = 18; eb = 78; break;
+    case 'phone': af = 20; ef = 140; break;
+    case 'hold': af = 26; ef = 72; ab = 24; eb = 74; break;
+    case 'cross': af = 18; ef = 108; ab = 20; eb = 104; break;
+    case 'shrug': af = 40; ef = 88; ab = -40; eb = -88; break;
+    case 'facepalm': af = 8; ef = 160; ab = -4; tilt = 4; break;
+    case 'armsUp': af = 158 + g * 6; ab = -158 - g * 6; ef = 12; eb = -12; bob = -Math.abs(Math.sin(t * 0.2)) * 8; break;
+    case 'count': af = 48; ef = 48; ab = 44; eb = 50; break;
+    case 'present': af = 66; ef = -10; break;
+    case 'sit': lf = 88; lb = 84; kf = 88; kb = 84; af = 30; ef = 46; ab = 26; eb = 50; sit = true; break;
+    case 'mic': af = 22; ef = 132; ab = -32 - g * 8; eb = -28; break;
+    case 'wave': af = 160 + Math.sin(t * 0.35) * 14; ef = 14; break;
+    case 'handsUp': af = 168; ab = -168; ef = 16; eb = -16; break;
+    case 'reach': af = 78; ef = 8; ab = 68; eb = 10; tilt = 6; break;
+    case 'slump': af = 2; ab = -2; tilt = 8; bob = 4; kf = 8; kb = 8; break;
   }
-  return {lf, lb, af, ab, ef, eb, tilt, bob, sit};
+  return {lf, lb, kf, kb, af, ab, ef, eb, tilt, bob, sit};
 }
 
 export const Human: React.FC<HumanProps> = (p) => {
@@ -69,231 +92,242 @@ export const Human: React.FC<HumanProps> = (p) => {
   const pose = p.pose ?? 'stand';
   const a = angles(pose, frame, h, p.speed ?? 1);
   const skin = L.skin ?? P.skin2;
-  const bw = 112 * (L.wide ?? 1);
-  const leg = 150, torso = 158, arm1 = 72, arm2 = 66, limb = 26;
-  const hipY = -leg + (a.sit ? leg * 0.82 : 0); const shY = hipY - torso + 18; const headY = shY - 62;
+  const W = L.wide ?? 1; const bw = 94 * W;
+  const TH = 100, SH = 96, UA = 80, FA = 72;
+  const hipY = a.sit ? -SH - 8 : -(TH + SH + 6);
+  const shY = hipY - 150; const headY = shY - 44; const HS = 1.3;
   const tilt = a.tilt + (old ? 5 : 0);
   const per = 100 + Math.floor(h * 80); const ph = (frame + Math.floor(h * 300)) % per;
-  const blink = (!p.still && ph < 4) || p.expr === 'cry' && ph < 2;
+  const blink = !p.still && ph < 4;
   const open = p.talk ? Math.min(1, mouth * 1.7) : 0;
   const ex = p.expr ?? 'neutral';
-  const sleeve = L.top === 'tshirt' ? skin : L.topC;
+  const tee = L.top === 'tshirt';
+  const sleeve = L.topC; const sleeveBack = dark(L.topC, 0.14);
   const pants = L.pants ?? P.char; const shoes = L.shoes ?? '#1B1E26';
   const skirt = L.top === 'dress' ? (L.skirt ?? L.topC) : L.skirt;
-  const legC = skirt ? (L.pants ?? skin) : pants;
-  const shX = bw * 0.34;
-  const armP = (ang: number, el: number, sx: number) => { const e1 = end(sx, shY + 10, ang, arm1); const e2 = end(e1[0], e1[1], ang + el, arm2); return {e1, e2}; };
-  const AF = armP(a.af, a.ef, shX * 0.85); const AB = armP(a.ab, a.eb, -shX * 0.85);
-  const ft = (ang: number) => end(0, hipY, ang, leg);
-  const LF = ft(a.lf), LB = ft(a.lb);
+  const legC = skirt ? (L.pants && L.pants !== skin ? L.pants : skin) : pants;
+  const shX = bw * 0.47;
+  // руки
+  const arm = (ang: number, el: number, sx: number) => { const s0: Pt = [sx, shY + 14]; const e1 = end(s0[0], s0[1], ang, UA); const e2 = end(e1[0], e1[1], ang + el, FA); return {s0, e1, e2, dir: ang + el}; };
+  const AF = arm(a.af, a.ef, shX * 0.78); const AB = arm(a.ab, a.eb, -shX * 0.78);
+  // ноги: бедро вперёд, голень назад (колено)
+  const leg = (ang: number, knee: number, hx: number) => { const h0: Pt = [hx, hipY]; const k = end(h0[0], h0[1], ang, TH); const an = end(k[0], k[1], ang - knee, SH); return {h0, k, an, sh: ang - knee}; };
+  const LF = leg(a.lf, a.kf, 9), LB = leg(a.lb, a.kb, -9);
   const gid = 'sh' + Math.floor(h * 1e9);
-  const torsoPath = `M ${-bw * 0.38} ${shY + 4} Q ${-bw * 0.42} ${shY - 12} ${-bw * 0.2} ${shY - 14} L ${bw * 0.2} ${shY - 14} Q ${bw * 0.42} ${shY - 12} ${bw * 0.38} ${shY + 4} L ${bw * 0.44} ${hipY + 14} Q 0 ${hipY + 24} ${-bw * 0.44} ${hipY + 14} Z`;
   const coatLong = L.top === 'coat';
+  const torso = `M ${-12} ${shY - 8} L ${12} ${shY - 8} C ${bw * 0.34} ${shY - 6} ${bw * 0.48} ${shY} ${bw * 0.49} ${shY + 22} C ${bw * 0.48} ${shY + 60} ${bw * 0.37} ${shY + 90} ${bw * 0.38} ${shY + 112} L ${bw * 0.4} ${hipY + 8} L ${-bw * 0.4} ${hipY + 8} L ${-bw * 0.38} ${shY + 112} C ${-bw * 0.37} ${shY + 90} ${-bw * 0.48} ${shY + 60} ${-bw * 0.49} ${shY + 22} C ${-bw * 0.48} ${shY} ${-bw * 0.34} ${shY - 6} ${-12} ${shY - 8} Z`;
+  const armSeg = (A: typeof AF, back: boolean): [Pt, Pt, number, number, string][] => {
+    const c = back ? sleeveBack : sleeve; const fore = tee ? (back ? dark(skin, 0.1) : skin) : c;
+    return [[A.s0, A.e1, 21, 17, c], [A.e1, A.e2, 17, 13, fore]];
+  };
+  const legSeg = (G: typeof LF, back: boolean): [Pt, Pt, number, number, string][] => {
+    const c = back ? dark(legC, 0.12) : legC; return [[G.h0, G.k, 30, 23, c], [G.k, G.an, 23, 16, c]];
+  };
   return (
     <g transform={`translate(${p.x},${p.y + a.bob * sc}) scale(${sc * (p.facing ?? 1)},${sc}) rotate(${p.rot ?? 0})`} opacity={p.opacity ?? 1}>
       <defs>
-        <linearGradient id={gid} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#000" stopOpacity={0.22} /><stop offset="0.55" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#fff" stopOpacity={0.08} /></linearGradient>
+        <linearGradient id={gid} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#000" stopOpacity={0.2} /><stop offset="0.45" stopColor="#000" stopOpacity={0.04} /><stop offset="1" stopColor="#fff" stopOpacity={0.07} /></linearGradient>
       </defs>
-      {p.shadow !== false && <ellipse cx={0} cy={4} rx={bw * 0.65} ry={13} fill="rgba(10,12,20,0.22)" />}
+      {p.shadow !== false && <ellipse cx={0} cy={3} rx={bw * 0.62} ry={9} fill="rgba(10,12,20,0.22)" />}
       <g transform={`rotate(${tilt * 0.3},0,${hipY})`}>
         {/* задняя рука */}
-        <Cap a={[-shX * 0.85, shY + 10]} b={AB.e1} w={limb} c={sleeve} />
-        <Cap a={AB.e1} b={AB.e2} w={limb - 2} c={sleeve} />
-        <circle cx={AB.e2[0]} cy={AB.e2[1]} r={13} fill={skin} stroke={OUT} strokeWidth={SW} />
-        {p.item2 && <ItemDraw kind={p.item2} x={AB.e2[0]} y={AB.e2[1]} />}
-        {/* ноги */}
-        <Cap a={[-12, hipY]} b={[-12 + LB[0], LB[1]]} w={limb + 4} c={legC} />
-        <Cap a={[12, hipY]} b={[12 + LF[0], LF[1]]} w={limb + 4} c={legC} />
-        <Shoe x={-12 + LB[0]} y={LB[1]} c={shoes} />
-        <Shoe x={12 + LF[0]} y={LF[1]} c={shoes} />
+        <Limb segs={armSeg(AB, true)} />
+        <Hand x={AB.e2[0]} y={AB.e2[1]} dir={AB.dir} skin={dark(skin, 0.08)} />
+        {p.item2 && <g transform={`translate(${AB.e2[0]},${AB.e2[1]}) scale(0.78)`}><ItemDraw kind={p.item2} x={0} y={0} /></g>}
+        {/* задняя нога */}
+        <Limb segs={legSeg(LB, true)} />
+        <Shoe x={LB.an[0]} y={LB.an[1]} c={dark(shoes, 0.1)} rot={a.sit ? 0 : LB.sh * 0.35} />
+        {/* таз */}
+        <path d={`M ${-bw * 0.4} ${hipY - 16} L ${bw * 0.4} ${hipY - 16} L ${bw * 0.38} ${hipY + 18} Q 0 ${hipY + 26} ${-bw * 0.38} ${hipY + 18} Z`} fill={skirt ? skirt : pants} stroke={line(skirt ?? pants)} strokeWidth={LW} />
+        {/* передняя нога */}
+        <Limb segs={legSeg(LF, false)} />
+        <Shoe x={LF.an[0]} y={LF.an[1]} c={shoes} rot={a.sit ? 0 : LF.sh * 0.35} />
         <g transform={`rotate(${tilt},0,${hipY})`}>
-          {/* юбка / полы пальто */}
-          {skirt && <path d={`M ${-bw * 0.42} ${hipY - 8} L ${bw * 0.42} ${hipY - 8} L ${bw * 0.58} ${hipY + 92} Q 0 ${hipY + 104} ${-bw * 0.58} ${hipY + 92} Z`} fill={skirt} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />}
-          {coatLong && <path d={`M ${-bw * 0.46} ${hipY - 10} L ${bw * 0.46} ${hipY - 10} L ${bw * 0.54} ${hipY + 70} L ${-bw * 0.54} ${hipY + 70} Z`} fill={L.topC} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />}
-          {/* капюшон за шеей */}
-          {L.top === 'hoodie' && <path d={`M ${-bw * 0.3} ${shY - 6} Q 0 ${shY - 46} ${bw * 0.3} ${shY - 6} Z`} fill={L.topC} stroke={OUT} strokeWidth={SW} />}
+          {skirt && <path d={`M ${-bw * 0.42} ${hipY - 12} L ${bw * 0.42} ${hipY - 12} L ${bw * 0.56} ${hipY + (a.sit ? 40 : 96)} Q 0 ${hipY + (a.sit ? 50 : 104)} ${-bw * 0.56} ${hipY + (a.sit ? 40 : 96)} Z`} fill={skirt} stroke={line(skirt)} strokeWidth={LW} strokeLinejoin="round" />}
+          {skirt && <path d={`M ${-bw * 0.1} ${hipY} L ${-bw * 0.16} ${hipY + 90} M ${bw * 0.18} ${hipY} L ${bw * 0.26} ${hipY + 86}`} stroke={dark(skirt, 0.2)} strokeWidth={2.5} opacity={0.6} />}
+          {coatLong && <path d={`M ${-bw * 0.44} ${hipY - 10} L ${bw * 0.44} ${hipY - 10} L ${bw * 0.5} ${hipY + 84} L ${-bw * 0.5} ${hipY + 84} Z`} fill={L.topC} stroke={line(L.topC)} strokeWidth={LW} strokeLinejoin="round" />}
+          {coatLong && <path d={`M ${bw * 0.05} ${hipY - 10} L ${bw * 0.08} ${hipY + 84}`} stroke={line(L.topC)} strokeWidth={2} />}
+          {L.top === 'hoodie' && <path d={`M ${-bw * 0.3} ${shY + 2} Q 0 ${shY - 30} ${bw * 0.3} ${shY + 2} Z`} fill={dark(L.topC, 0.15)} stroke={line(L.topC)} strokeWidth={LW} />}
           {/* шея */}
-          <rect x={-11} y={shY - 30} width={22} height={34} fill={skin} stroke={OUT} strokeWidth={SW} />
+          <rect x={-10} y={shY - 20} width={20} height={24} fill={skin} stroke={line(skin)} strokeWidth={LW} />
+          <rect x={-10} y={shY - 16} width={20} height={8} fill={dark(skin, 0.16)} />
           {/* торс */}
-          <path d={torsoPath} fill={L.topC} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
-          <TopDetail L={L} bw={bw} shY={shY} hipY={hipY} />
-          <path d={torsoPath} fill={`url(#${gid})`} />
+          <path d={torso} fill={L.topC} stroke={line(L.topC)} strokeWidth={LW} strokeLinejoin="round" />
+          <TopDetail L={L} bw={bw} shY={shY} hipY={hipY} skin={skin} />
+          <path d={torso} fill={`url(#${gid})`} />
+          {/* складки у подмышек */}
+          <path d={`M ${-bw * 0.42} ${shY + 40} q 8 10 4 22 M ${bw * 0.42} ${shY + 40} q -8 10 -4 22`} stroke={dark(L.topC, 0.3)} strokeWidth={2} fill="none" opacity={0.6} />
           {/* голова */}
-          <g transform={`translate(0,${headY}) rotate(${p.still ? 0 : Math.sin(frame * 0.04 + h * 20) * 2.5 + (ex === 'sad' || pose === 'slump' ? 7 : 0)})`}>
-            <Head L={L} skin={skin} blink={blink} ex={ex} open={open} gx={(p.gaze ?? 0) * 5} gy={(p.gazeY ?? 0) * 4} old={old} frame={frame} />
-            {p.sweat && <path d="M 50 -30 q 8 14 0 20 q -8 -6 0 -20 z" fill={P.ice} stroke={OUT} strokeWidth={3} transform={`translate(0,${(frame % 30) * 0.7})`} />}
+          <g transform={`translate(0,${headY}) scale(${HS}) rotate(${p.still ? 0 : Math.sin(frame * 0.04 + h * 20) * 2 + (ex === 'sad' || pose === 'slump' ? 8 : 0)})`}>
+            <Head L={L} skin={skin} blink={blink} ex={ex} open={open} gx={(p.gaze ?? 0) * 1.6} gy={(p.gazeY ?? 0) * 1.2} old={old} frame={frame} />
+            {p.sweat && <path d="M 26 -18 q 4 7 0 10 q -4 -3 0 -10 z" fill={P.ice} stroke={line(P.ice)} strokeWidth={1.5} transform={`translate(0,${(frame % 30) * 0.4})`} />}
           </g>
         </g>
         {/* передняя рука */}
-        <Cap a={[shX * 0.85, shY + 10]} b={AF.e1} w={limb} c={sleeve} />
-        <Cap a={AF.e1} b={AF.e2} w={limb - 2} c={sleeve} />
-        {p.item && <ItemDraw kind={p.item} x={AF.e2[0]} y={AF.e2[1]} />}
-        <circle cx={AF.e2[0]} cy={AF.e2[1]} r={13} fill={skin} stroke={OUT} strokeWidth={SW} />
+        <Limb segs={armSeg(AF, false)} />
+        {p.item && <g transform={`translate(${AF.e2[0]},${AF.e2[1]}) scale(0.78)`}><ItemDraw kind={p.item} x={0} y={0} /></g>}
+        <Hand x={AF.e2[0]} y={AF.e2[1]} dir={AF.dir} skin={skin} />
       </g>
     </g>
   );
 };
 
-const Shoe: React.FC<{x: number; y: number; c: string}> = ({x, y, c}) => (
-  <path transform={`translate(${x},${y})`} d="M -16 -12 L 10 -12 Q 30 -9 30 4 L -16 4 Z" fill={c} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+// кисть: ладонь + большой палец, ориентирована по направлению предплечья
+const Hand: React.FC<{x: number; y: number; dir: number; skin: string}> = ({x, y, dir, skin}) => (
+  <g transform={`translate(${x},${y}) rotate(${-dir})`}>
+    <path d="M -7 -2 Q -9 10 -6 17 Q -1 22 4 18 Q 8 12 7 -2 Z" fill={skin} stroke={line(skin)} strokeWidth={2.2} strokeLinejoin="round" />
+    <path d="M 6 2 Q 13 6 11 12 Q 8 13 5 9" fill={skin} stroke={line(skin)} strokeWidth={2.2} strokeLinejoin="round" />
+    <path d="M -3 12 L -3 17 M 1 12 L 1 18" stroke={line(skin)} strokeWidth={1.2} opacity={0.6} />
+  </g>
+);
+const Shoe: React.FC<{x: number; y: number; c: string; rot?: number}> = ({x, y, c, rot = 0}) => (
+  <g transform={`translate(${x},${y}) rotate(${-rot})`}>
+    <path d="M -9 -8 Q -2 -12 8 -9 Q 26 -6 28 2 L 28 6 L -11 6 Q -12 -2 -9 -8 Z" fill={c} stroke={line(c)} strokeWidth={LW} strokeLinejoin="round" />
+    <path d="M -11 4 L 28 4" stroke={lite(c, 0.3)} strokeWidth={2.5} />
+  </g>
 );
 
-const TopDetail: React.FC<{L: HLook; bw: number; shY: number; hipY: number}> = ({L, bw, shY, hipY}) => {
-  const t2 = L.top2 ?? P.white; const yT = shY - 12;
+const TopDetail: React.FC<{L: HLook; bw: number; shY: number; hipY: number; skin: string}> = ({L, bw, shY, hipY, skin}) => {
+  const t2 = L.top2 ?? P.white; const yT = shY - 6; const ln = line(L.topC); const dk = dark(L.topC, 0.25);
   switch (L.top) {
     case 'suit': case 'blazer': return <g>
-      <path d={`M ${-bw * 0.16} ${yT} L 0 ${shY + 62} L ${bw * 0.16} ${yT} Z`} fill={t2} stroke={OUT} strokeWidth={3.5} strokeLinejoin="round" />
-      {L.tie && <path d={`M -7 ${yT + 4} L 7 ${yT + 4} L 10 ${shY + 50} L 0 ${shY + 62} L -10 ${shY + 50} Z`} fill={L.tie} stroke={OUT} strokeWidth={3} strokeLinejoin="round" />}
-      <path d={`M ${-bw * 0.2} ${yT} L ${-bw * 0.04} ${shY + 66} M ${bw * 0.2} ${yT} L ${bw * 0.04} ${shY + 66}`} stroke={OUT} strokeWidth={4} fill="none" />
-      <path d={`M ${-bw * 0.22} ${yT} L ${-bw * 0.3} ${shY + 26} L ${-bw * 0.12} ${shY + 34} M ${bw * 0.22} ${yT} L ${bw * 0.3} ${shY + 26} L ${bw * 0.12} ${shY + 34}`} stroke={OUT} strokeWidth={3} fill="none" opacity={0.7} />
-      <circle cx={bw * 0.02} cy={shY + 86} r={4} fill={OUT} /><circle cx={bw * 0.02} cy={shY + 110} r={4} fill={OUT} />
-      <rect x={bw * 0.18} y={shY + 34} width={18} height={6} rx={2} fill={L.tie ?? P.white} opacity={0.9} />
-      {L.badge && <circle cx={-bw * 0.22} cy={shY + 40} r={9} fill={P.gold} stroke={OUT} strokeWidth={3} />}
+      <path d={`M ${-bw * 0.13} ${yT} L 0 ${shY + 56} L ${bw * 0.13} ${yT} Z`} fill={L.top === 'blazer' && !L.tie ? L.top2 ?? skin : t2} stroke={line(t2)} strokeWidth={2} strokeLinejoin="round" />
+      {L.tie && <path d={`M -5 ${yT + 4} L 5 ${yT + 4} L 7 ${shY + 46} L 0 ${shY + 56} L -7 ${shY + 46} Z`} fill={L.tie} stroke={line(L.tie)} strokeWidth={1.8} strokeLinejoin="round" />}
+      <path d={`M ${-bw * 0.16} ${yT} L ${-bw * 0.27} ${shY + 30} L ${-bw * 0.09} ${shY + 40} L 0 ${shY + 62} M ${bw * 0.16} ${yT} L ${bw * 0.27} ${shY + 30} L ${bw * 0.09} ${shY + 40} L 0 ${shY + 62}`} stroke={ln} strokeWidth={2.2} fill="none" strokeLinejoin="round" />
+      <path d={`M ${-bw * 0.16} ${yT} L ${-bw * 0.27} ${shY + 30} L ${-bw * 0.09} ${shY + 40} L 0 ${shY + 62} L ${-bw * 0.13} ${yT} Z`} fill={dk} opacity={0.5} />
+      <line x1={0} y1={shY + 62} x2={0} y2={hipY + 8} stroke={ln} strokeWidth={1.8} />
+      <circle cx={3} cy={shY + 80} r={2.6} fill={ln} /><circle cx={3} cy={shY + 104} r={2.6} fill={ln} />
+      <path d={`M ${bw * 0.16} ${shY + 34} l 16 0`} stroke={L.tie ?? P.white} strokeWidth={4} />
+      <path d={`M ${-bw * 0.36} ${hipY - 20} l 22 0 M ${bw * 0.14} ${hipY - 20} l 22 0`} stroke={ln} strokeWidth={1.8} opacity={0.7} />
+      {L.badge && <circle cx={-bw * 0.22} cy={shY + 40} r={6} fill={P.gold} stroke={line(P.gold)} strokeWidth={1.5} />}
     </g>;
     case 'hoodie': return <g>
-      <path d={`M -10 ${yT + 6} L -14 ${shY + 50} M 10 ${yT + 6} L 14 ${shY + 50}`} stroke={P.white} strokeWidth={4} strokeLinecap="round" />
-      <path d={`M ${-bw * 0.26} ${hipY - 40} L ${bw * 0.26} ${hipY - 40} L ${bw * 0.2} ${hipY - 4} L ${-bw * 0.2} ${hipY - 4} Z`} fill="none" stroke={OUT} strokeWidth={3.5} opacity={0.7} />
-      {L.top2 && <path d={`M ${-bw * 0.3} ${shY + 40} L ${bw * 0.3} ${shY + 40}`} stroke={L.top2} strokeWidth={10} opacity={0.8} />}
+      <path d={`M -7 ${yT + 6} L -9 ${shY + 44} M 7 ${yT + 6} L 9 ${shY + 44}`} stroke={lite(L.topC, 0.6)} strokeWidth={2.5} strokeLinecap="round" />
+      <path d={`M ${-bw * 0.24} ${hipY - 34} L ${bw * 0.24} ${hipY - 34} L ${bw * 0.2} ${hipY - 2} L ${-bw * 0.2} ${hipY - 2} Z`} fill={dk} opacity={0.35} stroke={ln} strokeWidth={1.8} />
+      <rect x={-bw * 0.4} y={hipY - 4} width={bw * 0.8} height={12} fill={dk} opacity={0.4} />
+      {L.top2 && <path d={`M ${-bw * 0.32} ${shY + 34} L ${bw * 0.32} ${shY + 34}`} stroke={L.top2} strokeWidth={6} opacity={0.85} />}
     </g>;
     case 'cardigan': return <g>
-      <path d={`M ${-bw * 0.14} ${yT} L 0 ${shY + 40} L ${bw * 0.14} ${yT} Z`} fill={t2} stroke={OUT} strokeWidth={3} />
-      <line x1={0} y1={shY + 40} x2={0} y2={hipY + 18} stroke={OUT} strokeWidth={3.5} />
-      {[60, 88, 116].map((d) => <circle key={d} cx={6} cy={shY + d} r={4} fill={P.cream} stroke={OUT} strokeWidth={2} />)}
-      {L.necklace && <path d={`M ${-bw * 0.13} ${yT + 2} Q 0 ${shY + 30} ${bw * 0.13} ${yT + 2}`} fill="none" stroke={L.necklace} strokeWidth={4} />}
+      <path d={`M ${-bw * 0.12} ${yT} L 0 ${shY + 40} L ${bw * 0.12} ${yT} Z`} fill={t2} stroke={line(t2)} strokeWidth={1.8} />
+      <line x1={0} y1={shY + 40} x2={0} y2={hipY + 8} stroke={ln} strokeWidth={2} />
+      {[56, 80, 104].map((d) => <circle key={d} cx={4} cy={shY + d} r={2.6} fill={P.cream} stroke={ln} strokeWidth={1} />)}
+      <rect x={-bw * 0.4} y={hipY - 6} width={bw * 0.8} height={14} fill={dk} opacity={0.35} />
+      {L.necklace && <path d={`M ${-bw * 0.1} ${yT + 2} Q 0 ${shY + 26} ${bw * 0.1} ${yT + 2}`} fill="none" stroke={L.necklace} strokeWidth={2.4} />}
     </g>;
-    case 'sweater': return <g><path d={`M ${-bw * 0.18} ${yT} Q 0 ${yT + 20} ${bw * 0.18} ${yT}`} fill="none" stroke={OUT} strokeWidth={4} />
-      <path d={`M ${-bw * 0.42} ${hipY + 2} L ${bw * 0.42} ${hipY + 2}`} stroke={OUT} strokeWidth={3} opacity={0.5} />
-      {L.top2 && <path d={`M ${-bw * 0.36} ${shY + 50} L ${bw * 0.36} ${shY + 50} M ${-bw * 0.37} ${shY + 64} L ${bw * 0.37} ${shY + 64}`} stroke={L.top2} strokeWidth={7} />}</g>;
+    case 'sweater': return <g><path d={`M ${-bw * 0.14} ${yT} Q 0 ${yT + 14} ${bw * 0.14} ${yT}`} fill="none" stroke={ln} strokeWidth={3} />
+      <rect x={-bw * 0.4} y={hipY - 6} width={bw * 0.8} height={14} fill={dk} opacity={0.4} />
+      {L.top2 && <path d={`M ${-bw * 0.44} ${shY + 46} L ${bw * 0.44} ${shY + 46} M ${-bw * 0.43} ${shY + 58} L ${bw * 0.43} ${shY + 58}`} stroke={L.top2} strokeWidth={5} />}</g>;
     case 'shirt': case 'uniform': return <g>
-      <path d={`M ${-bw * 0.18} ${yT - 2} L -2 ${yT + 18} L ${-bw * 0.04} ${yT + 2} Z M ${bw * 0.18} ${yT - 2} L 2 ${yT + 18} L ${bw * 0.04} ${yT + 2} Z`} fill={L.top2 ?? L.topC} stroke={OUT} strokeWidth={3} />
-      <line x1={0} y1={yT + 18} x2={0} y2={hipY + 18} stroke={OUT} strokeWidth={2.5} opacity={0.6} />
-      {L.tie && <path d={`M -6 ${yT + 14} L 6 ${yT + 14} L 9 ${shY + 64} L 0 ${shY + 74} L -9 ${shY + 64} Z`} fill={L.tie} stroke={OUT} strokeWidth={3} />}
-      {L.top === 'uniform' && <g><path d={`M ${-bw * 0.3} ${shY + 30} l 26 0 l 0 22 l -26 0 z`} fill="none" stroke={OUT} strokeWidth={3} /><path d={`M ${bw * 0.18} ${shY + 28} l 10 -6 l 10 6 l -2 14 l -8 6 l -8 -6 z`} fill={P.gold} stroke={OUT} strokeWidth={3} /></g>}
+      <path d={`M ${-bw * 0.15} ${yT - 2} L -2 ${yT + 14} L ${-bw * 0.03} ${yT + 2} Z M ${bw * 0.15} ${yT - 2} L 2 ${yT + 14} L ${bw * 0.03} ${yT + 2} Z`} fill={lite(L.top2 ?? L.topC, 0.1)} stroke={ln} strokeWidth={1.8} />
+      <line x1={0} y1={yT + 14} x2={0} y2={hipY + 8} stroke={ln} strokeWidth={1.6} opacity={0.7} />
+      {[40, 64, 88, 112].map((d) => <circle key={d} cx={0} cy={shY + d} r={1.8} fill={ln} />)}
+      {L.tie && <path d={`M -4 ${yT + 12} L 4 ${yT + 12} L 6 ${shY + 62} L 0 ${shY + 70} L -6 ${shY + 62} Z`} fill={L.tie} stroke={line(L.tie)} strokeWidth={1.6} />}
+      <path d={`M ${-bw * 0.3} ${shY + 28} l 18 0 l 0 16 l -18 0 z`} fill="none" stroke={ln} strokeWidth={1.6} opacity={0.7} />
+      {L.top === 'uniform' && <path d={`M ${bw * 0.16} ${shY + 26} l 7 -4 l 7 4 l -1 10 l -6 4 l -6 -4 z`} fill={P.gold} stroke={line(P.gold)} strokeWidth={1.5} />}
     </g>;
-    case 'dress': return <g><path d={`M ${-bw * 0.16} ${yT} Q 0 ${yT + 26} ${bw * 0.16} ${yT}`} fill="none" stroke={OUT} strokeWidth={4} />
-      <rect x={-bw * 0.42} y={hipY - 20} width={bw * 0.84} height={12} fill={L.top2 ?? P.ink} opacity={0.6} />
-      {L.necklace && <path d={`M ${-bw * 0.15} ${yT + 2} Q 0 ${yT + 30} ${bw * 0.15} ${yT + 2}`} fill="none" stroke={L.necklace} strokeWidth={4} />}</g>;
+    case 'dress': return <g><path d={`M ${-bw * 0.14} ${yT} Q 0 ${yT + 20} ${bw * 0.14} ${yT}`} fill={skin} stroke={ln} strokeWidth={2} />
+      <rect x={-bw * 0.4} y={hipY - 18} width={bw * 0.8} height={8} fill={L.top2 ?? dk} opacity={0.7} />
+      {L.necklace && <path d={`M ${-bw * 0.12} ${yT + 2} Q 0 ${yT + 22} ${bw * 0.12} ${yT + 2}`} fill="none" stroke={L.necklace} strokeWidth={2.4} />}</g>;
     case 'coat': return <g>
-      <path d={`M ${-bw * 0.22} ${yT} L 0 ${shY + 54} L ${bw * 0.22} ${yT} L ${bw * 0.1} ${yT - 6} L 0 ${shY + 26} L ${-bw * 0.1} ${yT - 6} Z`} fill={L.top2 ?? P.white} stroke={OUT} strokeWidth={3} />
-      {L.tie && <path d={`M -5 ${yT + 4} L 5 ${yT + 4} L 7 ${shY + 40} L 0 ${shY + 48} L -7 ${shY + 40} Z`} fill={L.tie} stroke={OUT} strokeWidth={2.5} />}
-      <path d={`M ${-bw * 0.26} ${yT} L ${-bw * 0.34} ${shY + 40} L ${-bw * 0.06} ${shY + 60} M ${bw * 0.26} ${yT} L ${bw * 0.34} ${shY + 40} L ${bw * 0.06} ${shY + 60}`} stroke={OUT} strokeWidth={4} fill="none" />
-      <rect x={-bw * 0.44} y={hipY - 30} width={bw * 0.88} height={12} fill={OUT} opacity={0.35} />
-      {[80, 110].map((d) => <circle key={d} cx={bw * 0.1} cy={shY + d} r={4.5} fill={OUT} />)}
+      <path d={`M ${-bw * 0.17} ${yT} L 0 ${shY + 48} L ${bw * 0.17} ${yT} Z`} fill={L.top2 ?? P.white} stroke={line(L.top2 ?? P.white)} strokeWidth={1.8} />
+      {L.tie && <path d={`M -4 ${yT + 4} L 4 ${yT + 4} L 5 ${shY + 36} L 0 ${shY + 44} L -5 ${shY + 36} Z`} fill={L.tie} stroke={line(L.tie)} strokeWidth={1.5} />}
+      <path d={`M ${-bw * 0.2} ${yT} L ${-bw * 0.32} ${shY + 36} L ${-bw * 0.05} ${shY + 54} M ${bw * 0.2} ${yT} L ${bw * 0.32} ${shY + 36} L ${bw * 0.05} ${shY + 54}`} stroke={ln} strokeWidth={2.4} fill="none" />
+      <rect x={-bw * 0.42} y={hipY - 28} width={bw * 0.84} height={10} fill={dk} />
+      {[76, 104].map((d) => <circle key={d} cx={bw * 0.08} cy={shY + d} r={3} fill={ln} />)}
     </g>;
-    case 'tshirt': return <g><path d={`M ${-bw * 0.16} ${yT} Q 0 ${yT + 18} ${bw * 0.16} ${yT}`} fill="none" stroke={OUT} strokeWidth={4} />
-      {L.top2 && <circle cx={0} cy={shY + 60} r={18} fill={L.top2} stroke={OUT} strokeWidth={3} />}</g>;
+    case 'tshirt': return <g><path d={`M ${-bw * 0.13} ${yT} Q 0 ${yT + 14} ${bw * 0.13} ${yT}`} fill="none" stroke={ln} strokeWidth={2.6} />
+      {L.top2 && <circle cx={2} cy={shY + 54} r={13} fill={L.top2} stroke={line(L.top2)} strokeWidth={1.6} />}</g>;
   }
   return null;
 };
 
 const Head: React.FC<{L: HLook; skin: string; blink: boolean; ex: HExpr; open: number; gx: number; gy: number; old: boolean; frame: number}> = ({L, skin, blink, ex, open, gx, gy, old, frame}) => {
-  const hc = L.hairC ?? '#2B1D14'; const fx = 5; // 3/4-поворот: черты лица смещены вперёд
-  const brow = {neutral: 0, happy: -4, smug: 6, shock: -12, sad: -12, angry: 14, worried: -10, greedy: 4, determined: 10, cry: -14}[ex];
-  const greedy = ex === 'greedy';
+  const hc = L.hairC ?? '#2B1D14'; const hl = line(hc); const sl = line(skin); const fx = 3;
+  const brow = {neutral: 0, happy: -2, smug: 3, shock: -5, sad: -5, angry: 6, worried: -4, greedy: 2, determined: 4, cry: -6}[ex];
+  const face = `M -22 -6 Q -23 -30 1 -30 Q 25 -30 24 -6 Q 24 14 13 24 Q 6 29 1 29 Q -4 29 -11 24 Q -22 14 -22 -6 Z`;
+  const eyeY = -3; const eyes = [-2 + fx, 13 + fx];
+  const S = {fill: hc, stroke: hl, strokeWidth: LW, strokeLinejoin: 'round' as const};
   return <g>
     {/* волосы сзади */}
-    {(L.hair === 'long' || L.hair === 'wavy') && <path d={`M -46 -30 Q -60 40 -40 70 L 40 70 Q 56 40 44 -30 Z`} fill={hc} stroke={OUT} strokeWidth={SW} />}
-    {L.hair === 'bob' && <path d="M -50 -26 Q -58 30 -40 44 L 42 44 Q 58 30 50 -26 Z" fill={hc} stroke={OUT} strokeWidth={SW} />}
-    {L.hair === 'ponytail' && <path d={`M -40 -30 Q -86 ${-10 + Math.sin(frame * 0.1) * 4} -70 40 Q -60 10 -36 -6 Z`} fill={hc} stroke={OUT} strokeWidth={SW} />}
-    {L.hair === 'bun' && <circle cx={-6} cy={-58} r={22} fill={hc} stroke={OUT} strokeWidth={SW} />}
-    {/* уши */}
-    <ellipse cx={-36} cy={2} rx={9} ry={13} fill={skin} stroke={OUT} strokeWidth={SW} />
-    {L.earrings && <circle cx={-36} cy={18} r={5} fill={L.earrings} stroke={OUT} strokeWidth={2} />}
+    {(L.hair === 'long' || L.hair === 'wavy') && <path d={`M -24 -14 Q -34 26 -30 52 Q -10 58 -16 30 Q -16 10 -18 -2 Z M 24 -14 Q 30 10 26 30 Q 24 44 30 50 Q 36 24 26 -14 Z`} {...S} />}
+    {L.hair === 'bob' && <path d="M -26 -14 Q -31 18 -22 26 L 24 26 Q 31 18 26 -14 Z" {...S} />}
+    {L.hair === 'ponytail' && <path d={`M -20 -22 Q -46 ${-8 + Math.sin(frame * 0.1) * 2} -36 30 Q -30 6 -18 -4 Z`} {...S} />}
+    {L.hair === 'bun' && <ellipse cx={-14} cy={-28} rx={11} ry={10} {...S} />}
+    {/* ухо */}
+    <ellipse cx={-19} cy={0} rx={5} ry={8} fill={skin} stroke={sl} strokeWidth={LW} />
+    <path d="M -20 -3 q 3 3 0 6" stroke={sl} strokeWidth={1.4} fill="none" />
+    {L.earrings && <circle cx={-19} cy={10} r={2.6} fill={L.earrings} stroke={line(L.earrings)} strokeWidth={1} />}
     {/* лицо */}
-    <ellipse cx={2} cy={0} rx={40} ry={48} fill={skin} stroke={OUT} strokeWidth={SW} />
-    <ellipse cx={-14} cy={6} rx={22} ry={34} fill="#000" opacity={0.06} />
+    <path d={face} fill={skin} stroke={sl} strokeWidth={LW} />
+    <path d="M -22 -6 Q -22 14 -11 24 Q -4 29 1 29 Q -8 22 -12 6 Q -14 -10 -22 -6 Z" fill={dark(skin, 0.12)} opacity={0.7} />
+    <ellipse cx={19} cy={8} rx={4.5} ry={3} fill={P.coral} opacity={ex === 'happy' || ex === 'greedy' ? 0.22 : 0.1} />
     {/* волосы спереди */}
-    <HairFront kind={L.hair} c={hc} />
-    {old && <g stroke={OUT} strokeWidth={2} fill="none" opacity={0.45}><path d="M 22 4 q 6 4 10 0" /><path d={`M -2 -30 q 10 -4 22 0`} /><path d="M 6 26 q 4 6 0 12" /></g>}
+    <HairFront kind={L.hair} S={S} hc={hc} />
+    {old && <g stroke={sl} strokeWidth={1.3} fill="none" opacity={0.55}><path d="M 9 8 q 2 5 6 7" /><path d="M -4 -18 q 9 -3 18 0" /><path d="M 22 -1 l 3 -1" /></g>}
     {/* брови */}
-    <g stroke={L.hair === 'bald' ? '#8A7A6A' : hc} strokeWidth={5} strokeLinecap="round">
-      <line x1={-12 + fx} y1={-20 - (brow < 0 ? -brow * 0.3 : 0)} x2={2 + fx} y2={-20 + brow * 0.4} />
-      <line x1={14 + fx} y1={-20 + brow * 0.4} x2={28 + fx} y2={-20 - (brow < 0 ? -brow * 0.3 : 0)} />
+    <g stroke={L.hair === 'bald' ? dark(skin, 0.4) : hc} strokeWidth={2.6} strokeLinecap="round" fill="none">
+      <path d={`M ${eyes[0] - 6} ${eyeY - 7 - (brow < 0 ? -brow * 0.5 : 0)} Q ${eyes[0]} ${eyeY - 9 + brow * 0.2} ${eyes[0] + 5} ${eyeY - 7 + brow * 0.5}`} />
+      <path d={`M ${eyes[1] - 4} ${eyeY - 7 + brow * 0.5} Q ${eyes[1] + 1} ${eyeY - 9 + brow * 0.2 - (ex === 'smug' ? 2 : 0)} ${eyes[1] + 6} ${eyeY - 7 - (brow < 0 ? -brow * 0.5 : 0)}`} />
     </g>
     {/* глаза */}
-    {[-5 + fx, 21 + fx].map((x, i) => blink ? <path key={i} d={`M ${x - 8} -6 Q ${x} 0 ${x + 8} -6`} stroke={OUT} strokeWidth={3.5} fill="none" strokeLinecap="round" /> :
+    {eyes.map((x, i) => blink ? <path key={i} d={`M ${x - 4.5} ${eyeY} Q ${x} ${eyeY + 2} ${x + 4.5} ${eyeY}`} stroke={sl} strokeWidth={1.8} fill="none" strokeLinecap="round" /> :
       <g key={i}>
-        <ellipse cx={x} cy={-6} rx={8} ry={ex === 'shock' ? 10 : 8.5} fill={P.white} stroke={OUT} strokeWidth={3} />
-        {greedy ? <text x={x + gx * 0.5} y={-1} textAnchor="middle" fontSize={15} fontWeight={900} fill={P.moneyDark} fontFamily="Arial">$</text> :
-          <circle cx={x + 1.5 + gx} cy={-5 + gy} r={ex === 'shock' ? 3 : 4} fill={OUT} />}
-        {(ex === 'sad' || ex === 'cry' || ex === 'worried') && <line x1={x - 8} y1={-12} x2={x + 8} y2={-13} stroke={skin} strokeWidth={4} />}
+        <ellipse cx={x} cy={eyeY} rx={4.4} ry={ex === 'shock' ? 4.6 : ex === 'happy' ? 2.6 : 3.5} fill={P.white} stroke={sl} strokeWidth={1.4} />
+        <circle cx={x + 1 + gx} cy={eyeY + 0.2 + gy} r={ex === 'shock' ? 1.9 : 2.5} fill={ex === 'greedy' ? '#C98410' : '#3A2A1E'} />
+        <circle cx={x + 1 + gx} cy={eyeY + 0.2 + gy} r={1.1} fill="#0E0A08" />
+        <circle cx={x + 1.8 + gx} cy={eyeY - 0.8 + gy} r={0.7} fill="#fff" />
+        <path d={`M ${x - 4.6} ${eyeY - 1.2} Q ${x} ${eyeY - 4.6} ${x + 4.6} ${eyeY - 1.2}`} stroke={sl} strokeWidth={1.6} fill="none" />
+        {(ex === 'sad' || ex === 'cry' || ex === 'worried' || ex === 'smug' || old) && <path d={`M ${x - 4.6} ${eyeY - 1.6} Q ${x} ${eyeY - 4.8} ${x + 4.6} ${eyeY - 1.6} L ${x + 4.6} ${eyeY - 0.4} Q ${x} ${eyeY - 2.4} ${x - 4.6} ${eyeY - 0.4} Z`} fill={dark(skin, 0.1)} />}
       </g>)}
-    {L.glasses && <g fill="none" stroke={OUT} strokeWidth={3.5}>
-      {L.glasses === 'square' ? <><rect x={-17 + fx} y={-17} width={24} height={20} rx={4} /><rect x={9 + fx} y={-17} width={24} height={20} rx={4} /></> :
-        <><circle cx={-5 + fx} cy={-6} r={12} /><circle cx={21 + fx} cy={-6} r={12} /></>}
-      <line x1={7 + fx} y1={-7} x2={9 + fx} y2={-7} /><line x1={-17 + fx} y1={-8} x2={-34} y2={-4} />
-      {L.glasses === 'chain' && <path d="M -34 -4 Q -50 40 -30 64" stroke={P.gold} strokeWidth={2.5} />}
+    {L.glasses && <g fill="none" stroke={L.glasses === 'chain' ? '#6B5A40' : '#2A2A30'} strokeWidth={1.8}>
+      {L.glasses === 'square' ? <><rect x={eyes[0] - 7} y={eyeY - 6} width={13} height={10} rx={2} /><rect x={eyes[1] - 6} y={eyeY - 6} width={13} height={10} rx={2} /></> :
+        <><circle cx={eyes[0]} cy={eyeY} r={6.5} /><circle cx={eyes[1]} cy={eyeY} r={6.5} /></>}
+      <line x1={eyes[0] + 6} y1={eyeY - 1} x2={eyes[1] - 6} y2={eyeY - 1} /><line x1={eyes[0] - 7} y1={eyeY - 1} x2={-17} y2={-2} />
+      {L.glasses === 'chain' && <path d="M -17 -2 Q -26 24 -14 40" stroke={P.gold} strokeWidth={1.4} />}
     </g>}
     {/* нос */}
-    <path d={`M ${10 + fx} -2 Q ${18 + fx} 12 ${10 + fx} 14`} fill="none" stroke={OUT} strokeWidth={3.5} strokeLinecap="round" />
+    <path d={`M ${7 + fx} ${eyeY + 1} Q ${12 + fx} ${eyeY + 10} ${11 + fx} ${eyeY + 12} Q ${8 + fx} ${eyeY + 13} ${6 + fx} ${eyeY + 11}`} fill="none" stroke={sl} strokeWidth={1.7} strokeLinecap="round" />
     {/* рот */}
-    <Mouth ex={ex} open={open} x={8 + fx} lips={L.lips} />
-    {/* лицевая растительность */}
-    {L.facial === 'mustache' && <path d={`M ${-6 + fx} 20 Q ${8 + fx} 12 ${22 + fx} 20 Q ${8 + fx} 16 ${-6 + fx} 20 Z`} fill={hc} stroke={OUT} strokeWidth={3} />}
-    {L.facial === 'stubble' && <path d="M -30 16 Q 2 56 34 16 Q 30 40 2 48 Q -24 40 -30 16 Z" fill={hc} opacity={0.22} />}
-    {L.facial === 'beard' && <path d="M -36 6 Q -30 62 4 64 Q 38 62 42 6 Q 34 36 26 30 Q 8 24 -12 30 Q -26 36 -36 6 Z" fill={hc} stroke={OUT} strokeWidth={SW} />}
-    {L.facial === 'goatee' && <path d={`M ${0 + fx} 34 Q ${8 + fx} 50 ${16 + fx} 34 Z`} fill={hc} stroke={OUT} strokeWidth={3} />}
-    {(ex === 'happy' || ex === 'greedy') && <><circle cx={-16} cy={14} r={7} fill={P.coral} opacity={0.25} /><circle cx={34} cy={12} r={6} fill={P.coral} opacity={0.25} /></>}
-    {ex === 'cry' && <path d={`M ${-6 + fx} 4 q -4 ${10 + (frame % 20)} 0 ${16 + (frame % 20)}`} stroke={P.sky} strokeWidth={4} fill="none" />}
+    <Mouth ex={ex} open={open} x={4 + fx} y={16} lips={L.lips} sl={sl} />
+    {/* растительность */}
+    {L.facial === 'mustache' && <path d={`M ${-3 + fx} 13 Q ${4 + fx} 9 ${12 + fx} 13 Q ${4 + fx} 11 ${-3 + fx} 13 Z`} fill={hc} stroke={hl} strokeWidth={1.4} />}
+    {L.facial === 'stubble' && <path d="M -14 12 Q 1 34 22 10 Q 20 24 1 29 Q -10 26 -14 12 Z" fill={hc} opacity={0.2} />}
+    {L.facial === 'beard' && <path d="M -20 0 Q -18 34 2 36 Q 22 34 24 2 Q 18 20 12 18 Q 3 14 -6 18 Q -14 20 -20 0 Z" {...S} />}
+    {L.facial === 'goatee' && <path d={`M ${0 + fx} 22 Q ${4 + fx} 31 ${9 + fx} 22 Z`} fill={hc} stroke={hl} strokeWidth={1.4} />}
+    {ex === 'cry' && <path d={`M ${eyes[0]} ${eyeY + 4} q -2 ${6 + (frame % 20) * 0.6} 0 ${10 + (frame % 20) * 0.6}`} stroke={P.sky} strokeWidth={2.2} fill="none" />}
     {/* шляпы */}
-    {L.hat === 'boater' && <g><ellipse cx={2} cy={-40} rx={62} ry={11} fill={L.hatC ?? '#E8D39A'} stroke={OUT} strokeWidth={SW} /><path d="M -32 -42 L -30 -70 Q 2 -78 34 -70 L 36 -42 Z" fill={L.hatC ?? '#E8D39A'} stroke={OUT} strokeWidth={SW} /><rect x={-31} y={-52} width={66} height={9} fill={P.ink} /></g>}
-    {L.hat === 'fedora' && <g><ellipse cx={2} cy={-38} rx={64} ry={12} fill={L.hatC ?? P.char} stroke={OUT} strokeWidth={SW} /><path d="M -34 -40 Q -36 -82 2 -84 Q 40 -82 38 -40 Z" fill={L.hatC ?? P.char} stroke={OUT} strokeWidth={SW} /><path d="M -10 -84 Q 2 -72 14 -84" fill="none" stroke={OUT} strokeWidth={3} /><rect x={-34} y={-52} width={72} height={8} fill={P.ink} opacity={0.7} /></g>}
-    {L.hat === 'cap' && <g><path d="M -38 -30 Q -36 -74 4 -74 Q 42 -72 40 -30 Z" fill={L.hatC ?? P.navy} stroke={OUT} strokeWidth={SW} /><path d="M 30 -32 Q 70 -34 74 -24 L 36 -22 Z" fill={L.hatC ?? P.navy} stroke={OUT} strokeWidth={SW} /></g>}
+    {L.hat === 'boater' && <g><ellipse cx={1} cy={-24} rx={36} ry={6} fill={L.hatC ?? '#E8D39A'} stroke={line(L.hatC ?? '#E8D39A')} strokeWidth={LW} /><path d="M -19 -25 L -18 -42 Q 1 -47 20 -42 L 21 -25 Z" fill={L.hatC ?? '#E8D39A'} stroke={line(L.hatC ?? '#E8D39A')} strokeWidth={LW} /><rect x={-18} y={-32} width={38} height={6} fill="#1E1E24" /></g>}
+    {L.hat === 'fedora' && <g><ellipse cx={1} cy={-23} rx={38} ry={7} fill={L.hatC ?? P.char} stroke={line(L.hatC ?? P.char)} strokeWidth={LW} /><path d="M -21 -24 Q -22 -50 1 -51 Q 24 -50 23 -24 Z" fill={L.hatC ?? P.char} stroke={line(L.hatC ?? P.char)} strokeWidth={LW} /><path d="M -6 -51 Q 1 -44 8 -51" fill="none" stroke={line(L.hatC ?? P.char)} strokeWidth={2} /><rect x={-21} y={-31} width={44} height={5} fill="#141418" opacity={0.8} /></g>}
+    {L.hat === 'cap' && <g><path d="M -23 -18 Q -22 -44 2 -44 Q 26 -43 24 -18 Z" fill={L.hatC ?? P.navy} stroke={line(L.hatC ?? P.navy)} strokeWidth={LW} /><path d="M 18 -19 Q 42 -21 44 -14 L 22 -13 Z" fill={L.hatC ?? P.navy} stroke={line(L.hatC ?? P.navy)} strokeWidth={LW} /><circle cx={4} cy={-34} r={4} fill={P.gold} /></g>}
   </g>;
 };
 
-const HairFront: React.FC<{kind: Hair; c: string}> = ({kind, c}) => {
-  const S = {fill: c, stroke: OUT, strokeWidth: SW, strokeLinejoin: 'round' as const};
+const HairFront: React.FC<{kind: Hair; S: any; hc: string}> = ({kind, S, hc}) => {
   switch (kind) {
-    case 'short': return <path d="M -40 -6 Q -46 -52 0 -52 Q 44 -54 44 -12 Q 30 -36 10 -34 Q -16 -40 -30 -20 Z" {...S} />;
-    case 'buzz': return <path d="M -38 -14 Q -40 -50 2 -50 Q 42 -50 42 -14 Q 20 -38 2 -38 Q -20 -38 -38 -14 Z" {...S} opacity={0.9} />;
-    case 'slick': return <g><path d="M -40 -4 Q -48 -56 4 -54 Q 48 -52 44 -10 Q 36 -40 -6 -38 Q -28 -36 -40 -4 Z" {...S} /><path d="M -14 -46 Q 10 -50 30 -40" stroke="#fff" strokeOpacity={0.35} strokeWidth={4} fill="none" /></g>;
-    case 'bald': return <g><path d="M -40 -2 Q -42 -20 -34 -24 L -30 4 Z" {...S} /><path d="M -16 -40 Q 6 -48 24 -40" stroke="#fff" strokeOpacity={0.4} strokeWidth={5} fill="none" /></g>;
-    case 'side': return <path d="M -40 -2 Q -48 -56 6 -54 Q 46 -52 44 -14 Q 40 -28 20 -36 Q 4 -30 -14 -40 Q -26 -22 -40 -2 Z" {...S} />;
-    case 'bob': return <path d="M -46 20 Q -54 -56 4 -54 Q 56 -52 48 18 Q 46 -20 30 -34 Q 4 -22 -20 -38 Q -40 -20 -46 20 Z" {...S} />;
-    case 'long': case 'wavy': return <path d="M -44 30 Q -54 -58 4 -56 Q 58 -54 46 30 Q 44 -16 32 -32 Q 10 -40 -14 -30 Q -36 -16 -44 30 Z" {...S} />;
-    case 'bun': case 'ponytail': return <path d="M -40 0 Q -46 -54 4 -52 Q 50 -50 44 -6 Q 34 -36 6 -38 Q -26 -38 -40 0 Z" {...S} />;
-    case 'curly': return <g>{[[-34, -20], [-26, -42], [-6, -52], [16, -52], [34, -40], [42, -18], [-40, 0]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={16} {...S} />)}</g>;
+    case 'short': return <path d="M -23 -2 Q -27 -34 2 -34 Q 27 -34 25 -10 Q 18 -22 6 -22 Q -8 -24 -16 -14 Q -19 -8 -23 -2 Z" {...S} />;
+    case 'buzz': return <path d="M -22 -10 Q -23 -32 2 -32 Q 25 -32 24 -12 Q 12 -24 2 -24 Q -12 -24 -22 -10 Z" {...S} opacity={0.85} />;
+    case 'slick': return <g><path d="M -23 -2 Q -28 -36 3 -35 Q 28 -34 25 -8 Q 20 -24 0 -24 Q -14 -22 -23 -2 Z" {...S} /><path d="M -10 -29 Q 4 -32 18 -26" stroke="#fff" strokeOpacity={0.3} strokeWidth={2.5} fill="none" /></g>;
+    case 'bald': return <g><path d="M -23 2 Q -24 -12 -18 -16 L -16 6 Z" {...S} /><path d="M -6 -26 Q 6 -30 16 -25" stroke="#fff" strokeOpacity={0.35} strokeWidth={3} fill="none" /></g>;
+    case 'side': return <path d="M -23 0 Q -28 -36 4 -35 Q 28 -33 25 -10 Q 22 -18 12 -23 Q 2 -18 -8 -25 Q -16 -14 -23 0 Z" {...S} />;
+    case 'bob': return <path d="M -26 14 Q -31 -36 2 -35 Q 32 -34 27 12 Q 25 -8 22 -18 Q 6 -14 -8 -24 Q -20 -14 -22 4 Q -23 10 -26 14 Z" {...S} />;
+    case 'long': case 'wavy': return <path d="M -25 18 Q -30 -37 2 -36 Q 33 -35 27 18 Q 26 -6 22 -18 Q 8 -26 -6 -24 Q -18 -18 -21 0 Q -22 10 -25 18 Z" {...S} />;
+    case 'bun': case 'ponytail': return <path d="M -22 0 Q -26 -35 2 -34 Q 28 -33 25 -6 Q 19 -24 3 -25 Q -14 -25 -22 0 Z" {...S} />;
+    case 'curly': return <g>{[[-20, -14], [-15, -27], [-3, -33], [10, -33], [20, -26], [24, -13], [-23, -1]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={9} {...S} />)}</g>;
   }
   return null;
 };
 
-const Mouth: React.FC<{ex: HExpr; open: number; x: number; lips?: string}> = ({ex, open, x, lips}) => {
-  const st = {stroke: OUT, strokeWidth: 3.5, strokeLinecap: 'round' as const};
-  if (open > 0.12) return <ellipse cx={x} cy={28} rx={10} ry={3 + open * 9} fill="#5A1E24" stroke={OUT} strokeWidth={3} />;
-  const lc = lips ?? 'none';
+const Mouth: React.FC<{ex: HExpr; open: number; x: number; y: number; lips?: string; sl: string}> = ({ex, open, x, y, lips, sl}) => {
+  const st = {stroke: lips ?? sl, strokeWidth: lips ? 2.4 : 1.8, strokeLinecap: 'round' as const, fill: 'none'};
+  if (open > 0.12) return <ellipse cx={x} cy={y + 1} rx={5} ry={1.5 + open * 4.5} fill="#5A1E24" stroke={lips ?? sl} strokeWidth={1.6} />;
   switch (ex) {
-    case 'happy': case 'greedy': return <path d={`M ${x - 14} 24 Q ${x} 40 ${x + 14} 24 Z`} fill={P.white} {...st} />;
-    case 'smug': return <path d={`M ${x - 12} 28 Q ${x + 4} 32 ${x + 14} 22`} fill="none" {...st} />;
-    case 'shock': return <ellipse cx={x} cy={30} rx={8} ry={11} fill="#5A1E24" stroke={OUT} strokeWidth={3} />;
-    case 'sad': case 'cry': return <path d={`M ${x - 12} 32 Q ${x} 22 ${x + 12} 32`} fill="none" {...st} />;
-    case 'angry': return <path d={`M ${x - 12} 30 L ${x + 12} 28`} fill="none" {...st} strokeWidth={5} />;
-    case 'worried': return <path d={`M ${x - 12} 29 Q ${x - 6} 25 ${x} 29 Q ${x + 6} 33 ${x + 12} 28`} fill="none" {...st} />;
-    case 'determined': return <path d={`M ${x - 10} 28 L ${x + 12} 27`} fill="none" {...st} />;
+    case 'happy': case 'greedy': return <g><path d={`M ${x - 7} ${y - 1} Q ${x} ${y + 7} ${x + 7} ${y - 1} Z`} fill="#fff" stroke={lips ?? sl} strokeWidth={1.8} strokeLinejoin="round" /></g>;
+    case 'smug': return <path d={`M ${x - 6} ${y + 1} Q ${x + 2} ${y + 3} ${x + 7} ${y - 2}`} {...st} />;
+    case 'shock': return <ellipse cx={x} cy={y + 2} rx={4} ry={5.5} fill="#5A1E24" stroke={lips ?? sl} strokeWidth={1.6} />;
+    case 'sad': case 'cry': return <path d={`M ${x - 6} ${y + 3} Q ${x} ${y - 2} ${x + 6} ${y + 3}`} {...st} />;
+    case 'angry': return <path d={`M ${x - 6} ${y + 2} L ${x + 6} ${y + 1}`} {...st} strokeWidth={2.6} />;
+    case 'worried': return <path d={`M ${x - 6} ${y + 1} Q ${x - 3} ${y - 1} ${x} ${y + 1} Q ${x + 3} ${y + 3} ${x + 6} ${y}`} {...st} />;
+    case 'determined': return <path d={`M ${x - 5} ${y + 1} L ${x + 6} ${y}`} {...st} />;
   }
-  return <path d={`M ${x - 10} 27 Q ${x} 31 ${x + 11} 26`} fill={lc} {...st} />;
-};
-
-// предметы в руке
-export const ItemDraw: React.FC<{kind: Item; x: number; y: number}> = ({kind, x, y}) => {
-  const s = {stroke: OUT, strokeWidth: 4, strokeLinejoin: 'round' as const};
-  return <g transform={`translate(${x},${y})`}>{(() => {
-    switch (kind) {
-      case 'phone': return <g transform="rotate(-10)"><rect x={-14} y={-48} width={30} height={56} rx={6} fill={P.ink} {...s} /><rect x={-10} y={-43} width={22} height={42} rx={3} fill={P.teal} /></g>;
-      case 'envelope': return <g transform="rotate(-8)"><rect x={-10} y={-34} width={70} height={46} rx={3} fill={P.paper} {...s} /><path d="M -10 -34 L 25 -6 L 60 -34" fill="none" {...s} /></g>;
-      case 'mic': return <g><rect x={-5} y={-10} width={10} height={36} rx={4} fill={P.char} {...s} /><circle cx={0} cy={-16} r={11} fill={P.slate} {...s} /></g>;
-      case 'money': return <g transform="rotate(-12)"><rect x={-8} y={-28} width={70} height={34} rx={3} fill={P.money} {...s} /><circle cx={27} cy={-11} r={9} fill="none" stroke={P.moneyDark} strokeWidth={3} /><rect x={-4} y={-36} width={70} height={34} rx={3} fill={P.moneyLight} {...s} opacity={0.0} /></g>;
-      case 'paper': return <g transform="rotate(6)"><rect x={-6} y={-60} width={52} height={68} rx={3} fill={P.paper} {...s} />{[0, 1, 2, 3].map((i) => <line key={i} x1={2} y1={-48 + i * 12} x2={38} y2={-48 + i * 12} stroke={P.mist} strokeWidth={3} />)}</g>;
-      case 'coffee': return <g><path d="M -12 -30 L 14 -30 L 10 6 L -8 6 Z" fill={P.paper} {...s} /><rect x={-13} y={-36} width={28} height={8} rx={2} fill={P.brick} {...s} /></g>;
-      case 'donut': return <g><circle cx={0} cy={-12} r={18} fill="#D9A45C" {...s} /><circle cx={0} cy={-12} r={12} fill={P.magenta} opacity={0.85} /><circle cx={0} cy={-12} r={5} fill={P.cream} {...s} strokeWidth={2.5} /></g>;
-      case 'tray': return <g><ellipse cx={20} cy={-6} rx={56} ry={10} fill={P.mist} {...s} />{[0, 1, 2].map((i) => <g key={i} transform={`translate(${-12 + i * 30},-22)`}><circle r={13} fill="#D9A45C" {...s} strokeWidth={3} /><circle r={5} fill={P.cream} /></g>)}</g>;
-      case 'briefcase': return <g><rect x={-30} y={0} width={60} height={42} rx={5} fill={'#6B3F23'} {...s} /><path d="M -10 0 L -10 -8 L 10 -8 L 10 0" fill="none" {...s} /></g>;
-      case 'cane': return <g><line x1={0} y1={-6} x2={6} y2={150} stroke={OUT} strokeWidth={12} strokeLinecap="round" /><line x1={0} y1={-6} x2={6} y2={150} stroke={'#3B2A1E'} strokeWidth={6} strokeLinecap="round" /><path d="M 0 -6 Q -2 -24 -18 -20" fill="none" stroke={P.gold} strokeWidth={6} /></g>;
-      case 'coupon': return <g transform="rotate(-6)"><rect x={-6} y={-30} width={56} height={36} fill={P.sepiaLight} {...s} /><rect x={0} y={-24} width={44} height={24} fill="none" stroke={P.brick} strokeWidth={2.5} strokeDasharray="4 3" /></g>;
-      case 'pen': return <g transform="rotate(30)"><rect x={-3} y={-36} width={7} height={40} rx={2} fill={P.ink} {...s} strokeWidth={2} /></g>;
-      case 'bucket': return <g><path d="M -26 -6 L 26 -6 L 20 46 L -20 46 Z" fill={P.mist} {...s} /><path d="M -26 -6 Q 0 -40 26 -6" fill="none" {...s} /></g>;
-      case 'sign': return <g><line x1={0} y1={0} x2={0} y2={-120} stroke={'#6B3F23'} strokeWidth={10} /><rect x={-70} y={-200} width={140} height={84} rx={6} fill={P.paper} {...s} /></g>;
-    }
-    return null;
-  })()}</g>;
+  return <path d={`M ${x - 5} ${y} Q ${x} ${y + 2.5} ${x + 6} ${y - 0.5}`} {...st} />;
 };

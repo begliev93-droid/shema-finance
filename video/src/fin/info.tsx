@@ -38,7 +38,7 @@ export const Motes: React.FC<{n?: number; c?: string; o?: number}> = ({n = 30, c
   return <g>{Array.from({length: n}).map((_, i) => { const x = (rnd(i) * 2100 + f * (0.3 + rnd(i + 1)) * 1.2) % 2100 - 90; const y = (rnd(i + 7) * 1200 - f * (0.2 + rnd(i + 2) * 0.6)) % 1200; return <circle key={i} cx={x} cy={(y + 1200) % 1200} r={2 + rnd(i + 3) * 4} fill={c} opacity={o * (0.4 + rnd(i + 4) * 0.6)} />; })}</g>; };
 
 // ---------- надписи ----------
-const isDark = (c: string) => { const m = /^#([0-9a-f]{6})$/i.exec(c); if (!m) return false; const n = parseInt(m[1], 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) < 90; };
+const isDark = (c: string) => { const m = /^#([0-9a-f]{6})$/i.exec(c); if (!m) return false; const n = parseInt(m[1], 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) < 135; };
 export const Title: React.FC<{text: string; x?: number; y?: number; size?: number; c?: string; at?: number; maxW?: number; sw?: number; anchor?: 'middle' | 'start' | 'end'; rot?: number; font?: string}> = ({text, x = 960, y = 200, size = 120, c = P.cream, at = 0, maxW = 1600, sw = 16, anchor = 'middle', rot = 0, font = FONT}) => {
   const f = useCurrentFrame(); if (f < at) return null; const s = pop(f, at, 10); const fs = fitT(text, maxW, size);
   return <g transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`}><text x={0} y={fs * 0.35} textAnchor={anchor} fontFamily={font} fontWeight={900} fontSize={fs} fill={c} stroke={isDark(c) ? P.cream : OUT} strokeWidth={isDark(c) ? sw * 0.6 : sw} paintOrder="stroke" strokeLinejoin="round">{text}</text></g>;
@@ -49,7 +49,7 @@ export const Plate: React.FC<{text: string; x: number; y: number; at?: number; c
   const fs = fitT(text, maxW, size); const w = text.length * fs * 0.6 + 60; const h = fs * 1.6;
   return <g transform={`translate(${x},${y}) rotate(${rot}) scale(${k},${k})`}>
     <rect x={-w / 2 + 8} y={-h / 2 + 8} width={w} height={h} rx={12} fill="#000" opacity={0.3} />
-    <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={12} fill={c} stroke={OUT} strokeWidth={5} />
+    <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={12} fill={c} stroke={OUT} strokeWidth={2.8} />
     <text x={0} y={fs * 0.36} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={fs} fill={fg}>{text}</text>
   </g>;
 };
@@ -58,7 +58,7 @@ export const NamePlate: React.FC<{name: string; role?: string; x?: number; y?: n
   const f = useCurrentFrame(); if (f < at) return null; const k = lerp(f, at, at + 12, 0, 1, Easing.out(Easing.cubic));
   const fs = fitT(name, 760, 54); const rs = role ? fitT(role, 760, 30) : 0; const w = Math.max(name.length * fs * 0.6, role ? role.length * rs * 0.56 : 0) + 70;
   return <g transform={`translate(${x},${y})`}><g transform={`translate(${(1 - k) * -80},0)`} opacity={k}>
-    <rect x={0} y={-50} width={w} height={role ? 128 : 84} rx={10} fill={P.night} opacity={0.88} stroke={OUT} strokeWidth={4} />
+    <rect x={0} y={-50} width={w} height={role ? 128 : 84} rx={10} fill={P.night} opacity={0.88} stroke={OUT} strokeWidth={2.2} />
     <rect x={0} y={-50} width={12} height={role ? 128 : 84} fill={c} />
     <text x={36} y={8} fontFamily={FONT} fontWeight={900} fontSize={fs} fill={P.cream}>{name}</text>
     {role && <text x={36} y={56} fontFamily={FONT} fontWeight={800} fontSize={rs} fill={c}>{role}</text>}
@@ -77,7 +77,7 @@ export const Arrow: React.FC<{x1: number; y1: number; x2: number; y2: number; at
   const ex = x1 + (x2 - x1) * k, ey = y1 + (y2 - y1) * k; const cx = x1 + (mx - x1) * k, cy = y1 + (my - y1) * k;
   const ang = Math.atan2(ey - cy, ex - cx) * 180 / Math.PI; const d = `M ${x1} ${y1} Q ${cx} ${cy} ${ex} ${ey}`;
   return <g><path d={d} fill="none" stroke={OUT} strokeWidth={w + 10} strokeLinecap="round" /><path d={d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" />
-    <g transform={`translate(${ex},${ey}) rotate(${ang})`}><path d={`M 0 0 L ${-w * 3} ${-w * 2.2} L ${-w * 3} ${w * 2.2} Z`} fill={c} stroke={OUT} strokeWidth={5} strokeLinejoin="round" /></g></g>;
+    <g transform={`translate(${ex},${ey}) rotate(${ang})`}><path d={`M 0 0 L ${-w * 3} ${-w * 2.2} L ${-w * 3} ${w * 2.2} Z`} fill={c} stroke={OUT} strokeWidth={2.8} strokeLinejoin="round" /></g></g>;
 };
 export const Strike: React.FC<{x: number; y: number; w: number; at?: number; c?: string}> = ({x, y, w, at = 0, c = P.red}) => {
   const f = useCurrentFrame(); if (f < at) return null; const k = lerp(f, at, at + 8, 0, 1);
@@ -86,8 +86,8 @@ export const Strike: React.FC<{x: number; y: number; w: number; at?: number; c?:
 export const Thought: React.FC<{x: number; y: number; text: string; at?: number; w?: number; size?: number; c?: string}> = ({x, y, text, at = 0, w = 520, size = 40, c = P.white}) => {
   const f = useCurrentFrame(); if (f < at) return null; const k = pop(f, at, 12); const lines = wrap(text, Math.floor(w / (size * 0.66))); const h = lines.length * size * 1.2 + 70;
   return <g transform={`translate(${x},${y}) scale(${k})`}>
-    <circle cx={-w * 0.32} cy={h / 2 + 46} r={16} fill={c} stroke={OUT} strokeWidth={4} /><circle cx={-w * 0.4} cy={h / 2 + 86} r={10} fill={c} stroke={OUT} strokeWidth={4} />
-    <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={h / 2.4} fill={c} stroke={OUT} strokeWidth={5} />
+    <circle cx={-w * 0.32} cy={h / 2 + 46} r={16} fill={c} stroke={OUT} strokeWidth={2.2} /><circle cx={-w * 0.4} cy={h / 2 + 86} r={10} fill={c} stroke={OUT} strokeWidth={2.2} />
+    <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={h / 2.4} fill={c} stroke={OUT} strokeWidth={2.8} />
     {lines.map((l, i) => <text key={i} x={0} y={-h / 2 + 35 + size + i * size * 1.2 - size * 0.2} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={size} fill={P.ink}>{l}</text>)}
   </g>;
 };
@@ -103,8 +103,8 @@ export const SignCard: React.FC<{n: number; title: string; x?: number; y?: numbe
   const f = useCurrentFrame(); if (f < at) return null; const k = lerp(f, at, at + 14, 0, 1, Easing.out(Easing.back(1.3)));
   const fs = fitT(title, icon ? 600 : 700, 68);
   return <g transform={`translate(${x - 20},${y + (1 - k) * 200}) rotate(${(1 - k) * -6})`} opacity={Math.min(1, k * 1.5)}>
-    <rect x={-560} y={-110} width={1120} height={220} rx={26} fill={P.paper} stroke={OUT} strokeWidth={7} />
-    <rect x={-560} y={-110} width={200} height={220} rx={26} fill={c} stroke={OUT} strokeWidth={7} />
+    <rect x={-560} y={-110} width={1120} height={220} rx={26} fill={P.paper} stroke={OUT} strokeWidth={3.9} />
+    <rect x={-560} y={-110} width={200} height={220} rx={26} fill={c} stroke={OUT} strokeWidth={3.9} />
     <text x={-460} y={52} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={150} fill={P.white} stroke={OUT} strokeWidth={10} paintOrder="stroke">{n}</text>
     <text x={-320} y={fs * 0.36} fontFamily={FONT} fontWeight={900} fontSize={fs} fill={P.ink}>{title}</text>
     {icon && <g transform="translate(470,0)">{icon}</g>}
@@ -121,11 +121,11 @@ export const NaiveHUD: React.FC<{bumps: number[]; showFrom: number; hideRanges?:
   const big = final !== undefined && f >= final;
   return <AbsoluteFill><svg width={1920} height={1080} viewBox="0 0 1920 1080">
     <g transform={big ? `translate(960,420) scale(${lerp(f, final!, final! + 20, 0.78, 2.6, Easing.out(Easing.cubic))})` : `translate(${1700 + (1 - enter) * 400},78) scale(0.78)`}>
-      <rect x={-210} y={-62} width={420} height={124} rx={20} fill={P.night} opacity={0.86} stroke={P.amber} strokeWidth={4} />
+      <rect x={-210} y={-62} width={420} height={124} rx={20} fill={P.night} opacity={0.86} stroke={P.amber} strokeWidth={2.2} />
       <text x={-186} y={-18} fontFamily={FONT} fontWeight={800} fontSize={24} fill={P.amber} letterSpacing={2}>СЧЁТЧИК НАИВНОСТИ</text>
       <g transform={`translate(0,32) scale(${k})`}><text x={0} y={18} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={60} fill={d >= 0 && d < 20 ? P.coral : P.cream}>{v}</text></g>
       <g transform="translate(-150,32)">{[0, 1, 2].map((i) => <rect key={i} x={i * 14} y={-14} width={8} height={28} rx={3} fill={P.amber} opacity={0.3 + 0.7 * ((v + i) % 3 === 0 ? 1 : 0)} />)}</g>
-      <g transform="translate(130,32)"><circle r={18} fill="none" stroke={P.amber} strokeWidth={4} /><text y={9} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={26} fill={P.amber}>!</text></g>
+      <g transform="translate(130,32)"><circle r={18} fill="none" stroke={P.amber} strokeWidth={2.2} /><text y={9} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={26} fill={P.amber}>!</text></g>
     </g>
   </svg></AbsoluteFill>;
 };
@@ -140,7 +140,7 @@ export const Intro: React.FC<{sub?: string}> = ({sub}) => {
     <g opacity={0.14}>{Array.from({length: 33}).map((_, i) => <line key={i} x1={i * 60} y1={0} x2={i * 60} y2={1080} stroke={P.sky} strokeWidth={1.5} />)}{Array.from({length: 19}).map((_, i) => <line key={'h' + i} x1={0} y1={i * 60} x2={1920} y2={i * 60} stroke={P.sky} strokeWidth={1.5} />)}</g>
     <g transform="translate(960,380)">
       <path d="M 0 -230 L 260 200 L -260 200 Z M -130 -15 L 130 -15 M -195 92 L 195 92" fill="none" stroke={P.amber} strokeWidth={14} strokeLinejoin="round" strokeDasharray={L} strokeDashoffset={L * (1 - draw)} />
-      <circle cx={0} cy={-230} r={20 * pop(f, 24, 10)} fill={P.coral} stroke={OUT} strokeWidth={4} />
+      <circle cx={0} cy={-230} r={20 * pop(f, 24, 10)} fill={P.coral} stroke={OUT} strokeWidth={2.2} />
     </g>
     <g transform={`translate(960,760) scale(${t1})`}><text textAnchor="middle" y={60} fontFamily={FONT} fontWeight={900} fontSize={190} fill={P.cream} letterSpacing={30} stroke={OUT} strokeWidth={10} paintOrder="stroke">СХЕМА</text></g>
     {sub && <text x={960} y={900} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={40} fill={P.amber} opacity={t2} letterSpacing={6}>{sub}</text>}

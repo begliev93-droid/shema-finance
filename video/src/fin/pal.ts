@@ -9,8 +9,8 @@ export const P = {
   sepia: '#C9A27A', sepiaDark: '#8A6A4A', sepiaLight: '#EBD9BC', brick: '#A8553A', brickDark: '#7A3A28', olive: '#8A8F4A', terracotta: '#C8643C',
   skin1: '#F2C9A8', skin2: '#E0A882', skin3: '#C68863', skin4: '#9C6644', skin5: '#6E4630',
 };
-export const OUT = P.ink;
-export const SW = 5;
+export const OUT = '#232633'; // контур реквизита: тёмно-графитовый, не чёрный
+export const SW = 2.8; // тонкий контур (премиум-стиль, не мультяшный)
 export const FONT = '"Rubik", "Arial Black", sans-serif';
 // атмосферы сцен: [верх неба, низ неба, акцент]
 export const MOOD = {

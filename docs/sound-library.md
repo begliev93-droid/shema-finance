@@ -26,4 +26,8 @@
 | safe_open_fsc_87536.mp3 | freesound_community | 87536 | открытие сейфа |
 | stamp_hit1.mp3, stamp_hit2.mp3 | freesound_community | 77797 | удар штампа (нарезка) |
 | city_ambience_km007_9272.mp3 | km007 | 9272 | шум города |
-Не хватает: тиканье часов, толпа.
+| clock_ticking_11325622_240503.mp3 | 11325622 | 240503 | тиканье часов (9 с, можно зацикливать) |
+| phone_vibration_fsc_77849.mp3 | freesound_community | 77849 | вибрация телефона (29 с) |
+| phone_ringing_dragon_382734.mp3 | Dragon-Studio | 382734 | звонок телефона (8 с) |
+| hangup_fsc_104402.mp3 | freesound_community | 104402 | гудки / сброс звонка (3,6 с) |
+Не хватает: толпа.

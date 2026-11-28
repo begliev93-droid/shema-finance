@@ -2,7 +2,7 @@ import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {P} from './pal';
 import {hash} from '../lib/util';
-import {useMouth} from '../lib/ctx';
+import {useMouth, useShot} from '../lib/ctx';
 import {ItemDraw} from './items';
 export {ItemDraw};
 
@@ -22,6 +22,12 @@ export type HLook = {
 export type HumanProps = {
   name: string; look: HLook; x: number; y: number; s?: number; facing?: 1 | -1; pose?: HPose; expr?: HExpr; talk?: boolean;
   gaze?: number; gazeY?: number; speed?: number; item?: Item; item2?: Item; sweat?: boolean; rot?: number; opacity?: number; shadow?: boolean; still?: boolean;
+  /** движение внутри кадра: идёт из x в x2 (кадры moveFrom..moveTo, по умолчанию весь кадр); во время движения поза = walk */
+  x2?: number; y2?: number; moveFrom?: number; moveTo?: number; run?: boolean;
+  /** смена позы/эмоции/взгляда/направления на нужном слове (кадр от начала шота) */
+  pose2?: HPose; poseAt?: number; expr2?: HExpr; exprAt?: number; pose3?: HPose; pose3At?: number; expr3?: HExpr; expr3At?: number; turnAt?: number; item2At?: number;
+  /** появление: из-за края / плавно */
+  enterAt?: number;
 };
 
 // ---------- цвет ----------
@@ -85,11 +91,24 @@ function angles(pose: HPose, t: number, h: number, speed: number) {
 
 export const Human: React.FC<HumanProps> = (p) => {
   const fr = useCurrentFrame(); const frame = p.still ? 0 : fr;
-  const mouth = useMouth();
+  const mouth = useMouth(); const {dur} = useShot();
+  // движение и смены состояний
+  const mf = p.moveFrom ?? 0, mt = Math.max((p.moveTo ?? dur), mf + 1);
+  const mk = p.x2 === undefined && p.y2 === undefined ? 0 : Math.max(0, Math.min(1, (fr - mf) / (mt - mf)));
+  const moving = mk > 0 && mk < 1;
+  const px = p.x + ((p.x2 ?? p.x) - p.x) * (0.5 - 0.5 * Math.cos(Math.PI * mk));
+  const py = p.y + ((p.y2 ?? p.y) - p.y) * (0.5 - 0.5 * Math.cos(Math.PI * mk));
+  const dirMove = (p.x2 ?? p.x) >= p.x ? 1 : -1;
+  const facing0 = p.facing ?? (p.x2 !== undefined ? dirMove : 1);
+  const facing = p.turnAt !== undefined && fr >= p.turnAt ? (-facing0 as 1 | -1) : facing0;
+  const poseNow: HPose = moving ? (p.run ? 'run' : 'walk') : (p.pose3 && fr >= (p.pose3At ?? 0)) ? p.pose3 : (p.pose2 && fr >= (p.poseAt ?? 0)) ? p.pose2 : (p.pose ?? 'stand');
+  const exprNow: HExpr = (p.expr3 && fr >= (p.expr3At ?? 0)) ? p.expr3 : (p.expr2 && fr >= (p.exprAt ?? 0)) ? p.expr2 : (p.expr ?? 'neutral');
+  const enterOp = p.enterAt === undefined ? 1 : Math.max(0, Math.min(1, (fr - p.enterAt) / 8));
+  if (p.enterAt !== undefined && fr < p.enterAt) return null;
   const h = hash(p.name);
   const L = p.look; const old = !!L.old;
   const sc = (p.s ?? 1) * (L.tall ?? 1);
-  const pose = p.pose ?? 'stand';
+  const pose = poseNow;
   const a = angles(pose, frame, h, p.speed ?? 1);
   const skin = L.skin ?? P.skin2;
   const W = L.wide ?? 1; const bw = 94 * W;
@@ -100,7 +119,7 @@ export const Human: React.FC<HumanProps> = (p) => {
   const per = 100 + Math.floor(h * 80); const ph = (frame + Math.floor(h * 300)) % per;
   const blink = !p.still && ph < 4;
   const open = p.talk ? Math.min(1, mouth * 1.7) : 0;
-  const ex = p.expr ?? 'neutral';
+  const ex = exprNow;
   const tee = L.top === 'tshirt';
   const sleeve = L.topC; const sleeveBack = dark(L.topC, 0.14);
   const pants = L.pants ?? P.char; const shoes = L.shoes ?? '#1B1E26';
@@ -124,7 +143,7 @@ export const Human: React.FC<HumanProps> = (p) => {
     const c = back ? dark(legC, 0.12) : legC; return [[G.h0, G.k, 30, 23, c], [G.k, G.an, 23, 16, c]];
   };
   return (
-    <g transform={`translate(${p.x},${p.y + a.bob * sc}) scale(${sc * (p.facing ?? 1)},${sc}) rotate(${p.rot ?? 0})`} opacity={p.opacity ?? 1}>
+    <g transform={`translate(${px},${py + a.bob * sc}) scale(${sc * facing},${sc}) rotate(${p.rot ?? 0})`} opacity={(p.opacity ?? 1) * enterOp}>
       <defs>
         <linearGradient id={gid} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#000" stopOpacity={0.2} /><stop offset="0.45" stopColor="#000" stopOpacity={0.04} /><stop offset="1" stopColor="#fff" stopOpacity={0.07} /></linearGradient>
       </defs>
@@ -133,7 +152,7 @@ export const Human: React.FC<HumanProps> = (p) => {
         {/* задняя рука */}
         <Limb segs={armSeg(AB, true)} />
         <Hand x={AB.e2[0]} y={AB.e2[1]} dir={AB.dir} skin={dark(skin, 0.08)} />
-        {p.item2 && <g transform={`translate(${AB.e2[0]},${AB.e2[1]}) scale(0.78)`}><ItemDraw kind={p.item2} x={0} y={0} /></g>}
+        {p.item2 && (p.item2At === undefined || fr >= p.item2At) && <g transform={`translate(${AB.e2[0]},${AB.e2[1]}) scale(0.78)`}><ItemDraw kind={p.item2} x={0} y={0} /></g>}
         {/* задняя нога */}
         <Limb segs={legSeg(LB, true)} />
         <Shoe x={LB.an[0]} y={LB.an[1]} c={dark(shoes, 0.1)} rot={a.sit ? 0 : LB.sh * 0.35} />

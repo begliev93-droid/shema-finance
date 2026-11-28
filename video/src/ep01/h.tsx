@@ -177,3 +177,7 @@ export const MoneyRain: React.FC<{n?: number; c?: string; sym?: string}> = ({n =
 export const BigPhone: React.FC<{children: React.ReactNode; x?: number; y?: number; s?: number; bg?: string; id?: string}> = ({children, x = 960, y = 560, s = 1.35, bg, id}) => <Phone x={x} y={y} s={s} bg={bg} id={id ?? 'bp' + x}>{children}</Phone>;
 
 export const Label: React.FC<{x: number; y: number; t: string; c?: string; size?: number; at?: number}> = ({x, y, t, c = P.cream, size = 46, at = 0}) => <Title text={t} x={x} y={y} size={size} c={c} at={at} sw={10} />;
+
+// крупный план лица: голова персонажа в точке (cx, cy)
+import {Who as WhoC} from '../fin/cast';
+export const Face: React.FC<Omit<React.ComponentProps<typeof WhoC>, 'x' | 'y'> & {cx: number; cy: number}> = ({cx, cy, s = 3, ...p}) => <WhoC {...(p as any)} x={cx} y={cy + 396 * (s as number)} s={s} />;

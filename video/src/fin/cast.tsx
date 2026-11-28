@@ -24,6 +24,9 @@ export const LOOK: Record<string, HLook> = {
   albFarmer: {skin: P.skin3, hair: 'short', hairC: '#3A2A20', top: 'sweater', topC: '#7A6A42', pants: '#4A3F33', facial: 'mustache', old: true},
   albTeacher: {skin: P.skin2, hair: 'bun', hairC: '#3A2418', top: 'cardigan', topC: '#4A6A7A', top2: '#EDE3D2', pants: '#3A3A44', glasses: 'round'},
   albSoldier: {skin: P.skin3, hair: 'buzz', hairC: '#2A1E16', top: 'shirt', topC: '#5A6B3A', top2: '#5A6B3A', pants: '#4A5A30', hat: 'cap', hatC: '#4A5A30'},
+  host: {skin: P.skin2, hair: 'bob', hairC: '#2A1E16', top: 'blazer', topC: '#2F4A6A', top2: '#F4F0E6', lips: '#B04A5A', earrings: P.gold, pants: '#1E2A3A', shoes: '#1A1A1A'},
+  analyst: {skin: P.skin3, hair: 'short', hairC: '#1E1510', top: 'shirt', topC: '#DCE6F2', top2: '#DCE6F2', tie: '#2F5E8A', glasses: 'square', pants: '#2E3440', facial: 'stubble'},
+  judge: {skin: P.skin1, hair: 'bald', hairC: '#DAD4CC', top: 'coat', topC: '#1A1A1E', top2: '#F4F0E6', old: true, glasses: 'round'},
   victim: {skin: P.skin2, hair: 'side', hairC: '#4A3A2E', top: 'shirt', topC: '#C7D3E0', top2: '#C7D3E0', pants: '#3A4152', facial: 'stubble'},
 };
 

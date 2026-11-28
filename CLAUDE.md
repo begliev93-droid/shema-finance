@@ -1,0 +1,7 @@
+# shema-finance — канал «Схема» (RU): финансовая грамотность, мошенничество, психология денег, документальные истории афер
+- Библия стиля: docs/style-bible.md (копия скилла .claude/skills/fin-doc/SKILL.md — обновлять оба).
+- Движок: video/ (Remotion 4, 1920×1080, 30 fps). lib/: Camera, Cards, Episode (ShotDef), Puppet, fx, i18n (tr), soundtrack, theme, util. Перенесён из канала «Ертөстік», сказочные персонажи/декорации не взяты — делаем свои (офисы, банки, города).
+- tools/: align.py / align_episode.py (паузы RMS −38 дБ, DP → sentences.ts), build_timeline.py, sync_video.sh, stills.sh, master.sh (−14 LUFS).
+- Музыка: docs/music-safe-list.md (только Pixabay без Content ID).
+- Длина: 20 мин (~3000 слов), язык RU, один голос-диктор (ИИ).
+- Пайплайн: 1 анализ ✅ (без статистики конкурента — ссылки не было) → 2 идеи → 3 сценарий → 4 озвучка → 5 Remotion → 6 рендер → 7 превью → 8 упаковка → 9 второй язык.

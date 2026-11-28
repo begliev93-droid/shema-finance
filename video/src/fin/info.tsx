@@ -9,7 +9,7 @@ import {fitT, wrap} from './props';
 // ---------- обёртка кадра: камера + вход + виньетка + зерно ----------
 export type Enter = 'cut' | 'fade' | 'whip' | 'whipL' | 'zoom' | 'drop' | 'iris';
 // scr: наезд камеры в экран переговорной/студии (сначала ведущая у экрана, затем схема на весь кадр). over — слой поверх, без наезда.
-const SCR = {meeting: {cx: 1140, cy: 440, Z: 1.708}, news: {cx: 960, cy: 366, Z: 1.633} // cy подобран так, чтобы бегущая строка уходила за кадр целиком, а не обрезалась пополам} as const;
+const SCR = {meeting: {cx: 1140, cy: 440, Z: 1.708}, news: {cx: 960, cy: 366, Z: 1.633}} /* news.cy подобран так, чтобы бегущая строка уходила за кадр целиком */ as const;
 const ScreenZoom: React.FC<{kind: keyof typeof SCR; children: React.ReactNode; shake?: number[]}> = ({kind, children, shake = []}) => {
   const f = useCurrentFrame(); const {dur} = useShot(); const S = SCR[kind];
   const a = dur < 60 ? 8 : Math.min(36, Math.max(14, Math.round(dur * 0.2)));
@@ -58,7 +58,7 @@ export const Title: React.FC<{text: string; x?: number; y?: number; size?: numbe
 // плашка-ярлык
 export const Plate: React.FC<{text: string; x: number; y: number; at?: number; c?: string; fg?: string; size?: number; rot?: number; maxW?: number}> = ({text, x, y, at = 0, c = P.amber, fg = P.ink, size = 44, rot = 0, maxW = 1300}) => {
   const f = useCurrentFrame(); if (f < at) return null; const k = lerp(f, at, at + 8, 0, 1, Easing.out(Easing.back(1.6)));
-  const fs = fitT(text, maxW, size); const w = text.length * fs * 0.6 + 60; const h = fs * 1.6;
+  const fs = fitT(text, Math.min(maxW, 1760) - 70, size); const w = text.length * fs * 0.72 + 70; const h = fs * 1.6;
   return <g transform={`translate(${x},${y}) rotate(${rot}) scale(${k},${k})`}>
     <rect x={-w / 2 + 8} y={-h / 2 + 8} width={w} height={h} rx={12} fill="#000" opacity={0.3} />
     <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={12} fill={c} stroke={OUT} strokeWidth={2.8} />

@@ -108,7 +108,8 @@ export const Doc: React.FC<{x: number; y: number; s?: number; rot?: number; titl
       <text x={0} y={22} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={fitT(stamp, 300, 64)} fill={stampC} letterSpacing={3}>{stamp}</text></g>}
   </g>;
 };
-export const fitT = (t: string, w: number, base: number) => Math.min(base, (w / Math.max(1, t.length)) * 1.7);
+// подгонка шрифта по ширине: Rubik 900 заглавными ≈ 0,72 em на символ (урок ep02: текст вылезал за плашку)
+export const fitT = (t: string, w: number, base: number) => Math.min(base, w / (Math.max(1, t.length) * 0.72));
 
 // Ведро с дыркой — главная метафора эпизода
 export const Bucket: React.FC<{x: number; y: number; s?: number; level?: number; drip?: boolean; gold?: boolean; label?: string}> = ({x, y, s = 1, level = 0.6, drip = true, gold, label}) => {

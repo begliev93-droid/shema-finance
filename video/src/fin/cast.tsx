@@ -27,6 +27,17 @@ export const LOOK: Record<string, HLook> = {
   host: {skin: P.skin2, hair: 'bob', hairC: '#2A1E16', top: 'blazer', topC: '#2F4A6A', top2: '#F4F0E6', lips: '#B04A5A', earrings: P.gold, pants: '#1E2A3A', shoes: '#1A1A1A'},
   analyst: {skin: P.skin3, hair: 'short', hairC: '#1E1510', top: 'shirt', topC: '#DCE6F2', top2: '#DCE6F2', tie: '#2F5E8A', glasses: 'square', pants: '#2E3440', facial: 'stubble'},
   judge: {skin: P.skin1, hair: 'bald', hairC: '#DAD4CC', top: 'coat', topC: '#1A1A1E', top2: '#F4F0E6', old: true, glasses: 'round'},
+  viktor: {skin: P.skin1, hair: 'side', hairC: '#C9C3BC', top: 'sweater', topC: '#5E6E5A', top2: '#C9B88A', facial: 'mustache', glasses: 'square', old: true, pants: '#3A3E48', wide: 1.05},
+  son: {skin: P.skin1, hair: 'short', hairC: '#5A4232', top: 'shirt', topC: '#3E6A8A', top2: '#3E6A8A', facial: 'stubble', pants: '#2E3440'},
+  clerk: {skin: P.skin2, hair: 'ponytail', hairC: '#3A2418', top: 'blazer', topC: '#2F5E8A', top2: '#F4F0E6', lips: '#B04A5A', earrings: P.gold, pants: '#1E2A3A'},
+  op1: {skin: P.skin2, hair: 'slick', hairC: '#1A1210', top: 'shirt', topC: '#E8EEF6', top2: '#E8EEF6', headset: true, pants: '#2E3440', facial: 'stubble'},
+  op2: {skin: P.skin3, hair: 'bob', hairC: '#2A1E16', top: 'sweater', topC: '#3A4252', headset: true, lips: '#A85A63', pants: '#2E3440'},
+  op3: {skin: P.skin1, hair: 'buzz', hairC: '#3A2E26', top: 'hoodie', topC: '#2E3440', headset: true, pants: '#1E2230'},
+  fakeInv: {skin: P.skin2, hair: 'short', hairC: '#2A1E16', top: 'uniform', topC: '#2A3A5A', top2: '#2A3A5A', tie: '#1A2440', badge: true, pants: '#1A2440'},
+  courier: {skin: P.skin3, hair: 'buzz', hairC: '#1E1510', top: 'hoodie', topC: '#6A7A3A', hat: 'cap', hatC: '#2E3440', pants: '#2E3440', shoes: '#E8E8E8'},
+  student: {skin: P.skin2, hair: 'curly', hairC: '#3A2A1E', top: 'hoodie', topC: '#8A4A8A', top2: '#F2B84B', pants: '#2F3B55', shoes: '#E8E8E8'},
+  director: {skin: P.skin1, hair: 'side', hairC: '#3A2E26', top: 'suit', topC: '#2A2E38', tie: '#8A2E3A', pants: '#2A2E38'},
+  accountant: {skin: P.skin2, hair: 'bun', hairC: '#5A3A28', top: 'cardigan', topC: '#6A8A9A', top2: '#F4F0E6', glasses: 'round', pants: '#3A3A44'},
   victim: {skin: P.skin2, hair: 'side', hairC: '#4A3A2E', top: 'shirt', topC: '#C7D3E0', top2: '#C7D3E0', pants: '#3A4152', facial: 'stubble'},
 };
 

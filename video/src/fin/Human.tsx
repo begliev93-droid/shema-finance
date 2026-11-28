@@ -13,11 +13,11 @@ export type Hair = 'short' | 'slick' | 'bald' | 'side' | 'bob' | 'long' | 'bun' 
 export type Top = 'suit' | 'blazer' | 'hoodie' | 'cardigan' | 'sweater' | 'shirt' | 'dress' | 'coat' | 'uniform' | 'tshirt';
 export type HPose = 'stand' | 'walk' | 'run' | 'talk' | 'point' | 'think' | 'phone' | 'hold' | 'cross' | 'shrug' | 'facepalm' | 'armsUp' | 'count' | 'present' | 'sit' | 'mic' | 'wave' | 'handsUp' | 'reach' | 'slump';
 export type HExpr = 'neutral' | 'happy' | 'smug' | 'shock' | 'sad' | 'angry' | 'worried' | 'greedy' | 'determined' | 'cry';
-export type Item = 'phone' | 'envelope' | 'mic' | 'money' | 'paper' | 'coffee' | 'donut' | 'briefcase' | 'cane' | 'coupon' | 'pen' | 'tray' | 'bucket' | 'sign';
+export type Item = 'phone' | 'envelope' | 'mic' | 'money' | 'paper' | 'coffee' | 'donut' | 'briefcase' | 'cane' | 'coupon' | 'pen' | 'tray' | 'bucket' | 'sign' | 'card' | 'cup' | 'cash';
 export type HLook = {
   skin?: string; hair: Hair; hairC?: string; top: Top; topC: string; top2?: string; tie?: string; pants?: string; shoes?: string; skirt?: string;
   glasses?: 'round' | 'square' | 'chain'; facial?: 'mustache' | 'stubble' | 'beard' | 'goatee'; hat?: 'boater' | 'fedora' | 'cap' | 'none'; hatC?: string;
-  wide?: number; tall?: number; old?: boolean; lips?: string; earrings?: string; necklace?: string; badge?: boolean; scarf?: string;
+  wide?: number; tall?: number; old?: boolean; lips?: string; earrings?: string; necklace?: string; badge?: boolean; scarf?: string; headset?: boolean;
 };
 export type HumanProps = {
   name: string; look: HLook; x: number; y: number; s?: number; facing?: 1 | -1; pose?: HPose; expr?: HExpr; talk?: boolean;
@@ -314,6 +314,7 @@ const Head: React.FC<{L: HLook; skin: string; blink: boolean; ex: HExpr; open: n
     {L.facial === 'beard' && <path d="M -20 0 Q -18 34 2 36 Q 22 34 24 2 Q 18 20 12 18 Q 3 14 -6 18 Q -14 20 -20 0 Z" {...S} />}
     {L.facial === 'goatee' && <path d={`M ${0 + fx} 22 Q ${4 + fx} 31 ${9 + fx} 22 Z`} fill={hc} stroke={hl} strokeWidth={1.4} />}
     {ex === 'cry' && <path d={`M ${eyes[0]} ${eyeY + 4} q -2 ${6 + (frame % 20) * 0.6} 0 ${10 + (frame % 20) * 0.6}`} stroke={P.sky} strokeWidth={2.2} fill="none" />}
+    {L.headset && <g><path d="M -22 -6 Q -22 -40 1 -40 Q 25 -40 24 -6" fill="none" stroke="#1E1E24" strokeWidth={4} /><rect x={-25} y={-8} width={9} height={16} rx={3} fill="#2A2A30" /><path d="M -20 6 Q -10 26 12 20" fill="none" stroke="#1E1E24" strokeWidth={2.4} /><circle cx={13} cy={20} r={3} fill="#2A2A30" /></g>}
     {/* шляпы */}
     {L.hat === 'boater' && <g><ellipse cx={1} cy={-24} rx={36} ry={6} fill={L.hatC ?? '#E8D39A'} stroke={line(L.hatC ?? '#E8D39A')} strokeWidth={LW} /><path d="M -19 -25 L -18 -42 Q 1 -47 20 -42 L 21 -25 Z" fill={L.hatC ?? '#E8D39A'} stroke={line(L.hatC ?? '#E8D39A')} strokeWidth={LW} /><rect x={-18} y={-32} width={38} height={6} fill="#1E1E24" /></g>}
     {L.hat === 'fedora' && <g><ellipse cx={1} cy={-23} rx={38} ry={7} fill={L.hatC ?? P.char} stroke={line(L.hatC ?? P.char)} strokeWidth={LW} /><path d="M -21 -24 Q -22 -50 1 -51 Q 24 -50 23 -24 Z" fill={L.hatC ?? P.char} stroke={line(L.hatC ?? P.char)} strokeWidth={LW} /><path d="M -6 -51 Q 1 -44 8 -51" fill="none" stroke={line(L.hatC ?? P.char)} strokeWidth={2} /><rect x={-21} y={-31} width={44} height={5} fill="#141418" opacity={0.8} /></g>}

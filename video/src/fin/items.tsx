@@ -19,6 +19,9 @@ export const ItemDraw: React.FC<{kind: Item; x: number; y: number}> = ({kind, x,
       case 'coupon': return <g transform="rotate(-6)"><rect x={-6} y={-30} width={56} height={36} fill={P.sepiaLight} {...s} /><rect x={0} y={-24} width={44} height={24} fill="none" stroke={P.brick} strokeWidth={2.5} strokeDasharray="4 3" /></g>;
       case 'pen': return <g transform="rotate(30)"><rect x={-3} y={-36} width={7} height={40} rx={2} fill={P.ink} {...s} strokeWidth={2} /></g>;
       case 'bucket': return <g><path d="M -26 -6 L 26 -6 L 20 46 L -20 46 Z" fill={P.mist} {...s} /><path d="M -26 -6 Q 0 -40 26 -6" fill="none" {...s} /></g>;
+      case 'card': return <g transform="rotate(-14)"><rect x={-6} y={-30} width={58} height={36} rx={4} fill="#2F5E8A" stroke="#1A2A40" strokeWidth={2} /><rect x={2} y={-22} width={12} height={9} rx={2} fill="#E0C060" /><rect x={-6} y={-12} width={58} height={5} fill="#1A2A40" opacity={0.5} /></g>;
+      case 'cup': return <g><path d="M -14 -30 L 14 -30 L 11 2 L -11 2 Z" fill="#F4F0E6" stroke="#9A8E7A" strokeWidth={2} /><path d="M 13 -24 q 10 0 10 8 q 0 8 -11 8" fill="none" stroke="#9A8E7A" strokeWidth={3} /><path d="M -4 -36 q 3 -6 0 -12 M 4 -36 q 3 -6 0 -12" fill="none" stroke="#C8C8C8" strokeWidth={1.6} opacity={0.7} /></g>;
+      case 'cash': return <g transform="rotate(-10)">{[0, 1, 2].map((i) => <rect key={i} x={-6 + i * 3} y={-30 - i * 4} width={64} height={30} rx={2} fill="#7DBE8A" stroke="#3A6E48" strokeWidth={1.4} />)}<rect x={18} y={-42} width={10} height={34} fill="#E9E2CF" /></g>;
       case 'sign': return <g><line x1={0} y1={0} x2={0} y2={-120} stroke={'#6B3F23'} strokeWidth={10} /><rect x={-70} y={-200} width={140} height={84} rx={6} fill={P.paper} {...s} /></g>;
     }
     return null;

@@ -4,4 +4,4 @@
 - tools/: align.py / align_episode.py (паузы RMS −38 дБ, DP → sentences.ts), build_timeline.py, sync_video.sh, stills.sh, master.sh (−14 LUFS).
 - Музыка: docs/music-safe-list.md (только Pixabay без Content ID).
 - Длина: 20 мин (~3000 слов), язык RU, один голос-диктор (ИИ).
-- Пайплайн: 1 анализ ✅ (без статистики конкурента — ссылки не было) → 2 идеи → 3 сценарий → 4 озвучка → 5 Remotion → 6 рендер → 7 превью → 8 упаковка → 9 второй язык.
+- Пайплайн: 1 анализ ✅ (без статистики конкурента — ссылки не было) → 2 идеи (ep01 тема от автора) → 3 сценарий ✅ ep01 (episodes/ep01-piramidy: script.md, voice/narrator.txt — генерится из script.md, строки без «>»/«##») → 4 озвучка → 5 Remotion → 6 рендер → 7 превью → 8 упаковка → 9 второй язык.

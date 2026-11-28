@@ -8,7 +8,18 @@ import {fitT, wrap} from './props';
 
 // ---------- обёртка кадра: камера + вход + виньетка + зерно ----------
 export type Enter = 'cut' | 'fade' | 'whip' | 'whipL' | 'zoom' | 'drop' | 'iris';
-export const Shot: React.FC<{children: React.ReactNode; enter?: Enter; z?: [number, number]; focus?: [number, number]; focus2?: [number, number]; shake?: number[]; vig?: number; tint?: string; grain?: boolean}> = ({children, enter = 'cut', z = [1, 1.06], focus, focus2, shake, vig = 0.45, tint, grain = true}) => {
+// scr: наезд камеры в экран переговорной/студии (сначала ведущая у экрана, затем схема на весь кадр). over — слой поверх, без наезда.
+const SCR = {meeting: {cx: 1140, cy: 440, Z: 1.708}, news: {cx: 960, cy: 400, Z: 1.633}} as const;
+const ScreenZoom: React.FC<{kind: keyof typeof SCR; children: React.ReactNode; shake?: number[]}> = ({kind, children, shake = []}) => {
+  const f = useCurrentFrame(); const {dur} = useShot(); const S = SCR[kind];
+  const a = dur < 60 ? 8 : Math.min(36, Math.max(14, Math.round(dur * 0.2)));
+  const k = lerp(f, a, a + 20, 0, 1, Easing.inOut(Easing.cubic));
+  const drift = 1 + lerp(f, a + 20, Math.max(a + 21, dur), 0, 0.03, (t) => t);
+  const sc = (1 + (S.Z - 1) * k) * drift; const fx = 960 + (S.cx - 960) * k, fy = 540 + (S.cy - 540) * k;
+  let sx = 0, sy = 0; for (const t of shake) { const d = f - t; if (d >= 0 && d < 12) { const am = 14 * (1 - d / 12); sx += Math.sin(d * 2.7) * am; sy += Math.cos(d * 3.3) * am; } }
+  return <g transform={`translate(${960 + sx},${540 + sy}) scale(${sc}) translate(${-fx},${-fy})`}>{children}</g>;
+};
+export const Shot: React.FC<{children: React.ReactNode; enter?: Enter; z?: [number, number]; focus?: [number, number]; focus2?: [number, number]; shake?: number[]; vig?: number; tint?: string; grain?: boolean; scr?: keyof typeof SCR; over?: React.ReactNode}> = ({children, enter = 'cut', z = [1, 1.06], focus, focus2, shake, vig = 0.45, tint, grain = true, scr, over}) => {
   const f = useCurrentFrame();
   let tr = '', op = 1;
   if (enter === 'fade') op = lerp(f, 0, 12, 0, 1);
@@ -18,12 +29,13 @@ export const Shot: React.FC<{children: React.ReactNode; enter?: Enter; z?: [numb
   const blur = (enter === 'whip' || enter === 'whipL') && f < 8 ? 1 : 0;
   return <g opacity={op}>
     <g transform={tr}>
-      <Camera z={z} focus={focus} focus2={focus2} shake={shake}>{children}</Camera>
+      {scr ? <ScreenZoom kind={scr} shake={shake}>{children}</ScreenZoom> : <Camera z={z} focus={focus} focus2={focus2} shake={shake}>{children}</Camera>}
       {blur ? <rect x={-200} y={0} width={2400} height={1080} fill="#fff" opacity={0.12} /> : null}
     </g>
     {enter === 'iris' && <IrisIn />}
     {tint && <rect x={0} y={0} width={1920} height={1080} fill={tint} style={{mixBlendMode: 'multiply'}} opacity={0.35} />}
-    <Vig k={vig} />
+    <Vig k={scr ? vig * 0.6 : vig} />
+    {over}
     {grain && <Grain />}
   </g>;
 };

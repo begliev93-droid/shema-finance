@@ -20,3 +20,4 @@
 | boom_universfield_294435.mp3 | Universfield | 294435 | — | обвалы, панчи, «Запомните эту цифру» |
 | keyboard_dragon_356116.mp3 | Dragon-Studio | 356116 | — | Маркополос, база данных OneCoin |
 | stamp_fsc_77797.mp3 | freesound_community | 77797 | — | штампы «ВСКРЫТО», «РАЗЫСКИВАЕТСЯ» |
+| city_ambience_km007_9272.mp3 | km007 | 9272 | — | фон города: Бостон, Нью-Йорк, улицы |

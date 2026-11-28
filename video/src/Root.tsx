@@ -1,6 +1,7 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {Thumb} from './Thumb';
+import {Banner} from './Banner';
 import {LabFin, LAB_N} from './fin/Lab';
 import {Ep01, EP01_FRAMES, shots as ep01shots} from './ep01/Ep01';
 import {Ep01Stills} from './ep01/Stills';
@@ -14,6 +15,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Thumb" component={Thumb} durationInFrames={1} fps={30} width={1280} height={720}
       defaultProps={{img: 'thumb/ep01.jpg', lines: ['30% В МЕСЯЦ?'], accent: 0}} />
     <Composition id="Cast" component={CastSheet} durationInFrames={30} fps={30} width={1920} height={1080} defaultProps={{sheet: 0}} />
+    <Composition id="Banner" component={Banner} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{guides: false}} />
     <Composition id="Lab" component={LabFin} durationInFrames={LAB_N * 60} fps={30} width={1920} height={1080} />
   </>
 );

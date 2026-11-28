@@ -1,0 +1,67 @@
+import React from 'react';
+import {Human, HumanProps, HLook} from './Human';
+import {P} from './pal';
+import {rnd} from '../lib/util';
+
+// Стабильная внешность героев между сценами — только отсюда.
+export const LOOK: Record<string, HLook> = {
+  nina: {skin: P.skin1, hair: 'bun', hairC: '#B7B2AC', top: 'cardigan', topC: '#8E5B7A', top2: '#F1E4D3', glasses: 'chain', pants: '#4A4256', old: true, lips: '#B8576A', necklace: P.gold, wide: 1.05},
+  sister: {skin: P.skin1, hair: 'bob', hairC: '#C9C3BC', top: 'sweater', topC: '#4F7C8A', top2: '#E8D7B8', pants: '#3A3F4E', old: true, lips: '#A85A63'},
+  neighbor: {skin: P.skin2, hair: 'short', hairC: '#6B5240', top: 'shirt', topC: '#6C8C5A', top2: '#5A7A4A', pants: '#3F3A34', old: true, wide: 1.15},
+  manager: {skin: P.skin2, hair: 'slick', hairC: '#1F1712', top: 'suit', topC: '#1E2A44', tie: P.coral, pants: '#1E2A44', shoes: '#2A1A10'},
+  ponzi: {skin: P.skin2, hair: 'slick', hairC: '#1A1210', top: 'suit', topC: '#6B5A48', top2: '#F5EEDD', tie: '#7A2E2E', pants: '#6B5A48', facial: 'mustache', hat: 'boater', shoes: '#2A1A10', tall: 0.94},
+  barron: {skin: P.skin1, hair: 'bald', hairC: '#DAD4CC', top: 'suit', topC: '#3B3A44', tie: '#2C3E6B', facial: 'beard', glasses: 'round', old: true, wide: 1.35, pants: '#3B3A44'},
+  reporter: {skin: P.skin2, hair: 'short', hairC: '#3A2A1E', top: 'shirt', topC: '#EFE6D2', top2: '#EFE6D2', tie: '#4A5A7A', pants: '#5A4A3A', hat: 'fedora', hatC: '#5A4A3A'},
+  mavrodi: {skin: P.skin1, hair: 'side', hairC: '#3A2E26', top: 'suit', topC: '#3A4152', tie: '#5A6B8A', glasses: 'square', facial: 'mustache', pants: '#3A4152'},
+  worker90: {skin: P.skin2, hair: 'short', hairC: '#5A4232', top: 'sweater', topC: '#B6563E', top2: '#E8C46A', pants: '#2F3B55', facial: 'stubble'},
+  madoff: {skin: P.skin1, hair: 'side', hairC: '#C9C6C2', top: 'suit', topC: '#20283A', top2: '#DCE6F2', tie: '#3E5C8A', old: true, pants: '#20283A', shoes: '#111'},
+  markopolos: {skin: P.skin2, hair: 'short', hairC: '#2A221C', top: 'shirt', topC: '#E8EEF6', top2: '#E8EEF6', tie: '#8A2E3A', glasses: 'square', pants: '#3A4050'},
+  son1: {skin: P.skin1, hair: 'short', hairC: '#6E5A48', top: 'suit', topC: '#2C3444', tie: '#5A6B7A'},
+  son2: {skin: P.skin1, hair: 'buzz', hairC: '#3A2E26', top: 'suit', topC: '#3A3F4A', tie: '#7A6A4A', tall: 1.04},
+  ignatova: {skin: P.skin1, hair: 'long', hairC: '#1A1414', top: 'dress', topC: '#B0162E', skirt: '#B0162E', lips: '#C8102E', earrings: P.gold, necklace: P.gold, pants: P.skin1, shoes: '#111'},
+  friend: {skin: P.skin3, hair: 'curly', hairC: '#1E1510', top: 'hoodie', topC: '#3E7CB1', top2: '#F2B84B', pants: '#2E3440', shoes: '#E8E8E8'},
+  cop: {skin: P.skin3, hair: 'buzz', hairC: '#1E1510', top: 'uniform', topC: '#22325A', top2: '#22325A', pants: '#1A2440', hat: 'cap', hatC: '#1A2440'},
+  albFarmer: {skin: P.skin3, hair: 'short', hairC: '#3A2A20', top: 'sweater', topC: '#7A6A42', pants: '#4A3F33', facial: 'mustache', old: true},
+  albTeacher: {skin: P.skin2, hair: 'bun', hairC: '#3A2418', top: 'cardigan', topC: '#4A6A7A', top2: '#EDE3D2', pants: '#3A3A44', glasses: 'round'},
+  albSoldier: {skin: P.skin3, hair: 'buzz', hairC: '#2A1E16', top: 'shirt', topC: '#5A6B3A', top2: '#5A6B3A', pants: '#4A5A30', hat: 'cap', hatC: '#4A5A30'},
+  victim: {skin: P.skin2, hair: 'side', hairC: '#4A3A2E', top: 'shirt', topC: '#C7D3E0', top2: '#C7D3E0', pants: '#3A4152', facial: 'stubble'},
+};
+
+export const Who: React.FC<Omit<HumanProps, 'look'> & {who: keyof typeof LOOK}> = ({who, ...p}) => <Human look={LOOK[who]} {...p} />;
+
+// разнообразная толпа: стабильная внешность по индексу
+const SK = [P.skin1, P.skin2, P.skin3, P.skin4, P.skin5];
+const HC = ['#1A1210', '#3A2A1E', '#6B5240', '#B7B2AC', '#8A4A2A', '#D9B26A', '#2A1E16'];
+const HAIRS = ['short', 'bob', 'side', 'long', 'curly', 'buzz', 'bun', 'ponytail', 'bald', 'wavy'] as const;
+export type Era = 'modern' | '1920' | '1990' | 'alb' | 'elite';
+export const crowdLook = (i: number, era: Era = 'modern'): HLook => {
+  const r = (k: number) => rnd(i * 7.13 + k);
+  const pal1920 = ['#6B5A48', '#3B3A44', '#5A4A3A', '#7A6A55', '#4A4038'];
+  const pal90 = ['#B6563E', '#2F6E7A', '#7A3E6B', '#C9A33A', '#3E5A8A', '#5A7A3A'];
+  const palM = ['#3E7CB1', '#D9644A', '#4A9A7A', '#8E5B7A', '#E0B04A', '#5A6B8A', '#2E3440', '#C7D3E0'];
+  const palE = ['#1E2A44', '#2A2A32', '#3A2E40', '#20283A'];
+  const pal = era === '1920' ? pal1920 : era === '1990' ? pal90 : era === 'elite' ? palE : era === 'alb' ? ['#7A6A42', '#4A6A7A', '#8A5A3A', '#5A6B3A', '#6A4A5A'] : palM;
+  const hair = HAIRS[Math.floor(r(1) * HAIRS.length)];
+  const female = ['bob', 'long', 'bun', 'ponytail', 'wavy'].includes(hair);
+  const tops = era === '1920' || era === 'elite' ? (female ? ['dress', 'coat'] : ['suit', 'coat']) : era === '1990' ? ['sweater', 'coat', 'shirt', 'cardigan'] : era === 'alb' ? ['sweater', 'shirt', 'cardigan'] : ['hoodie', 'shirt', 'tshirt', 'blazer', 'sweater', 'cardigan'];
+  const top = (female && r(4) < 0.35 ? 'dress' : tops[Math.floor(r(2) * tops.length)]) as HLook['top'];
+  const old = r(5) < 0.25;
+  return {
+    skin: SK[Math.floor(r(3) * (era === 'alb' || era === '1990' || era === '1920' ? 3 : 5))], hair, hairC: old ? '#C9C3BC' : HC[Math.floor(r(6) * HC.length)],
+    top, topC: pal[Math.floor(r(7) * pal.length)], top2: r(8) < 0.5 ? P.white : P.cream, tie: !female && (top === 'suit') ? ['#7A2E2E', '#2C3E6B', '#5A5A2A'][Math.floor(r(9) * 3)] : undefined,
+    pants: ['#2E3440', '#3A3F4E', '#4A3F33', '#2F3B55'][Math.floor(r(10) * 4)], hat: era === '1920' && !female && r(11) < 0.7 ? (r(12) < 0.5 ? 'fedora' : 'boater') : undefined,
+    glasses: r(13) < 0.2 ? 'round' : undefined, facial: !female && r(14) < 0.3 ? (['mustache', 'stubble', 'beard'] as const)[Math.floor(r(15) * 3)] : undefined,
+    old, wide: 0.9 + r(16) * 0.3, tall: 0.92 + r(17) * 0.14, lips: female ? '#A85A63' : undefined,
+  };
+};
+export const Crowd: React.FC<{n: number; x: number; y: number; w: number; s?: number; era?: Era; rows?: number; seed?: number; pose?: HumanProps['pose']; expr?: HumanProps['expr']; facing?: 1 | -1; mixFacing?: boolean; still?: boolean}> =
+  ({n, x, y, w, s = 0.5, era = 'modern', rows = 1, seed = 0, pose = 'stand', expr = 'neutral', facing = 1, mixFacing, still}) => {
+    const items = Array.from({length: n}).map((_, i) => {
+      const row = i % rows; const k = Math.floor(i / rows); const per = Math.ceil(n / rows);
+      const xx = x - w / 2 + (k + 0.5 + (row % 2) * 0.5) * (w / per) + (rnd(i + seed) - 0.5) * 20;
+      const yy = y - row * 36 * s * 2; const sc = s * (1 - row * 0.08);
+      return {i, xx, yy, sc, row};
+    }).sort((a, b) => b.row - a.row);
+    return <g>{items.map(({i, xx, yy, sc}) => <Human key={i} name={`crowd${seed}-${i}`} look={crowdLook(i + seed * 31, era)} x={xx} y={yy} s={sc} pose={pose} expr={expr} still={still}
+      facing={mixFacing ? (rnd(i + seed + 3) < 0.5 ? 1 : -1) : facing} />)}</g>;
+  };

@@ -1,15 +1,17 @@
 import React from 'react';
-import {Composition, AbsoluteFill} from 'remotion';
+import {Composition} from 'remotion';
 import {Thumb} from './Thumb';
+import {LabFin, LAB_N} from './fin/Lab';
+import {Ep01, EP01_FRAMES, shots as ep01shots} from './ep01/Ep01';
+import {Ep01Stills} from './ep01/Stills';
 
-// Лаборатория: сюда кладём персонажей/локации для проверки стиллами
-const Lab: React.FC = () => <AbsoluteFill style={{background: '#0E1726'}} />;
 
 export const RemotionRoot: React.FC = () => (
   <>
-    {/* Эпизоды добавляются сюда: <Composition id="Ep01" ... /> */}
+    <Composition id="Ep01" component={Ep01} durationInFrames={EP01_FRAMES} fps={30} width={1920} height={1080} defaultProps={{lang: 'ru'}} />
+    <Composition id="Ep01Stills" component={Ep01Stills} durationInFrames={ep01shots.length} fps={30} width={1920} height={1080} />
     <Composition id="Thumb" component={Thumb} durationInFrames={1} fps={30} width={1280} height={720}
       defaultProps={{img: 'thumb/ep01.jpg', lines: ['СХЕМА', 'ВСКРЫТА'], accent: 1}} />
-    <Composition id="Lab" component={Lab} durationInFrames={30} fps={30} width={1920} height={1080} />
+    <Composition id="Lab" component={LabFin} durationInFrames={LAB_N * 60} fps={30} width={1920} height={1080} />
   </>
 );

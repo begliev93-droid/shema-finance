@@ -9,15 +9,20 @@ export const Ou: React.FC<{w: number; h: number}> = ({w, h}) => (
   <g>{[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy], i) => <path key={i} transform={`translate(${(sx * w) / 2},${(sy * h) / 2}) scale(${sx},${sy})`} d="M 0 0 Q 0 -50 40 -50 Q 70 -50 60 -25 Q 50 -5 30 -20 M 0 0 Q -50 0 -50 40 Q -50 70 -25 60 Q -5 50 -20 30" fill="none" stroke={C.gold} strokeWidth={10} strokeLinecap="round" />)}</g>
 );
 export const ChapterCard: React.FC<{title: string; dur?: number}> = ({title, dur = 45}) => {
-  const f = useCurrentFrame(); const s = pop(f, 0, 12); const o = lerp(f, dur - 10, dur, 1, 0);
-  const fs = fitSize(title, 900, 120);
-  return <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', opacity: o}}>
-    <svg width={1920} height={1080} viewBox="0 0 1920 1080"><g transform={`translate(960,540) scale(${s})`}>
-      <rect x={-560} y={-130} width={1120} height={260} rx={40} fill={C.indigo} stroke={OUT} strokeWidth={12} opacity={0.92} />
-      <rect x={-530} y={-100} width={1060} height={200} rx={28} fill="none" stroke={C.gold} strokeWidth={5} />
-      <Ou w={1060} h={200} />
-      <text x={0} y={fs * 0.36} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={fs} fill={C.cream} stroke={OUT} strokeWidth={14} paintOrder="stroke">{title}</text>
-    </g></svg></AbsoluteFill>;
+  // стиль «Схемы»: «ГЛАВА N» мелко + название крупно, тёмная плашка с янтарной линией
+  const f = useCurrentFrame(); const o = lerp(f, dur - 10, dur, 1, 0); const k = lerp(f, 0, 14, 0, 1);
+  const m = title.match(/^(Глава \d+)\.\s*(.+)$/); const label = m ? m[1].toUpperCase() : ''; const main = m ? m[2] : title;
+  const fs = fitSize(main, 1300, 96);
+  return <AbsoluteFill style={{opacity: o}}>
+    <svg width={1920} height={1080} viewBox="0 0 1920 1080">
+      <rect width={1920} height={1080} fill="#0E1726" opacity={0.55 * k} />
+      <g transform={`translate(${960 + (1 - k) * -120},540)`} opacity={k}>
+        <rect x={-760} y={-150} width={1520} height={300} rx={22} fill="#16233B" stroke="#14161F" strokeWidth={8} />
+        <rect x={-760} y={-150} width={1520 * k} height={10} fill="#FFB020" />
+        {label && <text x={-700} y={-60} fontFamily={FONT} fontWeight={800} fontSize={40} fill="#FFB020" letterSpacing={8}>{label}</text>}
+        <text x={-700} y={label ? 70 : 30} fontFamily={FONT} fontWeight={900} fontSize={fs} fill="#F3EBDD">{main}</text>
+      </g>
+    </svg></AbsoluteFill>;
 };
 export const TitleCard: React.FC<{title: string; sub: string}> = ({title, sub}) => {
   const f = useCurrentFrame(); const s1 = pop(f, 4, 16); const s2 = pop(f, 22, 14); const ouK = lerp(f, 0, 30, 0, 1);

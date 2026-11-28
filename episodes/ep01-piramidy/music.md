@@ -15,3 +15,8 @@
 | cash_register_open_universfield_567194.mp3 | Universfield | 567194 | 2.1 | короткий «дзинь» на панчах про деньги |
 | notification_universfield_494255.mp3 | Universfield | 494255 | 2.0 | уведомления «+60 000 ₽», чаты, «пирамиды сегодня» |
 | money_counter_fsc_95830.mp3 | freesound_community | 95830 | 4.9 | пересчёт денег: МММ, Мэдофф, OneCoin |
+| safe_open_fsc_87536.mp3 | freesound_community | 87536 | — | сейф/хранилище, «ведро опустело» у Мэдоффа |
+| whoosh_dragon_382724.mp3 | Dragon-Studio | 382724 | — | переходы, whip pan |
+| boom_universfield_294435.mp3 | Universfield | 294435 | — | обвалы, панчи, «Запомните эту цифру» |
+| keyboard_dragon_356116.mp3 | Dragon-Studio | 356116 | — | Маркополос, база данных OneCoin |
+| stamp_fsc_77797.mp3 | freesound_community | 77797 | — | штампы «ВСКРЫТО», «РАЗЫСКИВАЕТСЯ» |

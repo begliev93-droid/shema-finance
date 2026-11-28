@@ -11,7 +11,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Ep01" component={Ep01} durationInFrames={EP01_FRAMES} fps={30} width={1920} height={1080} defaultProps={{lang: 'ru'}} />
     <Composition id="Ep01Stills" component={Ep01Stills} durationInFrames={ep01shots.length} fps={30} width={1920} height={1080} />
     <Composition id="Thumb" component={Thumb} durationInFrames={1} fps={30} width={1280} height={720}
-      defaultProps={{img: 'thumb/ep01.jpg', lines: ['СХЕМА', 'ВСКРЫТА'], accent: 1}} />
+      defaultProps={{img: 'thumb/ep01.jpg', lines: ['30% В МЕСЯЦ?'], accent: 0}} />
     <Composition id="Lab" component={LabFin} durationInFrames={LAB_N * 60} fps={30} width={1920} height={1080} />
   </>
 );

@@ -38,6 +38,13 @@ export const LOOK: Record<string, HLook> = {
   student: {skin: P.skin2, hair: 'curly', hairC: '#3A2A1E', top: 'hoodie', topC: '#8A4A8A', top2: '#F2B84B', pants: '#2F3B55', shoes: '#E8E8E8'},
   director: {skin: P.skin1, hair: 'side', hairC: '#3A2E26', top: 'suit', topC: '#2A2E38', tie: '#8A2E3A', pants: '#2A2E38'},
   accountant: {skin: P.skin2, hair: 'bun', hairC: '#5A3A28', top: 'cardigan', topC: '#6A8A9A', top2: '#F4F0E6', glasses: 'round', pants: '#3A3A44'},
+  artyom: {skin: P.skin1, hair: 'side', hairC: '#5A4232', top: 'hoodie', topC: '#5E6A5A', top2: '#C9B88A', pants: '#2F3B55', shoes: '#E8E8E8', tall: 1.02},
+  kirill: {skin: P.skin2, hair: 'buzz', hairC: '#2A1E16', top: 'coat', topC: '#2A2E38', top2: '#3A3E48', pants: '#1E2230', shoes: '#1A1A1A', hat: 'cap', hatC: '#1A1C26'},
+  lesha: {skin: P.skin1, hair: 'curly', hairC: '#6B5240', top: 'tshirt', topC: '#E0644A', top2: '#F3EBDD', pants: '#2F3B55', shoes: '#E8E8E8', tall: 0.93},
+  max: {skin: P.skin2, hair: 'slick', hairC: '#1A1210', top: 'hoodie', topC: '#16161C', top2: '#C9A33A', pants: '#16161C', necklace: P.gold, facial: 'stubble', shoes: '#E8E8E8'},
+  artMom: {skin: P.skin1, hair: 'bob', hairC: '#8A5A3A', top: 'cardigan', topC: '#4A6A8A', top2: '#F4F0E6', lips: '#A85A63', pants: '#3A3A44'},
+  investigator: {skin: P.skin1, hair: 'short', hairC: '#4A3A2E', top: 'shirt', topC: '#DCE6F2', top2: '#DCE6F2', tie: '#2A3A5A', glasses: 'square', pants: '#2E3440', old: false},
+  lawyer: {skin: P.skin2, hair: 'long', hairC: '#3A2418', top: 'blazer', topC: '#2A2E38', top2: '#F4F0E6', lips: '#9A4A5A', pants: '#2A2E38'},
   victim: {skin: P.skin2, hair: 'side', hairC: '#4A3A2E', top: 'shirt', topC: '#C7D3E0', top2: '#C7D3E0', pants: '#3A4152', facial: 'stubble'},
 };
 

@@ -8,6 +8,7 @@ import {Ep01Stills} from './ep01/Stills';
 import {Ep02, EP02_FRAMES} from './ep02/Ep02';
 import {Ep03, EP03_FRAMES} from './ep03/Ep03';
 import {CastSheet} from './fin/CastSheet';
+import {Kidney15, K15_FRAMES} from './med/Kidney15';
 
 
 export const RemotionRoot: React.FC = () => (
@@ -21,5 +22,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Cast" component={CastSheet} durationInFrames={30} fps={30} width={1920} height={1080} defaultProps={{sheet: 0}} />
     <Composition id="Banner" component={Banner} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{guides: false}} />
     <Composition id="Lab" component={LabFin} durationInFrames={LAB_N * 60} fps={30} width={1920} height={1080} />
+    <Composition id="MedKidney15" component={Kidney15} durationInFrames={K15_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );

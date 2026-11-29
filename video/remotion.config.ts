@@ -5,3 +5,4 @@ const shell = '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-she
 if (fs.existsSync(shell)) Config.setBrowserExecutable(shell);
 Config.setVideoImageFormat('jpeg');
 Config.setConcurrency(4);
+Config.setChromiumOpenGlRenderer('angle'); // WebGL для 3D-сцен (@remotion/three)

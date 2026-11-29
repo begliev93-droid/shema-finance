@@ -30,4 +30,8 @@
 | phone_vibration_fsc_77849.mp3 | freesound_community | 77849 | вибрация телефона (29 с) |
 | phone_ringing_dragon_382734.mp3 | Dragon-Studio | 382734 | звонок телефона (8 с) |
 | hangup_fsc_104402.mp3 | freesound_community | 104402 | гудки / сброс звонка (3,6 с) |
+| atm_cash_alexjauk_481755.mp3 | alex_jauk | 481755 | выдача купюр в банкомате |
+| door_knock_tanweraman_505136.mp3 | tanweraman | 505136 | стук в дверь |
+| police_siren_dragon_397963.mp3 | Dragon-Studio | 397963 | полицейская сирена |
+| message_sent_chisper_638351.mp3 | chisper | 638351 | «сообщение отправлено» |
 Не хватает: толпа.

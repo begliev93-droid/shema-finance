@@ -1,14 +1,15 @@
 // medanatom — 3D-пилот 15 с: «What happens inside your kidneys when you don't drink water?»
 // Вертикаль 1080×1920, 30 fps. Всё 3D строится процедурно (Three.js через @remotion/three).
 import React, {useMemo} from 'react';
-import {AbsoluteFill, Easing, Sequence, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Easing, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {K15_LINES, K15_TOTAL} from './k15_voice';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {loadFonts} from '../lib/fonts';
 import {rnd} from '../lib/util';
 
-export const K15_FRAMES = 450;
+export const K15_FRAMES = K15_TOTAL;
 const W = 1080, H = 1920;
 const NAVY = '#06122b';
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -311,21 +312,19 @@ const Callout: React.FC<{x: number; y: number; tx: number; ty: number; text: str
 };
 
 type Cap = {from: number; to: number; text: string};
-const CAPS: Cap[] = [
-  {from: 0, to: 105, text: "Stop drinking water, and your kidneys notice within hours."},
-  {from: 105, to: 210, text: 'Your blood thickens. Less fluid reaches the filters.'},
-  {from: 210, to: 290, text: 'So your brain sends a hormone: ADH.'},
-  {from: 290, to: 390, text: 'It opens tiny water gates and pulls every drop back in.'},
-  {from: 390, to: 450, text: "That's why your pee turns dark."},
-];
+// реплика висит до начала следующей, чтобы не мигать в паузах
+const CAPS: Cap[] = K15_LINES.map((l, i) => ({...l, to: K15_LINES[i + 1]?.from ?? K15_TOTAL}));
 const Captions: React.FC = () => {
   const f = useCurrentFrame();
   const c = CAPS.find((k) => f >= k.from && f < k.to);
   if (!c) return null;
   const words = c.text.split(' ');
-  const per = (c.to - c.from - 12) / words.length;
-  // показываем по 3–4 слова, текущее слово — жёлтое
-  const cur = Math.min(words.length - 1, Math.floor((f - c.from) / per));
+  // слово подсвечивается пропорционально его длине внутри реальной реплики
+  const spoken = K15_LINES.find((l) => l.from === c.from)!;
+  const wts = words.map((w) => w.length + 2), tot = wts.reduce((a, b) => a + b, 0);
+  const starts = wts.map((_, i) => spoken.from + ((spoken.to - spoken.from) * wts.slice(0, i).reduce((a, b) => a + b, 0)) / tot);
+  let cur = 0; starts.forEach((st, i) => { if (f >= st) cur = i; });
+  const per = 0;
   const chunk = 4, start = Math.floor(cur / chunk) * chunk;
   const shown = words.slice(start, start + chunk);
   return (
@@ -334,7 +333,7 @@ const Captions: React.FC = () => {
       {shown.map((w, i) => {
         const idx = start + i;
         const on = idx === cur;
-        const s = on ? lin(f, c.from + idx * per, c.from + idx * per + 5, 1.08, 1) : 1;
+        const s = on ? lin(f, starts[idx] + per, starts[idx] + 5, 1.08, 1) : 1;
         return <span key={idx} style={{display: 'inline-block', color: on ? '#ffd84a' : '#fff', transform: `scale(${s})`}}>{w}</span>;
       })}
     </div>
@@ -377,8 +376,8 @@ export const Kidney15: React.FC = () => {
           <Callout x={300} y={420} tx={120} ty={330} text="Urine" at={90} color="#ffe08a" />
         </Fade>
       </Sequence>
-      <Sequence from={390} durationInFrames={60}>
-        <Fade dur={60} outF={0}><C3><SceneDrop /></C3>
+      <Sequence from={390} durationInFrames={K15_TOTAL - 390}>
+        <Fade dur={K15_TOTAL - 390} outF={0}><C3><SceneDrop /></C3>
           <UrineScale />
         </Fade>
       </Sequence>
@@ -388,6 +387,12 @@ export const Kidney15: React.FC = () => {
         No water for a day.<br /><span style={{color: '#7fd4ff'}}>Inside your kidneys:</span>
       </div>
       <Captions />
+      <Audio src={staticFile('med/k15_voice.mp3')} />
+      {/* музыка Pixabay (docs/music-safe-list.md), под голосом −20 дБ */}
+      <Audio src={staticFile('lib/music/cinematic_doc_leberch_628281.mp3')} volume={(fr) => 0.11 * lin(fr, 0, 10, 0, 1) * lin(fr, K15_TOTAL - 20, K15_TOTAL, 1, 0)} />
+      {[100, 205, 385].map((at) => (
+        <Sequence key={at} from={at} durationInFrames={30}><Audio src={staticFile('lib/sfx/whoosh_dragon_382724.mp3')} volume={0.22} /></Sequence>
+      ))}
     </AbsoluteFill>
   );
 };

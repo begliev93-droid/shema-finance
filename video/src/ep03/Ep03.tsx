@@ -22,12 +22,12 @@ const MUSIC: Seg[] = [
   M('anticipation_brotheration_164204', '001', '010'),
   M('documentary_verclub_577328', '010', '031'),
   M('corporate_tension_mfc_293059', '031', '045'),
-  M('cinematic_doc_leberch_628281', '045', '058'),
-  M('emotional_atlasaudio_640145', '058', '066'),
+  M('documentary_verclub_577328', '045', '058'),
+  M('anticipation_brotheration_164204', '058', '066'),
   M('anticipation_brotheration_164204', '066', '078', 60),
   M('corporate_tension_mfc_293059', '078', '091', 60),
   M('documentary_verclub_577328', '091', '113'),
-  M('emotional_atlasaudio_640145', '113', null, 40),
+  M('anticipation_brotheration_164204', '113', null, 40),
 ];
 const SFXN: Record<string, [number, number]> = {
   boom_universfield_294435: [80, 0.7], whoosh_dragon_382724: [16, 0.5], cash_register_open_universfield_567194: [60, 0.45], coins_dihumichi_410677: [120, 0.45],

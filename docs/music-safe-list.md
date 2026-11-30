@@ -1,6 +1,7 @@
 # Музыка: проверка Content ID (Pixabay, проверено 2026-11-28 по странице трека)
 
 ## ❌ НЕ использовать (на странице «Content ID Registered»)
+- ⛔ 2026-11-30: жалоба YouTube «314 Mix — Mel Scott & Jeremiah» на ep02/ep03 канала «Схема». Удалены из библиотеки ОБА подозрительных трека: "Cinematic Documentary" — leberch #628281 и "Emotional Cinematic" — AtlasAudio #640145. Треки leberch и AtlasAudio больше не брать вообще.
 - "Mysterious and Mystic" — ashot_danielyan #116127 (= «Into The Unreal Forest» на YouTube) — был в ep01, ep02
 - "Emotional" — alexgrohl #559739 — был в ep01, ep02
 - "Mystical Forest" — grand_project #384201

@@ -23,14 +23,14 @@ const M = (track: string, a: string, b: string | null, start = 0, vol = 1): Seg 
 const MUSIC: Seg[] = [
   M('anticipation_brotheration_164204', '001', '016'),
   M('documentary_verclub_577328', '016', '048'),
-  M('cinematic_doc_leberch_628281', '048', '077'),
+  M('documentary_verclub_577328', '048', '077'),
   M('anticipation_brotheration_164204', '077', '098', 20),
-  M('emotional_atlasaudio_640145', '098', '111'),
+  M('anticipation_brotheration_164204', '098', '111'),
   M('corporate_tension_mfc_293059', '111', '134'),
   M('anticipation_brotheration_164204', '134', '150', 50),
-  M('cinematic_doc_leberch_628281', '150', '178', 60),
+  M('documentary_verclub_577328', '150', '178', 60),
   M('corporate_tension_mfc_293059', '178', '206', 40),
-  M('emotional_atlasaudio_640145', '206', null),
+  M('anticipation_brotheration_164204', '206', null),
 ];
 // ---------- SFX ----------
 const SFXN: Record<string, [number, number]> = { // [длительность кадров, громкость]

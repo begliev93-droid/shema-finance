@@ -9,8 +9,6 @@
 | anticipation_brotheration_164204.mp3 | Cinematic Anticipation Build | brotheration_records | 164204 | 2:31 | нарастание, открытие, перед крахом |
 | corporate_tension_mfc_293059.mp3 | Corporate Tension Background | music_for_creators | 293059 | 2:58 | офис, Уолл-стрит, схема в действии |
 | documentary_verclub_577328.mp3 | Documentary | verclub_music | 577328 | 1:34 | нейтрально-документально, инфографика |
-| cinematic_doc_leberch_628281.mp3 | Cinematic Documentary | leberch | 628281 | 2:52 | история, ретро, масштаб ⚠ автор имеет треки с CID |
-| emotional_atlasaudio_640145.mp3 | Emotional Cinematic | AtlasAudio | 640145 | 2:19 | люди, сочувствие, финал ⚠ автор имеет треки с CID |
 
 ## SFX (Pixabay)
 | файл | автор | id | что |
@@ -35,3 +33,5 @@
 | police_siren_dragon_397963.mp3 | Dragon-Studio | 397963 | полицейская сирена |
 | message_sent_chisper_638351.mp3 | chisper | 638351 | «сообщение отправлено» |
 Не хватает: толпа.
+
+⛔ 2026-11-30: удалены leberch #628281 и AtlasAudio #640145 (жалоба Content ID «314 Mix — Mel Scott & Jeremiah»). Авторов leberch и AtlasAudio не использовать.

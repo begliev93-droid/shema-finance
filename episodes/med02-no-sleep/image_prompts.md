@@ -4,8 +4,8 @@
 - Формат **9:16** (Midjourney: `--ar 9:16`; ChatGPT: «vertical 9:16»), минимум 1080×1920.
 - **Без текста на картинках**: подписи, стрелки, таймер и субтитры я добавлю сам.
 - Главный объект держите в центре и в верхних 2/3 кадра: внизу субтитры и кнопки YouTube.
-- Файлы называйте `01.png` … `20.png`. Не получился кадр — пропустите, я закрою его 3D-вставкой.
-- **Один и тот же герой** в кадрах 01, 04, 07, 15, 18, 20: опишите его одинаково (например, «man in his 30s, short dark hair, grey hoodie»). Если генератор умеет сохранять персонажа (character reference / `--cref`), используйте это.
+- Файлы называйте `01.png` … `28.png`. Не получился кадр — пропустите, я закрою его 3D-вставкой.
+- **Один и тот же герой** в кадрах 01, 04, 07, 10, 15, 18, 20, 22, 24, 26, 27: опишите его одинаково (например, «man in his 30s, short dark hair, grey hoodie»). Если генератор умеет сохранять персонажа (character reference / `--cref`), используйте это.
 
 ## Общий стиль (добавлять в конец каждого промпта)
 ```
@@ -35,6 +35,19 @@ photorealistic medical 3D render, cinematic lighting, deep navy blue background,
 | 18 | S8 | Man in grey hoodie sleeping peacefully in bed, soft blue moonlight, calm |
 | 19 | S8 | Brain glowing healthy bright blue with clear fluid streaming through it, fresh and clean, sparkling particles |
 | 20 | S8 | Man in grey hoodie waking up refreshed in morning sunlight, opening the curtains, energetic |
+
+**Дополнительные кадры для 3-минутной версии:**
+
+| № | Сцена | Промпт |
+|---|---|---|
+| 21 | S2 | Coffee cup with caffeine molecules floating up and plugging receptors on a neuron like keys in locks, glowing |
+| 22 | S3 | Man in grey hoodie suddenly energetic late in the evening, city lights behind the window, a glowing clock inside his transparent head |
+| 23 | S3 | Tiny glowing cluster of cells deep in the center of the brain (the brain's internal clock) pulsing warm orange |
+| 24 | S5 | Man in grey hoodie staring at a notebook, memories as glowing fragments dissolving and falling away from his head |
+| 25 | S5 | Seahorse-shaped hippocampus deep in the brain, dim and flickering, glowing memory particles bouncing off it |
+| 26 | S8 | Man in grey hoodie sitting at a desk, eyes open but empty gaze, the room around him slightly frozen and faded |
+| 27 | S10 | Man in grey hoodie holding his head, red pain waves radiating, stress hormone particles flowing in his blood |
+| 28 | S11 | Dark hallway at night with distorted shadows and faint ghostly shapes, eerie hallucination, surreal |
 
 ## Что я добавлю поверх
 - Таймер HOUR 16 → 19 → 22 → 24.

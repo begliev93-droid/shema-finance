@@ -12,6 +12,7 @@ import {Kidney15, K15_FRAMES} from './med/Kidney15';
 import {ToonDemo, ToonSheet, ToonBones, TOON_FRAMES} from './toon/Demo';
 import {ToonDemo2} from './toon/Demo2';
 import {ToonDemo3} from './toon/Demo3';
+import {OrganPoster, OrganSheet} from './toon/Organs';
 
 
 export const RemotionRoot: React.FC = () => (
@@ -29,6 +30,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ToonDemo" component={ToonDemo} durationInFrames={TOON_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="ToonDemo2" component={ToonDemo2} durationInFrames={TOON_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="ToonDemo3" component={ToonDemo3} durationInFrames={TOON_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="OrganPoster" component={OrganPoster} durationInFrames={1} fps={30} width={1920} height={1080} />
+    <Composition id="OrganSheet" component={OrganSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="ToonSheet" component={ToonSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="ToonBones" component={ToonBones} durationInFrames={1} fps={30} width={1920} height={1080} />
   </>

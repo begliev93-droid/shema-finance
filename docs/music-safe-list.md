@@ -2,6 +2,7 @@
 
 ## ❌ НЕ использовать (на странице «Content ID Registered»)
 - ⛔ 2026-11-30: жалоба YouTube «314 Mix — Mel Scott & Jeremiah» на ep02/ep03 канала «Схема». Удалены из библиотеки ОБА подозрительных трека: "Cinematic Documentary" — leberch #628281 и "Emotional Cinematic" — AtlasAudio #640145. Треки leberch и AtlasAudio больше не брать вообще.
+- ⛔ 2026-12-01: вторая жалоба YouTube «Turning Tide — AtlasAudio» (это и есть «Emotional Cinematic» #640145 или его перезалив). AtlasAudio — полный запрет, включая «без метки» треки.
 - "Mysterious and Mystic" — ashot_danielyan #116127 (= «Into The Unreal Forest» на YouTube) — был в ep01, ep02
 - "Emotional" — alexgrohl #559739 — был в ep01, ep02
 - "Mystical Forest" — grand_project #384201
@@ -14,7 +15,7 @@
 - "Sahara Sunset…" — djovan #489155 (используем)
 - SFX: Wind Blowing — soundreality #457954; Horse neigh — kave_msri #373051
 - Таинственно-сказочное: "240924 - Enchanted / Whimsical / Fairy-tale" — WELC0MEИ0 #250405 (3:08) ★; "Whisper of the Forest Fairy" — DJMYRIDA #519507 (4:00); "The Misty Forest of the Celestial Realm" — Whatssmooth #432621 (3:38)
-- Тёплое/эмоциональное: "Tender Nostalgic Strings" — DesiFreeMusic #560980 (2:38) ★; "Atlas • Tajikistan" — vadim_makes_sound #567626 (3:35) ★; "Emotional Piano" — AtlasAudio #621564 (2:34); "Wedding Ceremony" — AtlasAudio #636765 (2:19)
+- Тёплое/эмоциональное: "Tender Nostalgic Strings" — DesiFreeMusic #560980 (2:38) ★; "Atlas • Tajikistan" — vadim_makes_sound #567626 (3:35) ★
 - Свой трек: "Тұман" (tension.mp3) — оригинал канала
 
 Правило: метка может появиться позже → перепроверять страницу при скачивании и смотреть «Авторские права» в YouTube Студии после загрузки.

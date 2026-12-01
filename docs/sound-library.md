@@ -35,3 +35,4 @@
 Не хватает: толпа.
 
 ⛔ 2026-11-30: удалены leberch #628281 и AtlasAudio #640145 (жалоба Content ID «314 Mix — Mel Scott & Jeremiah»). Авторов leberch и AtlasAudio не использовать.
+⛔ 2026-12-01: жалоба «Turning Tide — AtlasAudio». AtlasAudio — полный запрет.

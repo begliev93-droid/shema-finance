@@ -4,3 +4,4 @@ out/
 *.wav
 video/node_modules/
 video/out/
+video/public/sfx/med/

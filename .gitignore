@@ -5,3 +5,4 @@ out/
 video/node_modules/
 video/out/
 video/public/sfx/med/
+__pycache__/

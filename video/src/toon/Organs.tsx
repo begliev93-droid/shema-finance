@@ -74,7 +74,7 @@ export const Face: React.FC<{e: Expr; lidColor: string; f: number; name: string;
       {e.cry > 0.05 && [0, 1].map((k) => {
         const t = (f * 0.025 + k * 0.5 + (sx > 0 ? 0.27 : 0)) % 1;
         return <mesh key={k} geometry={SPH} position={[sx * 0.06, -0.08 - t * 0.3, 0.05]} scale={[0.024 * e.cry, 0.032 * e.cry, 0.02]}>
-          <meshPhysicalMaterial color="#aee4ff" emissive="#3aa0ff" emissiveIntensity={0.5} roughness={0.02} transmission={0.5} />
+          <meshPhysicalMaterial color="#aee4ff" emissive="#3aa0ff" emissiveIntensity={0.5} roughness={0.02} clearcoat={1} transparent opacity={0.85} />
         </mesh>;
       })}
     </group>

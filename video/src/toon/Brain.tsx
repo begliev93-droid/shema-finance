@@ -10,7 +10,7 @@ import {loadFonts} from '../lib/fonts';
 
 // ---------- геометрия мозга ----------
 function brainGeo() {
-  const g = new THREE.SphereGeometry(1, 300, 220);
+  const g = new THREE.SphereGeometry(1, 200, 150);
   const p = g.attributes.position as THREE.BufferAttribute, v = new THREE.Vector3(), n = new THREE.Vector3();
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i);
@@ -76,7 +76,7 @@ export const BrainChar: React.FC<{f: number; e: Expr; pos?: [number, number, num
       {/* капли пота при панике */}
       {sweat > 0 && [0, 1].map((k) => {
         const t = (f * 0.03 + k * 0.5) % 1;
-        return <mesh key={k} position={[0.55 + k * 0.1, 0.35 - t * 0.5, 0.7]} scale={[0.05 * sweat, 0.07 * sweat, 0.05]}><sphereGeometry args={[1, 16, 12]} /><meshPhysicalMaterial color="#bfe8ff" roughness={0.02} transmission={0.5} emissive="#4ab0ff" emissiveIntensity={0.3} /></mesh>;
+        return <mesh key={k} position={[0.55 + k * 0.1, 0.35 - t * 0.5, 0.7]} scale={[0.05 * sweat, 0.07 * sweat, 0.05]}><sphereGeometry args={[1, 16, 12]} /><meshPhysicalMaterial color="#bfe8ff" roughness={0.02} clearcoat={1} transparent opacity={0.85} emissive="#4ab0ff" emissiveIntensity={0.3} /></mesh>;
       })}
       {headset && <group>
         {/* дуга по продольной щели, амбушюры на височных долях, микрофон к рту */}

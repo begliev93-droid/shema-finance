@@ -62,7 +62,7 @@ export const GlassShot: React.FC<SceneP> = ({d, v = {}}) => {
       <mesh position={[0, -0.64, 0]}><cylinderGeometry args={[0.95, 0.95, 0.06, 64]} /><meshPhysicalMaterial color="#dfefff" transparent opacity={0.35} /></mesh>
       {/* кровь — уровень растёт, при переполнении стекает */}
       <mesh position={[0, -0.62 + Math.min(1.25, fill) * 1.04, 0]} scale={[1, Math.min(1.25, fill), 1]}>
-        <cylinderGeometry args={[1.0, 0.93, 2.08, 64]} /><meshPhysicalMaterial color={blood} roughness={0.15 + thick * 0.4} clearcoat={1 - thick * 0.6} transmission={0.15} />
+        <cylinderGeometry args={[1.0, 0.93, 2.08, 64]} /><meshPhysicalMaterial color={blood} roughness={0.15 + thick * 0.4} clearcoat={1 - thick * 0.6} />
       </mesh>
       {fill > 1.1 && [-0.7, 0.2, 0.8].map((x, i) => <mesh key={i} position={[x, 1.6 - ((f * 0.03 + i * 0.3) % 1) * 2.2, 0.95]} geometry={SPH} scale={[0.09, 0.18, 0.09]} material={sk('#a8101e')} />)}
       {/* кубики сахара тонут; последний — падает сверху */}
@@ -124,7 +124,7 @@ export const StarchShot: React.FC<SceneP> = ({d}) => {
       <Stage w="mouth" f={f} />
       <Cam pos={[0, 0.6, L(f, 0, d, 7.5, 6.3)]} look={[0, 0.3, 0]} fov={36} />
       {/* дождик слюны */}
-      {Array.from({length: 40}, (_, i) => <mesh key={i} geometry={SPH} position={[(rnd(i) - 0.5) * 12, 4 - ((f * 0.05 + rnd(i * 3)) % 1) * 6, -1 - rnd(i * 5) * 4]} scale={[0.04, 0.09, 0.04]}><meshPhysicalMaterial color="#cfe8ff" transmission={0.6} roughness={0.05} transparent opacity={0.6} /></mesh>)}
+      {Array.from({length: 40}, (_, i) => <mesh key={i} geometry={SPH} position={[(rnd(i) - 0.5) * 12, 4 - ((f * 0.05 + rnd(i * 3)) % 1) * 6, -1 - rnd(i * 5) * 4]} scale={[0.04, 0.09, 0.04]}><meshPhysicalMaterial color="#cfe8ff" roughness={0.05} clearcoat={1} transparent opacity={0.55} /></mesh>)}
       {/* цепочка крахмала: глюкозы держатся за руки, пары отделяются (мальтоза) */}
       {Array.from({length: N}, (_, i) => {
         const pair = Math.floor(i / 2), side = i % 2;

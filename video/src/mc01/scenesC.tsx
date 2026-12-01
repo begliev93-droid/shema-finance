@@ -134,7 +134,7 @@ export const MuscleShot: React.FC<SceneP> = ({d, v = {}}) => {
         const r = c.r * (1 - inn * 0.75);
         return <Glucose key={i} p={[Math.cos(c.a) * r * 1.2, c.y * (1 - inn * 0.5), Math.sin(c.a) * r * 0.5 + 0.6]} f={f} seed={i} mood={rise > 0.5 ? 'happy' : 'sad'} s={0.5 * (1 - inn * 0.6)} />;
       })}
-      {st === 'exercise' && [0, 1, 2].map((k) => <mesh key={k} geometry={SPH} position={[-2.8 + k * 0.3, 1.9 + Math.sin(f * 0.3 + k) * 0.1, 0.8]} scale={[0.06, 0.1, 0.06]}><meshPhysicalMaterial color="#bfe8ff" transmission={0.5} roughness={0.02} /></mesh>)}
+      {st === 'exercise' && [0, 1, 2].map((k) => <mesh key={k} geometry={SPH} position={[-2.8 + k * 0.3, 1.9 + Math.sin(f * 0.3 + k) * 0.1, 0.8]} scale={[0.06, 0.1, 0.06]}><meshPhysicalMaterial color="#bfe8ff" roughness={0.02} clearcoat={1} transparent opacity={0.8} /></mesh>)}
     </C3>
   );
 };

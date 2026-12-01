@@ -80,7 +80,7 @@ export const PortalShot: React.FC<SceneP> = ({d}) => {
   return (
     <C3>
       <Stage w="blood" f={f} />
-      <Cam pos={[cp.x, cp.y + 0.5, cp.z + 0.2]} look={[lk.x, lk.y + 0.2, lk.z]} fov={50} />
+      <Cam pos={[cp.x, cp.y + 0.5, cp.z + 0.2]} look={[lk.x, lk.y + 0.2, lk.z]} fov={50} orbit={0} yaw={0} />
       <mesh geometry={tube}><meshPhysicalMaterial color="#7a3a8a" roughness={0.35} clearcoat={0.6} side={THREE.BackSide} emissive="#2a0a30" /></mesh>
       {Array.from({length: 24}, (_, i) => { const p = curve.getPoint(i / 24), tg = curve.getTangent(i / 24); return <mesh key={i} position={p} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), tg)}><torusGeometry args={[1.08, 0.05, 8, 40]} /><meshStandardMaterial color="#b060c0" emissive="#5a1a6a" emissiveIntensity={0.6} /></mesh>; })}
       {cars.map((c, i) => {

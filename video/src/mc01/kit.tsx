@@ -1,6 +1,6 @@
 // mc01 «Торт»: общий 3D-набор — живые молекулы, двери-транспортёры, ферменты, клетки, окружения.
 import React, {useMemo} from 'react';
-import {Easing, interpolate, useVideoConfig} from 'remotion';
+import {Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
@@ -26,10 +26,16 @@ const mBlack = () => M('eyeB', () => new THREE.MeshPhysicalMaterial({color: '#14
 const mMouth = () => M('mouth', () => new THREE.MeshStandardMaterial({color: '#4a0e1c', roughness: 0.6}));
 
 // ---------- холст ----------
-export const Cam: React.FC<{pos: number[]; look: number[]; fov?: number; shake?: number; f?: number}> = ({pos, look, fov = 35, shake = 0, f = 0}) => {
+export const Cam: React.FC<{pos: number[]; look: number[]; fov?: number; shake?: number; f?: number; orbit?: number; yaw?: number}> = ({pos, look, fov = 35, shake = 0, f, orbit = 0.22, yaw = 0.16}) => {
   const {camera} = useThree();
-  const sx = shake ? (Math.sin(f * 2.3) + Math.sin(f * 3.7)) * 0.02 * shake : 0, sy = shake ? Math.sin(f * 2.9) * 0.02 * shake : 0;
-  camera.position.set(pos[0] + sx, pos[1] + sy, pos[2]);
+  const cf = useCurrentFrame();
+  const fr = f ?? cf;
+  const sx = shake ? (Math.sin(fr * 2.3) + Math.sin(fr * 3.7)) * 0.02 * shake : 0, sy = shake ? Math.sin(fr * 2.9) * 0.02 * shake : 0;
+  // облёт: поворот точки камеры вокруг цели по Y (медленно, плавно) + приподнятый ракурс
+  const a = yaw + orbit * Math.sin(fr * 0.012);
+  const dx = pos[0] - look[0], dz = pos[2] - look[2];
+  const px = look[0] + dx * Math.cos(a) + dz * Math.sin(a), pz = look[2] - dx * Math.sin(a) + dz * Math.cos(a);
+  camera.position.set(px + sx, pos[1] + sy + 0.15 * Math.sin(fr * 0.009), pz);
   (camera as THREE.PerspectiveCamera).fov = fov; (camera as THREE.PerspectiveCamera).updateProjectionMatrix();
   camera.lookAt(look[0], look[1], look[2]);
   return null;
@@ -66,7 +72,7 @@ export const Stage: React.FC<{w: World; f: number; floor?: boolean; floorColor?:
       <hemisphereLight args={[W.key, W.bg, 0.6]} />
       <directionalLight position={[4, 7, 6]} intensity={2.3} color={W.key} castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8} />
       <directionalLight position={[-6, 3, -4]} intensity={2.2} color={W.rim} />
-      {floor && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.2, 0]} receiveShadow><planeGeometry args={[60, 60]} /><meshPhysicalMaterial color={floorColor ?? W.fog} roughness={0.35} clearcoat={0.5} /></mesh>}
+      {floor && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.2, 0]} receiveShadow><planeGeometry args={[60, 60]} /><meshPhysicalMaterial color={floorColor ?? W.fog} roughness={0.6} clearcoat={0.15} /></mesh>}
       {pts.map((b, i) => <mesh key={i} geometry={SPH} position={[b.x + Math.sin(f * 0.01 + i) * 0.3, b.y + Math.sin(f * 0.02 + i * 2) * 0.2, b.z]} scale={b.s} material={glow(W.bokeh[b.c], 1.2)} />)}
     </>
   );
@@ -103,6 +109,13 @@ export const Eyes: React.FC<{mood?: Mood; f: number; seed?: number; look?: [numb
 };
 
 // ---------- молекулы-жители ----------
+// выдавленный многоугольник со скруглённой фаской (объёмная «конфета»)
+const polyGeo = (n: number, r: number, depth: number) => {
+  const sh = new THREE.Shape();
+  for (let i = 0; i <= n; i++) { const a = Math.PI / 2 + (i * 2 * Math.PI) / n; const x = Math.cos(a) * r, y = Math.sin(a) * r; i ? sh.lineTo(x, y) : sh.moveTo(x, y); }
+  const g = new THREE.ExtrudeGeometry(sh, {depth, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.06, bevelSegments: 6, curveSegments: 8});
+  g.translate(0, 0, -depth / 2); g.computeVertexNormals(); return g;
+};
 type MolP = {p: [number, number, number]; f: number; seed?: number; mood?: Mood; s?: number; rot?: number; walk?: number; look?: [number, number]; glowI?: number};
 const Feet: React.FC<{f: number; walk: number; seed: number; y: number; c: string}> = ({f, walk, seed, y, c}) => {
   const ph = f * 0.35 + seed * 3;
@@ -110,16 +123,16 @@ const Feet: React.FC<{f: number; walk: number; seed: number; y: number; c: strin
 };
 const bobY = (f: number, walk: number, seed: number) => Math.abs(Math.sin(f * 0.35 + seed * 3)) * 0.05 * walk + Math.sin(f * 0.05 + seed) * 0.02;
 export const Glucose: React.FC<MolP & {color?: string}> = ({p, f, seed = 0, mood = 'happy', s = 1, rot = 0, walk = 0, look, color = '#e3f2ff', glowI = 0}) => (
-  <group position={[p[0], p[1] + bobY(f, walk, seed) * s, p[2]]} rotation={[0, rot, walk ? Math.sin(f * 0.35 + seed * 3) * 0.08 : 0]} scale={s}>
-    <mesh geometry={G('hex', () => new THREE.CylinderGeometry(0.3, 0.3, 0.16, 6).rotateX(Math.PI / 2).rotateZ(Math.PI / 6))} material={sk(color, {emissive: new THREE.Color('#4aa8ff'), emissiveIntensity: glowI})} castShadow />
-    <group position={[0, 0.0, 0.085]}><Eyes mood={mood} f={f} seed={seed} look={look} s={1.15} /></group>
+  <group position={[p[0], p[1] + bobY(f, walk, seed) * s, p[2]]} rotation={[0.08, rot + 0.35 * Math.sin(seed * 1.7 + 0.5) + 0.12 * Math.sin(f * 0.03 + seed), walk ? Math.sin(f * 0.35 + seed * 3) * 0.08 : 0]} scale={s}>
+    <mesh geometry={G('hex3', () => polyGeo(6, 0.27, 0.2))} material={sk(color, {emissive: new THREE.Color('#4aa8ff'), emissiveIntensity: glowI})} castShadow />
+    <group position={[0, 0.0, 0.175]}><Eyes mood={mood} f={f} seed={seed} look={look} s={1.15} /></group>
     {walk > 0 && <Feet f={f} walk={walk} seed={seed} y={-0.3} c="#a8c8f0" />}
   </group>
 );
 export const Fructose: React.FC<MolP> = ({p, f, seed = 0, mood = 'smirk', s = 1, rot = 0, walk = 0, look}) => (
-  <group position={[p[0], p[1] + bobY(f, walk, seed) * s, p[2]]} rotation={[0, rot, walk ? Math.sin(f * 0.35 + seed * 3) * 0.1 : 0]} scale={s}>
-    <mesh geometry={G('pent', () => new THREE.CylinderGeometry(0.29, 0.29, 0.16, 5).rotateX(Math.PI / 2))} material={sk('#ffa53a')} castShadow />
-    <group position={[0, 0.0, 0.085]}><Eyes mood={mood} f={f} seed={seed + 5} look={look} s={1.1} /></group>
+  <group position={[p[0], p[1] + bobY(f, walk, seed) * s, p[2]]} rotation={[0.08, rot - 0.3 * Math.sin(seed * 1.3 + 0.8) + 0.12 * Math.sin(f * 0.03 + seed), walk ? Math.sin(f * 0.35 + seed * 3) * 0.1 : 0]} scale={s}>
+    <mesh geometry={G('pent3', () => polyGeo(5, 0.26, 0.2))} material={sk('#ffa53a')} castShadow />
+    <group position={[0, 0.0, 0.175]}><Eyes mood={mood} f={f} seed={seed + 5} look={look} s={1.1} /></group>
     {walk > 0 && <Feet f={f} walk={walk} seed={seed + 1} y={-0.28} c="#d0782a" />}
   </group>
 );
@@ -190,7 +203,10 @@ export const Cell: React.FC<{p: [number, number, number]; r: number; color: stri
   const k = 1 + pulse * Math.sin(f * 0.25) * 0.03;
   return (
     <group position={p} scale={[k, 1 / k, k]}>
-      <mesh geometry={SPH} scale={r} renderOrder={2}><meshPhysicalMaterial color={color} transparent opacity={opacity} roughness={0.25} clearcoat={0.8} depthWrite={false} side={THREE.DoubleSide} sheen={1} sheenColor="#ffffff" /></mesh>
+      <mesh geometry={SPH} scale={r} renderOrder={2}><meshPhysicalMaterial color={color} transparent opacity={opacity} roughness={0.2} clearcoat={1} depthWrite={false} side={THREE.DoubleSide} sheen={1} sheenColor="#ffffff" /></mesh>
+      <mesh geometry={SPH} scale={r * 1.04} renderOrder={3}><shaderMaterial transparent depthWrite={false} side={THREE.BackSide} blending={THREE.AdditiveBlending} uniforms={{c: {value: new THREE.Color(color).lerp(new THREE.Color('#ffffff'), 0.5)}}}
+        vertexShader={'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }'}
+        fragmentShader={'uniform vec3 c; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.0 - abs(dot(vN, vV)), 3.0); gl_FragColor = vec4(c * f * 1.4, f * 0.9); }'} /></mesh>
       <mesh geometry={SPH} scale={r * 0.28} position={[r * 0.2, r * 0.15, -r * 0.3]} material={sk(nucleus)} />
       {children}
     </group>

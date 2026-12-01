@@ -13,7 +13,7 @@ import {loadFonts} from '../lib/fonts';
 const SPH = new THREE.SphereGeometry(1, 48, 32);
 const cap = (r: number, l: number) => new THREE.CapsuleGeometry(r, l, 10, 20);
 
-const Env: React.FC = () => {
+export const Env: React.FC = () => {
   const {gl, scene} = useThree();
   useMemo(() => {
     const pm = new THREE.PMREMGenerator(gl);
@@ -22,7 +22,7 @@ const Env: React.FC = () => {
   }, [gl, scene]);
   return null;
 };
-const Cam: React.FC<{pos: number[]; look: number[]; fov?: number}> = ({pos, look, fov = 30}) => {
+export const Cam: React.FC<{pos: number[]; look: number[]; fov?: number}> = ({pos, look, fov = 30}) => {
   const {camera} = useThree();
   camera.position.set(pos[0], pos[1], pos[2]);
   (camera as THREE.PerspectiveCamera).fov = fov; (camera as THREE.PerspectiveCamera).updateProjectionMatrix();
@@ -40,13 +40,13 @@ const wet = () => {
   wetTex = new THREE.CanvasTexture(c); wetTex.wrapS = wetTex.wrapT = THREE.RepeatWrapping; wetTex.repeat.set(3, 3);
   return wetTex;
 };
-const skin = (color: string, o: Partial<THREE.MeshPhysicalMaterialParameters> = {}) => new THREE.MeshPhysicalMaterial({
+export const skin = (color: string, o: Partial<THREE.MeshPhysicalMaterialParameters> = {}) => new THREE.MeshPhysicalMaterial({
   bumpMap: wet(), bumpScale: 0.35,
   color, roughness: 0.32, clearcoat: 0.55, clearcoatRoughness: 0.25, sheen: 0.8,
   sheenColor: new THREE.Color(color).lerp(new THREE.Color('#ffd6c8'), 0.55), sheenRoughness: 0.35, ...o});
 
 // ---------- лицо (общий для всех органов) ----------
-const Face: React.FC<{e: Expr; lidColor: string; f: number; name: string; s?: number; eyeGap?: number; iris?: string}> = ({e, lidColor, f, name, s = 1, eyeGap = 0.2, iris = '#3b6fd8'}) => {
+export const Face: React.FC<{e: Expr; lidColor: string; f: number; name: string; s?: number; eyeGap?: number; iris?: string}> = ({e, lidColor, f, name, s = 1, eyeGap = 0.2, iris = '#3b6fd8'}) => {
   const mW = useMemo(() => skin('#ffffff', {roughness: 0.1, clearcoat: 1, sheen: 0}), []);
   const mD = useMemo(() => skin('#140b10', {roughness: 0.15, clearcoat: 1, sheen: 0}), []);
   const mI = useMemo(() => skin(iris, {roughness: 0.15, clearcoat: 1, sheen: 0}), [iris]);

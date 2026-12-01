@@ -1,0 +1,60 @@
+=== НАЗВАНИЕ (основное) ===
+What happens inside your body when you eat a whole cake? | Body Control
+
+=== ЗАПАСНЫЕ (для A/B-теста «Тест и сравнение») ===
+1) Your blood holds 1 teaspoon of sugar. A cake brings 56. Here's what happens
+2) The hormone behind Ozempic is already in your gut — what a cake really does inside you
+
+=== ОПИСАНИЕ ===
+Your whole bloodstream holds about one teaspoon of sugar. One slice of cake brings seven. A whole cake — over fifty. So where does it all go?
+
+In this episode of Body Control, your brain takes you inside: sweet receptors, the enzyme that breaks up sucrose, the gut's secret phone call to the pancreas (the GLP-1 behind Ozempic), beta cells and their 10,000 insulin "keys", muscle doors that hide inside the cell, glycogen, fructose — and why HbA1c remembers your last three months.
+
+💬 Sugar or bread — which one would you give up? Tell me in the comments.
+
+⏱ Chapters
+0:00 One teaspoon vs a whole cake
+0:44 Tongue: sweet receptors & dopamine
+1:20 Starch, amylase & the stomach
+1:50 Intestine: sucrose, sucrase, SGLT1, GLUT5, GLUT2
+2:35 The gut calls ahead: GIP, GLP-1 & Ozempic
+3:26 Pancreas: islets & beta cells
+3:48 How a beta cell fires (ATP → K_ATP → Ca²⁺)
+4:45 Insulin keys & GLUT4 doors in muscle
+5:25 Glycogen, glucagon & fat cells
+5:49 The brain's VIP access
+6:11 Fructose takes a different road
+6:44 Two hours later · HbA1c · normal values (ADA)
+7:23 When the key stops working
+7:43 Next episode
+
+📚 Sources
+• Guyton & Hall Textbook of Medical Physiology
+• ADA Standards of Care in Diabetes 2025 (Section 2: Diagnosis)
+• Wasserman DH. Four grams of glucose. Am J Physiol Endocrinol Metab 2009
+• Nelson G et al. Mammalian sweet taste receptors. Cell 2001
+• Nauck MA, Meier JJ. Incretin hormones: their role in health and disease. Diabetes Obes Metab 2018
+• Lau J et al. Discovery of semaglutide. J Med Chem 2015
+• Rorsman P, Ashcroft FM. Pancreatic β-cell electrical activity and insulin secretion. Physiol Rev 2018
+• DeFronzo RA et al. The effect of insulin on the disposal of intravenous glucose. Diabetes 1981
+• Richter EA, Hargreaves M. Exercise, GLUT4, and skeletal muscle glucose uptake. Physiol Rev 2013
+• Jang C et al. The small intestine converts dietary fructose into glucose and organic acids. Cell Metab 2018
+• Mergenthaler P et al. Sugar for the brain. Trends Neurosci 2013
+
+⚠️ Educational content only — not medical advice. Numbers are typical adult values; individual results vary. Talk to your doctor about your own blood sugar.
+
+Animation & sound design: original (Body Control / medanatom). No music used.
+
+#health #biology #insulin #diabetes #ozempic #anatomy #physiology
+
+=== ТЕГИ (< 500 символов) ===
+what happens when you eat cake, insulin explained, how insulin works, blood sugar, glucose metabolism, GLP-1, ozempic how it works, semaglutide, beta cells, pancreas, GLUT4, glycogen, fructose liver, HbA1c, prediabetes, diabetes explained, sugar and body, physiology animation, medical animation, body control, medanatom
+
+=== НАСТРОЙКИ ===
+• Аудитория: НЕ для детей.
+• Категория: Образование (Education). Язык видео: английский.
+• «Изменённый/синтетический контент»: ставить «Да», если голос — ИИ-клон реального человека; если обычный синтетический голос диктора без имитации человека и мультфильм — YouTube этого не требует, но галочка честнее и ничем не вредит.
+• Закреплённый комментарий: «Sugar or bread — which one would you give up? 🍰🍞 Next episode: what your liver does with alcohol.»
+• Конечная заставка (последние 8 с): подписка + плейлист Body Control.
+• Субтитры: загрузить narrator.txt как расшифровку (YouTube выровняет сам).
+• Shorts из серии (вертикаль): «Your blood holds only 1 teaspoon of sugar», «The hormone behind Ozempic lives in your gut», «Each beta cell holds 10,000 insulin keys», «Your brain doesn't need insulin».

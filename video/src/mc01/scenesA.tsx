@@ -27,8 +27,8 @@ export const ControlShot: React.FC<SceneP> = ({d, v = {}}) => {
   const hearts = useMemo(() => Array.from({length: 18}, (_, i) => ({a: rnd(i) * Math.PI * 2, r: 1.1 + rnd(i * 3) * 0.6, sp: 0.5 + rnd(i * 5), ph: rnd(i * 7) * 60})), []);
   return (
     <C3 exposure={1.2}>
-      <color attach="background" args={['#060c1c']} />
-      <fog attach="fog" args={['#060c1c', 8, 18]} />
+      <color attach="background" args={['#2a0a20']} />
+      <fog attach="fog" args={['#2a0a20', 9, 22]} />
       <Cam pos={[0.9 - close * 0.7, cy, cz]} look={[0, 0.5, 0]} fov={36} shake={mood === 'panic' ? 1 : 0} f={f} />
       <RoomLights />
       <ControlRoom f={f} glucose={g} alert={v.alert} />

@@ -52,10 +52,10 @@ export const C3: React.FC<{children: React.ReactNode; exposure?: number}> = ({ch
 // ---------- окружения ----------
 export type World = 'blood' | 'gut' | 'cell' | 'liver' | 'lab' | 'mouth' | 'void';
 const WORLD: Record<World, {bg: string; fog: string; key: string; rim: string; bokeh: string[]}> = {
-  blood: {bg: '#3a0610', fog: '#5a0c1a', key: '#ffd6c8', rim: '#ff6a7a', bokeh: ['#ff5a6a', '#ffb0a0']},
+  blood: {bg: '#4a0814', fog: '#6a1020', key: '#ffd6c8', rim: '#ff8a7a', bokeh: ['#ff5a6a', '#ffb0a0']},
   gut: {bg: '#5a1a30', fog: '#7a2a40', key: '#fff0e6', rim: '#ffb0c8', bokeh: ['#ffc0d0', '#ffe0b0']},
-  cell: {bg: '#1a2050', fog: '#2a2f6a', key: '#fff2ea', rim: '#7fd0ff', bokeh: ['#9fe0ff', '#ffd2a0']},
-  liver: {bg: '#3a1408', fog: '#5a2010', key: '#ffe6d0', rim: '#ffb060', bokeh: ['#ffb060', '#ffe0a0']},
+  cell: {bg: '#5a2030', fog: '#8a3a40', key: '#fff2ea', rim: '#ffc0a0', bokeh: ['#ffd2a0', '#ff9a8a']},
+  liver: {bg: '#6a2a1a', fog: '#8a3a24', key: '#ffe6d0', rim: '#ffb060', bokeh: ['#ffb060', '#ffe0a0']},
   lab: {bg: '#060c1c', fog: '#060c1c', key: '#fff0e4', rim: '#3fd8ff', bokeh: ['#5ff2ff', '#46ff9a']},
   mouth: {bg: '#4a0a20', fog: '#6a1430', key: '#fff0f0', rim: '#c080ff', bokeh: ['#ff9ad0', '#c8a0ff']},
   void: {bg: '#0d1630', fog: '#0d1630', key: '#ffffff', rim: '#7fd0ff', bokeh: ['#9fe0ff', '#ffffff']},
@@ -73,7 +73,47 @@ export const Stage: React.FC<{w: World; f: number; floor?: boolean; floorColor?:
       <directionalLight position={[4, 7, 6]} intensity={2.3} color={W.key} castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8} />
       <directionalLight position={[-6, 3, -4]} intensity={2.2} color={W.rim} />
       {floor && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.2, 0]} receiveShadow><planeGeometry args={[60, 60]} /><meshPhysicalMaterial color={floorColor ?? W.fog} roughness={0.6} clearcoat={0.15} /></mesh>}
-      {pts.map((b, i) => <mesh key={i} geometry={SPH} position={[b.x + Math.sin(f * 0.01 + i) * 0.3, b.y + Math.sin(f * 0.02 + i * 2) * 0.2, b.z]} scale={b.s} material={glow(W.bokeh[b.c], 1.2)} />)}
+      <Tissue w={w} f={f} />
+      {pts.slice(0, w === 'gut' || w === 'mouth' ? bokeh : 14).map((b, i) => <mesh key={i} geometry={SPH} position={[b.x + Math.sin(f * 0.01 + i) * 0.3, b.y + Math.sin(f * 0.02 + i * 2) * 0.2, b.z]} scale={b.s} material={glow(W.bokeh[b.c], 1.2)} />)}
+    </>
+  );
+};
+
+// ---------- окружение «внутри тела»: полость ткани, соседние клетки, капилляры с эритроцитами, волокна ----------
+const TISSUE: Partial<Record<World, {wall: string; cells: string[]; nuc: string; cap: string}>> = {
+  cell: {wall: '#b85a58', cells: ['#f2b48a', '#eaa07a', '#f6c49a'], nuc: '#b06a9a', cap: '#d8303f'},   // ткань поджелудочной
+  liver: {wall: '#b0583a', cells: ['#c8644a', '#d07454', '#b85a3e'], nuc: '#7a3a6a', cap: '#d8303f'},  // печёночные балки
+  blood: {wall: '#8a1a2a', cells: ['#c8384a', '#b02a3a', '#d84a5a'], nuc: '#7a1a4a', cap: '#ff3b48'},  // стенка сосуда (эндотелий)
+  gut: {wall: '#c86a80', cells: ['#f0a0b4', '#e88aa0', '#f4b0c0'], nuc: '#a05a8a', cap: '#d8303f'},
+};
+export const Tissue: React.FC<{w: World; f: number}> = ({w, f}) => {
+  const T = TISSUE[w];
+  const cells = useMemo(() => Array.from({length: 34}, (_, i) => {
+    const a = -Math.PI * 0.95 + rnd(i * 2.1 + 3) * Math.PI * 0.9, el = (rnd(i * 4.3) - 0.35) * 1.1, R = 11 + rnd(i * 6.1) * 3;
+    return {x: Math.cos(a) * R * Math.cos(el), y: Math.sin(el) * R * 0.8 + 1, z: Math.sin(a) * R * Math.cos(el), r: 1.6 + rnd(i * 7.7) * 1.4, c: i % 3, ph: rnd(i) * 6};
+  }), []);
+  const caps = useMemo(() => [0, 1].map((k) => new THREE.CatmullRomCurve3(Array.from({length: 6}, (_, i) => new THREE.Vector3(-16 + i * 6.4, (k ? 4 : -0.5) + Math.sin(i * 1.7 + k) * 1.6, -7.5 - k * 1.5 + Math.cos(i * 1.3 + k * 2) * 1.5)))), []);
+  const capGeo = useMemo(() => caps.map((c) => new THREE.TubeGeometry(c, 100, 0.42, 16, false)), [caps]);
+  const fibers = useMemo(() => Array.from({length: 10}, (_, i) => ({x: (rnd(i * 9.1) - 0.5) * 20, y: (rnd(i * 3.7) - 0.3) * 8, z: -5 - rnd(i * 5.3) * 4, r: rnd(i * 2.9) * 3})), []);
+  if (!T) return null;
+  return (
+    <>
+      {/* полость: стенка ткани вокруг */}
+      <mesh geometry={SPH} scale={17} material={M('cav' + w, () => skin(T.wall, {side: THREE.BackSide, roughness: 0.5, clearcoat: 0.3}))} />
+      {/* соседние клетки, слегка «дышат», с ядрами */}
+      {cells.map((c, i) => {
+        const k = 1 + Math.sin(f * 0.04 + c.ph) * 0.03;
+        return <group key={i} position={[c.x, c.y, c.z]} scale={[c.r * k, c.r / k, c.r * k]}>
+          <mesh geometry={SPH} material={sk(T.cells[c.c], {roughness: 0.35, clearcoat: 0.5})} />
+          <mesh geometry={SPH} position={[0.25, 0.2, 0.55]} scale={0.38} material={sk(T.nuc)} />
+        </group>;
+      })}
+      {/* капилляры с бегущими эритроцитами */}
+      {capGeo.map((g, k) => <mesh key={k} geometry={g} material={M('capw' + w, () => new THREE.MeshPhysicalMaterial({color: T.cap, roughness: 0.25, clearcoat: 0.8, transparent: true, opacity: 0.75, sheen: 1, sheenColor: new THREE.Color('#ffb0b0')}))} />)}
+      {caps.map((c, k) => Array.from({length: 7}, (_, i) => { const t = ((f * 0.0025 * (k ? 1.3 : 1) + i / 7) % 1); const p = c.getPoint(t);
+        return <mesh key={k + '_' + i} geometry={rbcGeo()} position={p} rotation={[i, i * 2 + f * 0.02, 0]} scale={0.3} material={sk('#ff3b48')} />; }))}
+      {/* волокна межклеточного матрикса */}
+      {fibers.map((b, i) => <mesh key={i} position={[b.x, b.y, b.z]} rotation={[b.r, b.r * 1.7, b.r * 0.6]} geometry={G('fiber', () => new THREE.CapsuleGeometry(0.05, 5, 4, 8))} material={sk(T.cells[0], {roughness: 0.6})} />)}
     </>
   );
 };

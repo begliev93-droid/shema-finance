@@ -134,11 +134,39 @@ const Monitor: React.FC<{m: Mon; f: number; pos: [number, number, number]; rotY:
   );
 };
 
+// стена «внутри черепа»: складчатая кора + сеть нейронов с бегущими импульсами
+const cortexGeo = () => {
+  const g = new THREE.PlaneGeometry(34, 16, 220, 110); const p = g.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i);
+    const u = 1.3 * (x + 0.8 * Math.sin(0.55 * y + 0.3 * x)), v = 1.3 * (y + 0.8 * Math.sin(0.5 * x - 0.2 * y));
+    const fsum = Math.sin(u) + Math.sin(v) + 0.6 * Math.sin(0.7 * (u + v));
+    p.setZ(i, 0.55 * (1 - Math.exp(-fsum * fsum * 1.5)) + 0.6 * Math.sin(x * 0.25) * Math.cos(y * 0.3)); }
+  g.computeVertexNormals(); return g;
+};
+const CortexWall: React.FC<{f: number}> = ({f}) => {
+  const g = useMemo(cortexGeo, []);
+  const nodes = useMemo(() => Array.from({length: 26}, (_, i) => new THREE.Vector3((Math.sin(i * 12.9898) * 43758.5453 % 1) * 13, 0.5 + (Math.sin(i * 78.233) * 12543.1 % 1) * 3.2, -4.6)), []);
+  const links = useMemo(() => { const out: [number, number][] = []; nodes.forEach((a, i) => nodes.forEach((b, j) => { if (j > i && a.distanceTo(b) < 3.2) out.push([i, j]); })); return out.slice(0, 40); }, [nodes]);
+  return (
+    <group>
+      <mesh geometry={g} position={[0, 2, -5.6]}><meshPhysicalMaterial color="#b0506a" roughness={0.4} clearcoat={0.5} sheen={1} sheenColor="#ffb0c8" /></mesh>
+      {links.map(([i, j], k) => { const a = nodes[i], b = nodes[j]; const mid = a.clone().add(b).multiplyScalar(0.5); const len = a.distanceTo(b);
+        const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+        const t = ((f * 0.02 + k * 0.37) % 1); const pulse = a.clone().lerp(b, t);
+        return <group key={k}>
+          <mesh position={mid} quaternion={q}><cylinderGeometry args={[0.02, 0.02, len, 6]} /><meshStandardMaterial color="#ffd0e0" emissive="#ff7ab0" emissiveIntensity={0.6} /></mesh>
+          <mesh position={pulse}><sphereGeometry args={[0.07, 10, 8]} /><meshStandardMaterial color="#ffffff" emissive="#7ff0ff" emissiveIntensity={3} toneMapped={false} /></mesh>
+        </group>; })}
+      {nodes.map((n, i) => <mesh key={i} position={n}><sphereGeometry args={[0.16, 16, 12]} /><meshStandardMaterial color="#ffe0ec" emissive="#ff6aa8" emissiveIntensity={0.9 + 0.6 * Math.sin(f * 0.1 + i)} /></mesh>)}
+    </group>
+  );
+};
+
 export const ControlRoom: React.FC<{f: number; glucose?: number; alert?: string}> = ({f, glucose = 5.0, alert}) => (
   <>
     {/* пол и задняя стена */}
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.6, 0]} receiveShadow><planeGeometry args={[30, 30]} /><meshPhysicalMaterial color="#0c1426" roughness={0.25} metalness={0.4} clearcoat={0.6} /></mesh>
-    <mesh position={[0, 2, -5.5]}><planeGeometry args={[30, 12]} /><meshStandardMaterial color="#0a1124" /></mesh>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.6, 0]} receiveShadow><planeGeometry args={[30, 30]} /><meshPhysicalMaterial color="#3a1028" roughness={0.75} clearcoat={0.1} /></mesh>
+    <CortexWall f={f} />
     {/* дуга мониторов */}
     {MONS.map((m0, i) => {
       const m = m0.title === 'PLASMA GLUCOSE' ? {...m0, value: glucose.toFixed(1), unit: glucose >= 7 ? 'mmol/L ↑' : 'mmol/L', alarm: glucose >= 7, color: glucose >= 7.8 ? '#ff5a6a' : glucose >= 6.2 ? '#ffcf3a' : '#46ff9a'}
@@ -178,8 +206,8 @@ const PosterScene: React.FC = () => {
   const f = useCurrentFrame() + 30;
   return (
     <>
-      <color attach="background" args={['#060c1c']} />
-      <fog attach="fog" args={['#060c1c', 8, 18]} />
+      <color attach="background" args={['#2a0a20']} />
+      <fog attach="fog" args={['#2a0a20', 9, 22]} />
       <Env />
       <Cam pos={[0.9, 0.9, 6.2]} look={[0, 0.55, 0]} fov={36} />
       <RoomLights />

@@ -59,9 +59,43 @@ const cap = (r: number, len: number) => {
   return capCache.get(k)!;
 };
 
-const useMat = (color: string, xray: boolean, opts: Partial<THREE.MeshPhysicalMaterialParameters> = {}) =>
-  useMemo(() => new THREE.MeshPhysicalMaterial({color, roughness: 0.62, sheen: 1, sheenColor: new THREE.Color(color).lerp(new THREE.Color('#ffffff'), 0.45), sheenRoughness: 0.45,
-    clearcoat: 0.15, transparent: xray, opacity: xray ? 0.22 : 1, depthWrite: !xray, ...opts}), [color, xray]);
+// Плюшевый режим: матовый ворс (bump-текстура из коротких волосков) + сильный sheen по краю
+export const PlushCtx = React.createContext(false);
+let furTex: THREE.CanvasTexture | null = null, knitTex: THREE.CanvasTexture | null = null;
+const makeTex = (kind: 'fur' | 'knit') => {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#808080'; g.fillRect(0, 0, 512, 512);
+  let seed = kind === 'fur' ? 7 : 3;
+  const r = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  if (kind === 'fur') {
+    for (let i = 0; i < 26000; i++) {
+      const x = r() * 512, y = r() * 512, a = -Math.PI / 2 + (r() - 0.5) * 0.9, l = 4 + r() * 9, v = Math.floor(60 + r() * 150);
+      g.strokeStyle = `rgb(${v},${v},${v})`; g.lineWidth = 0.6 + r() * 0.9;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+    }
+  } else {
+    for (let y = 0; y < 512; y += 16) for (let x = 0; x < 512; x += 12) {
+      const gr = g.createLinearGradient(x, y, x + 6, y + 16); gr.addColorStop(0, '#d0d0d0'); gr.addColorStop(1, '#404040');
+      g.fillStyle = gr; g.beginPath(); g.ellipse(x + 3, y + 8, 3.5, 8, 0.5, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.ellipse(x + 9, y + 8, 3.5, 8, -0.5, 0, Math.PI * 2); g.fill();
+    }
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(kind === 'fur' ? 7 : 10, kind === 'fur' ? 7 : 3);
+  return t;
+};
+const useMat = (color: string, xray: boolean, opts: Partial<THREE.MeshPhysicalMaterialParameters> = {}, kind: 'fur' | 'knit' | 'plain' = 'plain') => {
+  const plush = React.useContext(PlushCtx);
+  return useMemo(() => {
+    const m = new THREE.MeshPhysicalMaterial({color, roughness: 0.62, sheen: 1, sheenColor: new THREE.Color(color).lerp(new THREE.Color('#ffffff'), 0.45), sheenRoughness: 0.45,
+      clearcoat: 0.15, transparent: xray, opacity: xray ? 0.22 : 1, depthWrite: !xray, ...opts});
+    if (plush && kind !== 'plain' && typeof document !== 'undefined') {
+      if (kind === 'fur') { furTex = furTex ?? makeTex('fur'); m.bumpMap = furTex; m.bumpScale = 0.9; m.roughness = 0.93; m.clearcoat = 0; m.sheenRoughness = 0.32; m.sheenColor = new THREE.Color(color).lerp(new THREE.Color('#fff4e6'), 0.6); }
+      else { knitTex = knitTex ?? makeTex('knit'); m.bumpMap = knitTex; m.bumpScale = 3; m.roughness = 0.9; m.clearcoat = 0; m.sheen = 0.5; }
+    }
+    return m;
+  }, [color, xray, plush, kind]);
+};
 
 // Кость в рентген-режиме: сустав (шар) + стержень до следующего сустава
 const Bone: React.FC<{len: number; show: boolean}> = ({len, show}) => !show ? null : (
@@ -73,9 +107,10 @@ const Bone: React.FC<{len: number; show: boolean}> = ({len, show}) => !show ? nu
 
 // ---------- голова (лицо в единицах R=0.5) ----------
 export const Head: React.FC<{expr: Expr; fur: string; belly: string; blink: number; xray?: boolean; f: number}> = ({expr, fur, belly, blink, xray = false, f}) => {
-  const mFur = useMat(fur, xray), mBelly = useMat(belly, xray);
+  const mFur = useMat(fur, xray, {}, 'fur'), mBelly = useMat(belly, xray, {}, 'fur');
   const mDark = useMat('#1b1012', xray, {roughness: 0.3, sheen: 0, clearcoat: 0.8});
   const mWhite = useMat('#fbfbf6', xray, {roughness: 0.15, sheen: 0, clearcoat: 1});
+  const mIris = useMat('#5a3418', xray, {roughness: 0.2, sheen: 0, clearcoat: 1});
   const mMouth = useMat('#4a1418', xray, {sheen: 0}), mTongue = useMat('#e0606a', xray, {sheen: 0});
   const e = expr;
   const lid = Math.max(e.lid, blink);
@@ -92,14 +127,15 @@ export const Head: React.FC<{expr: Expr; fur: string; belly: string; blink: numb
     return (
       <group position={[px, 0.07, 0.39]}>
         <mesh geometry={SPH} scale={[0.095, 0.11, 0.07]} material={mWhite} />
-        <mesh geometry={SPH} position={[lx, ly - 0.005, 0.055]} scale={[0.058, 0.068, 0.03]} material={mDark} />
+        <mesh geometry={SPH} position={[lx, ly - 0.005, 0.05]} scale={[0.064, 0.074, 0.03]} material={mIris} />
+        <mesh geometry={SPH} position={[lx, ly - 0.005, 0.058]} scale={[0.04, 0.048, 0.03]} material={mDark} />
         <mesh geometry={SPH} position={[lx + 0.02, ly + 0.03, 0.08]} scale={0.016} material={mWhite} />
         {/* верхнее веко: полусфера, поворотом закрывает глаз; при грусти наклонено внутрь */}
         <group rotation={[0, 0, sx * e.brow * -0.18]}>
           <mesh geometry={HEMI} scale={[0.104, 0.12, 0.08]} rotation={[-0.75 + lid * 2.25, 0, 0]} material={mFur} />
         </group>
         {/* бровь */}
-        <mesh geometry={cap(0.022, 0.1)} position={[sx * 0.005, 0.15 + e.browUp + e.brow * -0.012, 0.04]} rotation={[0, 0, Math.PI / 2 + sx * e.brow * 0.38]} material={mDark} />
+        <mesh geometry={cap(0.022, 0.1)} position={[sx * 0.005, 0.15 + e.browUp + e.brow * -0.012, -0.005]} rotation={[0, 0, Math.PI / 2 + sx * e.brow * 0.38]} material={mDark} />
         {/* слеза */}
         {e.cry > 0.05 && [0, 1].map((k) => {
           const t = ((f * 0.025 + k * 0.5 + (sx > 0 ? 0.27 : 0)) % 1);
@@ -150,7 +186,7 @@ export const Bear: React.FC<{name: string; f: number; pose: Partial<Pose>; expr:
   // таз держит ступни на земле: высота от углов бедра и колена
   const legY = (hip: number, knee: number) => L1 * Math.cos(hip) + L2 * Math.cos(hip + knee) + footH;
   const hipY = p.sitY ?? Math.max(legY(p.lHip, p.lKnee), legY(p.rHip, p.rKnee));
-  const mFur = useMat(fur, xray), mBelly = useMat(belly, xray), mScarf = useMat(scarf ?? '#c62f3a', xray, {sheen: 0.6});
+  const mFur = useMat(fur, xray, {}, 'fur'), mBelly = useMat(belly, xray, {}, 'fur'), mScarf = useMat(scarf ?? '#c62f3a', xray, {sheen: 0.6}, 'knit');
   const [tw, th, td] = B.torso;
   const shoulderY = th * 1.25, shoulderX = tw * 0.92;
   const neckY = th * 1.5;

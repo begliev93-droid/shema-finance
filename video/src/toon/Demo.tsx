@@ -14,7 +14,7 @@ const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const io = Easing.inOut(Easing.cubic);
 const L = (f: number, a: number, b: number, x: number, y: number, e = io) => interpolate(f, [a, Math.max(b, a + 1)], [x, y], {...cl, easing: e});
 
-const Cam: React.FC<{pos: number[]; look: number[]; fov?: number}> = ({pos, look, fov = 32}) => {
+export const Cam: React.FC<{pos: number[]; look: number[]; fov?: number}> = ({pos, look, fov = 32}) => {
   const {camera} = useThree();
   camera.position.set(pos[0], pos[1], pos[2]);
   (camera as THREE.PerspectiveCamera).fov = fov;
@@ -49,7 +49,7 @@ const Village: React.FC = () => {
   );
 };
 
-const Rain: React.FC<{f: number; shelter?: {x: number; z: number; r: number; y: number}}> = ({f, shelter}) => {
+export const Rain: React.FC<{f: number; shelter?: {x: number; z: number; r: number; y: number}}> = ({f, shelter}) => {
   const N = 1600;
   const seeds = useMemo(() => Array.from({length: N}, (_, i) => [(rnd(i) - 0.5) * 22, rnd(i * 2.3) * 9, (rnd(i * 4.1) - 0.5) * 14 - 1, 0.8 + rnd(i * 7.7) * 0.5]), []);
   const geo = useMemo(() => new THREE.BufferGeometry(), []);
@@ -65,7 +65,7 @@ const Rain: React.FC<{f: number; shelter?: {x: number; z: number; r: number; y: 
   return <lineSegments geometry={geo}><lineBasicMaterial color="#a9c6ff" transparent opacity={0.45} /></lineSegments>;
 };
 
-const Lantern: React.FC<{x: number; z: number; f: number}> = ({x, z, f}) => {
+export const Lantern: React.FC<{x: number; z: number; f: number}> = ({x, z, f}) => {
   const fl = 1 + 0.08 * Math.sin(f * 0.6) + 0.05 * Math.sin(f * 1.7);
   return (
     <group position={[x, 0, z]}>
@@ -77,17 +77,17 @@ const Lantern: React.FC<{x: number; z: number; f: number}> = ({x, z, f}) => {
   );
 };
 
-const Umbrella: React.FC<{open: number}> = ({open}) => (
+export const Umbrella: React.FC<{open: number}> = ({open}) => (
   <group>
     <mesh position={[0, 0.3, 0]}><cylinderGeometry args={[0.025, 0.025, 0.75, 8]} /><meshStandardMaterial color="#3a2a22" /></mesh>
     <group position={[0, 0.66, 0]} scale={[0.25 + 0.75 * open, 0.35 + 0.65 * open, 0.25 + 0.75 * open]}>
-      <mesh castShadow><sphereGeometry args={[0.95, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2.6]} /><meshPhysicalMaterial color="#e4b43a" roughness={0.5} side={THREE.DoubleSide} sheen={0.5} /></mesh>
+      <mesh castShadow><sphereGeometry args={[0.95, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2.6]} /><meshPhysicalMaterial color="#e23a45" emissive="#5a0a10" roughness={0.45} side={THREE.DoubleSide} sheen={0.5} /></mesh>
     </group>
   </group>
 );
 
 // ---------- сюжетный клип 8 с ----------
-const RainScene: React.FC = () => {
+export const RainScene: React.FC<{v2?: boolean}> = ({v2 = false}) => {
   const f = useCurrentFrame();
   // папа идёт слева (кадры 0–105), останавливается, приседает, раскрывает зонт
   const wk = L(f, 95, 115, 1, 0);
@@ -127,20 +127,30 @@ const RainScene: React.FC = () => {
   const umbX = 0.45, umbZ = 0.45;
   return (
     <>
-      <color attach="background" args={['#0d1530']} />
-      <fog attach="fog" args={['#18213f', 12, 34]} />
-      <Cam pos={[cx + Math.sin(f * 0.02) * 0.08, cy + Math.sin(f * 0.031) * 0.05, cz]} look={[-0.1, 1.25, 0]} />
-      <ambientLight intensity={0.35} color="#7088c8" />
+      {!v2 && <color attach="background" args={['#0d1530']} />}
+      <fog attach="fog" args={v2 ? ['#3a4a70', 16, 40] : ['#18213f', 12, 34]} />
+      {v2
+        ? <Cam pos={[cx * 0.5 + Math.sin(f * 0.02) * 0.06, 1.45 + Math.sin(f * 0.031) * 0.04, cz + 2.4]} look={[-0.15, 1.15, 0]} fov={30} />
+        : <Cam pos={[cx + Math.sin(f * 0.02) * 0.08, cy + Math.sin(f * 0.031) * 0.05, cz]} look={[-0.1, 1.25, 0]} />}
+      <ambientLight intensity={v2 ? 0.45 : 0.35} color="#7088c8" />
       <hemisphereLight args={['#6f8fd8', '#1a1420', 0.5]} />
-      <directionalLight position={[-6, 9, 5]} intensity={1.3} color="#9fb7ff" castShadow shadow-mapSize={[2048, 2048]}
+      <directionalLight position={v2 ? [1, 9, -3] : [-6, 9, 5]} intensity={1.3} color="#9fb7ff" castShadow shadow-mapSize={[2048, 2048]}
         shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8} shadow-bias={-0.0004} />
-      <directionalLight position={[4, 3, -6]} intensity={1.6} color="#5a7dff" />
-      <Village />
-      <Lantern x={1.45} z={0.9} f={f} />
+      {/* контровой лунный свет сзади — как на фоне */}
+      <directionalLight position={[4, 3, -6]} intensity={v2 ? 2.6 : 1.6} color="#5a7dff" />
+      {v2 && <>
+        {/* тёплые фонари с картинки: справа и слева */}
+        <pointLight position={[4.2, 3.2, -1.5]} intensity={30} distance={14} decay={1.4} color="#ffb060" />
+        <pointLight position={[-4.5, 2.8, -2.5]} intensity={18} distance={12} decay={1.4} color="#ffb060" />
+        {/* ловец теней: невидимая мостовая */}
+        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[40, 40]} /><shadowMaterial opacity={0.38} /></mesh>
+      </>}
+      {!v2 && <Village />}
+      {!v2 && <Lantern x={1.45} z={0.9} f={f} />}{v2 && <pointLight position={[1.4, 0.6, 1.2]} intensity={10} distance={5} decay={1.5} color="#ffb060" />}
       <Bear name="dad" f={f} pose={dadPose} expr={dadExpr} {...DAD} handSide={1}
         hand={raise > 0.01 ? <group quaternion={upright}><Umbrella open={raise} /></group> : null} />
       <Bear name="cub" f={f} pose={cubPose} expr={cubExpr} child {...CUB} />
-      <Rain f={f} shelter={raise > 0.6 ? {x: umbX, z: umbZ, r: 1.15, y: 2.7} : undefined} />
+      {!v2 || true ? <Rain f={f} shelter={raise > 0.6 ? {x: umbX, z: umbZ, r: 1.15, y: 2.7} : undefined} /> : null}
     </>
   );
 };

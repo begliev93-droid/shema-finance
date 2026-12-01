@@ -11,7 +11,9 @@ import {hash, rnd} from '../lib/util';
 import {loadFonts} from '../lib/fonts';
 
 const SPH = new THREE.SphereGeometry(1, 48, 32);
-const cap = (r: number, l: number) => new THREE.CapsuleGeometry(r, l, 10, 20);
+const CAPC = new Map<string, THREE.CapsuleGeometry>();
+const cap = (r: number, l: number) => { const k = r + '_' + l; if (!CAPC.has(k)) CAPC.set(k, new THREE.CapsuleGeometry(r, l, 10, 20)); return CAPC.get(k)!; };
+const LIDG = new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2);
 
 export const Env: React.FC = () => {
   const {gl, scene} = useThree();
@@ -58,6 +60,7 @@ export const Face: React.FC<{e: Expr; lidColor: string; f: number; name: string;
   const mouth = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
     new THREE.Vector3(-w, y0 + e.smile * 0.05, -0.03), new THREE.Vector3(0, y0 - e.smile * 0.025, 0.012), new THREE.Vector3(w, y0 + e.smile * 0.05, -0.03)]), 20, 0.014, 8, false),
   [Math.round(e.smile * 40), Math.round(w * 400)]);
+  React.useEffect(() => () => mouth.dispose(), [mouth]);
   const eye = (sx: number) => (
     <group position={[sx * eyeGap, 0.05, 0]}>
       <mesh geometry={SPH} scale={[0.1, 0.125, 0.07]} material={mW} />
@@ -65,7 +68,7 @@ export const Face: React.FC<{e: Expr; lidColor: string; f: number; name: string;
       <mesh geometry={SPH} position={[e.lookX * 0.035, e.lookY * 0.03, 0.062]} scale={[0.036, 0.044, 0.03]} material={mD} />
       <mesh geometry={SPH} position={[e.lookX * 0.035 + 0.022, e.lookY * 0.03 + 0.032, 0.085]} scale={0.017} material={mW} />
       <group rotation={[0, 0, sx * e.brow * -0.18]}>
-        <mesh geometry={new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2)} scale={[0.108, 0.135, 0.08]} rotation={[-1.2 + lid * 2.75, 0, 0]} material={mL} />
+        <mesh geometry={LIDG} scale={[0.108, 0.135, 0.08]} rotation={[-1.2 + lid * 2.75, 0, 0]} material={mL} />
       </group>
       <mesh geometry={cap(0.022, 0.11)} position={[0, 0.18 + e.browUp + e.brow * -0.015, 0.02]} rotation={[0, 0, Math.PI / 2 + sx * e.brow * 0.38]} material={mD} />
       {e.cry > 0.05 && [0, 1].map((k) => {

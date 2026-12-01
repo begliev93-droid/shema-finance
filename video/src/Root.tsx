@@ -14,6 +14,7 @@ import {ToonDemo2} from './toon/Demo2';
 import {ToonDemo3} from './toon/Demo3';
 import {OrganPoster, OrganSheet} from './toon/Organs';
 import {BrainPoster, BrainSheet} from './toon/Brain';
+import {Mc01, MC01_FRAMES, Mc01Stills, MC01_STILLS} from './mc01/Mc01';
 
 
 export const RemotionRoot: React.FC = () => (
@@ -35,6 +36,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="OrganSheet" component={OrganSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="BrainPoster" component={BrainPoster} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="BrainSheet" component={BrainSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
+    <Composition id="Mc01" component={Mc01} durationInFrames={MC01_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="Mc01Stills" component={Mc01Stills} durationInFrames={MC01_STILLS} fps={30} width={1920} height={1080} />
     <Composition id="ToonSheet" component={ToonSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="ToonBones" component={ToonBones} durationInFrames={1} fps={30} width={1920} height={1080} />
   </>

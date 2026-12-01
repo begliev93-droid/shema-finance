@@ -123,7 +123,8 @@ const monTex = (m: Mon, f: number) => {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 };
 const Monitor: React.FC<{m: Mon; f: number; pos: [number, number, number]; rotY: number}> = ({m, f, pos, rotY}) => {
-  const tex = useMemo(() => (typeof document === 'undefined' ? null : monTex(m, f)), [m, f]);
+  const tex = useMemo(() => (typeof document === 'undefined' ? null : monTex(m, f)), [m.title, m.value, m.alarm, m.color, f]);
+  React.useEffect(() => () => { tex?.dispose(); }, [tex]); // без утечки текстур на длинном рендере
   return (
     <group position={pos} rotation={[0, rotY, 0]}>
       <mesh><boxGeometry args={[2.05, 1.32, 0.08]} /><meshPhysicalMaterial color="#1a2236" metalness={0.6} roughness={0.35} /></mesh>
@@ -133,13 +134,15 @@ const Monitor: React.FC<{m: Mon; f: number; pos: [number, number, number]; rotY:
   );
 };
 
-const ControlRoom: React.FC<{f: number}> = ({f}) => (
+export const ControlRoom: React.FC<{f: number; glucose?: number; alert?: string}> = ({f, glucose = 5.0, alert}) => (
   <>
     {/* пол и задняя стена */}
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.6, 0]} receiveShadow><planeGeometry args={[30, 30]} /><meshPhysicalMaterial color="#0c1426" roughness={0.25} metalness={0.4} clearcoat={0.6} /></mesh>
     <mesh position={[0, 2, -5.5]}><planeGeometry args={[30, 12]} /><meshStandardMaterial color="#0a1124" /></mesh>
     {/* дуга мониторов */}
-    {MONS.map((m, i) => {
+    {MONS.map((m0, i) => {
+      const m = m0.title === 'PLASMA GLUCOSE' ? {...m0, value: glucose.toFixed(1), unit: glucose >= 7 ? 'mmol/L ↑' : 'mmol/L', alarm: glucose >= 7, color: glucose >= 7.8 ? '#ff5a6a' : glucose >= 6.2 ? '#ffcf3a' : '#46ff9a'}
+        : alert && m0.title.startsWith('LIVER') ? {...m0, title: alert, value: '!', unit: '', alarm: true, color: '#ff5a6a'} : m0;
       const a = (i - 2) * 0.43;
       return <Monitor key={m.title} m={m} f={f + i * 13} pos={[Math.sin(a) * 5.6, 1.45 + (i % 2) * 0.35, -Math.cos(a) * 5.6 + 1.5]} rotY={-a} />;
     })}
@@ -162,7 +165,7 @@ const ControlRoom: React.FC<{f: number}> = ({f}) => (
   </>
 );
 
-const RoomLights: React.FC = () => (
+export const RoomLights: React.FC = () => (
   <>
     <ambientLight intensity={0.25} color="#8fb0ff" />
     <spotLight position={[2.5, 5, 4]} angle={0.5} penumbra={0.6} intensity={60} color="#fff0e4" castShadow />

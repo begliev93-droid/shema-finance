@@ -7,3 +7,4 @@ video/out/
 video/public/sfx/med/
 __pycache__/
 video/public/med/mc01/*.wav
+video/public/clip01/*.mp3

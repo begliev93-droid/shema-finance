@@ -9,6 +9,6 @@ Clean thin outlines, soft gradients, realistic adult proportions, dramatic contr
 Do not depict a real person's exact likeness — stylized character only.
 
 ## Текст поверх (1–3 слова)
-A: «$32 МЛРД → 0» («0» красным)
+A: «$32 МЛРД / В НОЛЬ» («В НОЛЬ» красным)
 B: «ИХ ПОТРАТИЛИ» («ПОТРАТИЛИ» красным)
 C: «10 ДНЕЙ» («10» жёлтым)

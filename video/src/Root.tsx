@@ -8,6 +8,7 @@ import {Ep01Stills} from './ep01/Stills';
 import {Ep02, EP02_FRAMES} from './ep02/Ep02';
 import {Ep03, EP03_FRAMES} from './ep03/Ep03';
 import {Ep04, EP04_FRAMES} from './ep04/Ep04';
+import {Ep05, EP05_FRAMES} from './ep05/Ep05';
 import {CastSheet} from './fin/CastSheet';
 
 
@@ -16,6 +17,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Ep01" component={Ep01} durationInFrames={EP01_FRAMES} fps={30} width={1920} height={1080} defaultProps={{lang: 'ru'}} />
     <Composition id="Ep02" component={Ep02} durationInFrames={EP02_FRAMES} fps={30} width={1920} height={1080} defaultProps={{lang: 'ru'}} />
     <Composition id="Ep04" component={Ep04} durationInFrames={EP04_FRAMES} fps={30} width={1920} height={1080} defaultProps={{lang: 'ru'}} />
+    <Composition id="Ep05" component={Ep05} durationInFrames={EP05_FRAMES} fps={30} width={1920} height={1080} defaultProps={{lang: 'ru'}} />
     <Composition id="Ep03" component={Ep03} durationInFrames={EP03_FRAMES} fps={30} width={1920} height={1080} defaultProps={{lang: 'ru'}} />
     <Composition id="Ep01Stills" component={Ep01Stills} durationInFrames={ep01shots.length} fps={30} width={1920} height={1080} />
     <Composition id="Thumb" component={Thumb} durationInFrames={1} fps={30} width={1280} height={720}

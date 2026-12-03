@@ -56,6 +56,19 @@ export const LOOK: Record<string, HLook> = {
   skeptic: {skin: P.skin1, hair: 'bald', hairC: '#CFC9C0', top: 'sweater', topC: '#B9A98A', glasses: 'square', old: true, pants: '#5A5246'},
   journo: {skin: P.skin2, hair: 'long', hairC: '#2A1E16', top: 'shirt', topC: '#E8EEF6', top2: '#E8EEF6', glasses: 'square', lips: '#9A4A5A', pants: '#3A4050'},
   dima: {skin: P.skin3, hair: 'short', hairC: '#1E1510', top: 'hoodie', topC: '#3E5A7A', pants: '#2E3440', shoes: '#E8E8E8'},
+  // ep05 «Свиной забой» (собирательные образы; Хейнс — стилизованный образ)
+  marina: {skin: P.skin1, hair: 'bob', hairC: '#6B4A32', top: 'cardigan', topC: '#9A6A7A', top2: '#F1E4D3', pants: '#3A3F4E', lips: '#B0606A', earrings: P.gold},
+  olga: {skin: P.skin1, hair: 'ponytail', hairC: '#8A5A3A', top: 'sweater', topC: '#4F7C8A', pants: '#2F3B55', lips: '#A85A63'},
+  timur: {skin: P.skin3, hair: 'short', hairC: '#1A1210', top: 'tshirt', topC: '#5A6A7A', pants: '#2E3440', shoes: '#E8E8E8', tall: 1.02},
+  alex: {skin: P.skin2, hair: 'side', hairC: '#3A2A1E', top: 'shirt', topC: '#F4F6FA', top2: '#F4F6FA', pants: '#C8B898', facial: 'stubble', wide: 1.08},
+  timMom: {skin: P.skin3, hair: 'bun', hairC: '#3A2A20', top: 'cardigan', topC: '#7A5A8A', top2: '#EDE3D2', pants: '#3A3A44', old: true, lips: '#9A5A5A'},
+  guard: {skin: P.skin3, hair: 'buzz', hairC: '#14100C', top: 'uniform', topC: '#2E3A2A', top2: '#2E3A2A', pants: '#2A3226', hat: 'cap', hatC: '#22281E', wide: 1.15},
+  boss: {skin: P.skin2, hair: 'slick', hairC: '#14100C', top: 'shirt', topC: '#1E1E24', top2: '#1E1E24', pants: '#1E1E24', necklace: P.gold, glasses: 'square'},
+  hr: {skin: P.skin2, hair: 'long', hairC: '#1E1510', top: 'blazer', topC: '#E8E2D6', top2: '#F4F0E6', lips: '#C0505A', earrings: P.gold, pants: '#3A3A44'},
+  model: {skin: P.skin2, hair: 'ponytail', hairC: '#2A1E16', top: 'tshirt', topC: '#2A2E38', pants: '#2E3440', lips: '#A85A63'},
+  hanes: {skin: P.skin1, hair: 'side', hairC: '#B8B2AA', top: 'suit', topC: '#2A3040', tie: '#3E5C8A', glasses: 'square', old: true, wide: 1.1, pants: '#2A3040'},
+  soldier: {skin: P.skin3, hair: 'buzz', hairC: '#14100C', top: 'uniform', topC: '#4A5A30', top2: '#4A5A30', pants: '#3A4A26', hat: 'cap', hatC: '#3A4A26'},
+  lawyerX: {skin: P.skin1, hair: 'slick', hairC: '#2A1E16', top: 'suit', topC: '#1E2A44', tie: '#C9A33A', pants: '#1E2A44', glasses: 'square'},
 };
 
 export const Who: React.FC<Omit<HumanProps, 'look'> & {who: keyof typeof LOOK}> = ({who, ...p}) => <Human look={LOOK[who]} {...p} />;

@@ -34,6 +34,7 @@ export const Shot: React.FC<{children: React.ReactNode; enter?: Enter; z?: [numb
     </g>
     {enter === 'iris' && <IrisIn />}
     {tint && <rect x={0} y={0} width={1920} height={1080} fill={tint} style={{mixBlendMode: 'multiply'}} opacity={0.35} />}
+    <Light />
     <Vig k={scr ? vig * 0.6 : vig} />
     {over}
     {grain && <Grain />}
@@ -44,7 +45,18 @@ const IrisIn: React.FC = () => { const f = useCurrentFrame(); const r = lerp(f, 
 export const Vig: React.FC<{k?: number}> = ({k = 0.45}) => (
   <g><defs><radialGradient id="vigF" cx="50%" cy="50%" r="75%"><stop offset="0.55" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={k} /></radialGradient></defs><rect width={1920} height={1080} fill="url(#vigF)" /></g>
 );
-const Grain: React.FC = () => { const f = useCurrentFrame(); return <g opacity={0.05}>{Array.from({length: 60}).map((_, i) => <circle key={i} cx={rnd(i + f * 3.1) * 1920} cy={rnd(i * 2.3 + f) * 1080} r={1.5 + rnd(i) * 2} fill="#fff" />)}</g>; };
+// v3 «кино»: мягкий ключевой свет сверху, затемнение низа кадра, плёночное зерно (feTurbulence, меняется каждые 2 кадра)
+const Light: React.FC = () => <g style={{pointerEvents: 'none'}}>
+  <defs>
+    <radialGradient id="keyL" cx="42%" cy="18%" r="70%"><stop offset="0" stopColor="#FFF4E0" stopOpacity={0.5} /><stop offset="1" stopColor="#FFF4E0" stopOpacity={0} /></radialGradient>
+    <linearGradient id="floorD" x1="0" y1="0" x2="0" y2="1"><stop offset="0.62" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.28} /></linearGradient>
+  </defs>
+  <rect width={1920} height={1080} fill="url(#keyL)" style={{mixBlendMode: 'soft-light'}} />
+  <rect width={1920} height={1080} fill="url(#floorD)" />
+</g>;
+const Grain: React.FC = () => { const f = useCurrentFrame(); const seed = Math.floor(f / 2) % 24;
+  return <g><defs><filter id={'grn' + seed} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={seed} /><feColorMatrix type="saturate" values="0" /></filter></defs>
+    <rect width={1920} height={1080} filter={`url(#grn${seed})`} opacity={0.07} style={{mixBlendMode: 'overlay'}} /></g>; };
 // парящие частицы-пылинки в свете
 export const Motes: React.FC<{n?: number; c?: string; o?: number}> = ({n = 30, c = '#FFE3A0', o = 0.5}) => { const f = useCurrentFrame();
   return <g>{Array.from({length: n}).map((_, i) => { const x = (rnd(i) * 2100 + f * (0.3 + rnd(i + 1)) * 1.2) % 2100 - 90; const y = (rnd(i + 7) * 1200 - f * (0.2 + rnd(i + 2) * 0.6)) % 1200; return <circle key={i} cx={x} cy={(y + 1200) % 1200} r={2 + rnd(i + 3) * 4} fill={c} opacity={o * (0.4 + rnd(i + 4) * 0.6)} />; })}</g>; };

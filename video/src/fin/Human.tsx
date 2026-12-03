@@ -51,9 +51,15 @@ const segShapes = (a: Pt, b: Pt, w1: number, w2: number, key: string, fill: stri
   return [<polygon key={key + 'p'} points={pts} fill={fill} {...st} strokeLinejoin="round" />, <circle key={key + 'a'} cx={a[0]} cy={a[1]} r={w1 / 2} fill={fill} {...st} />, <circle key={key + 'b'} cx={b[0]} cy={b[1]} r={w2 / 2} fill={fill} {...st} />];
 };
 // конечность из нескольких сегментов: проход 1 — контур, проход 2 — заливка
-const Limb: React.FC<{segs: [Pt, Pt, number, number, string][]}> = ({segs}) => <g>
+const Limb: React.FC<{segs: [Pt, Pt, number, number, string][]; id: string}> = ({segs, id}) => <g>
   {segs.map(([a, b, w1, w2, c], i) => segShapes(a, b, w1, w2, 'o' + i, line(c), line(c), LW * 2))}
   {segs.map(([a, b, w1, w2, c], i) => segShapes(a, b, w1, w2, 'f' + i, c))}
+  {/* v3: объём — тень с одной стороны и блик с другой, обрезано по форме конечности */}
+  <clipPath id={id}>{segs.map(([a, b, w1, w2], i) => segShapes(a, b, w1, w2, 'c' + i, '#000'))}</clipPath>
+  <g clipPath={`url(#${id})`}>
+    {segs.map(([a, b, w1, w2], i) => <g key={'s' + i} transform={`translate(${-w1 * 0.38},0)`} opacity={0.15}>{segShapes(a, b, w1 * 0.7, w2 * 0.7, 'sh' + i, '#0A0C14')}</g>)}
+    {segs.map(([a, b, w1, w2], i) => <g key={'l' + i} transform={`translate(${w1 * 0.3},0)`} opacity={0.1}>{segShapes(a, b, w1 * 0.25, w2 * 0.25, 'li' + i, '#FFFFFF')}</g>)}
+  </g>
 </g>;
 
 function angles(pose: HPose, t: number, h: number, speed: number) {
@@ -145,21 +151,23 @@ export const Human: React.FC<HumanProps> = (p) => {
   return (
     <g transform={`translate(${px},${py + a.bob * sc}) scale(${sc * facing},${sc}) rotate(${p.rot ?? 0})`} opacity={(p.opacity ?? 1) * enterOp}>
       <defs>
-        <linearGradient id={gid} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#000" stopOpacity={0.2} /><stop offset="0.45" stopColor="#000" stopOpacity={0.04} /><stop offset="1" stopColor="#fff" stopOpacity={0.07} /></linearGradient>
+        <linearGradient id={gid} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#000" stopOpacity={0.3} /><stop offset="0.4" stopColor="#000" stopOpacity={0.05} /><stop offset="0.82" stopColor="#fff" stopOpacity={0.1} /><stop offset="1" stopColor="#000" stopOpacity={0.08} /></linearGradient>
+        <linearGradient id={gid + 'v'} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.08} /><stop offset="0.55" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.22} /></linearGradient>
+        <radialGradient id={gid + 'g'}><stop offset="0" stopColor="#0A0C14" stopOpacity={0.38} /><stop offset="0.6" stopColor="#0A0C14" stopOpacity={0.16} /><stop offset="1" stopColor="#0A0C14" stopOpacity={0} /></radialGradient>
       </defs>
-      {p.shadow !== false && <ellipse cx={0} cy={3} rx={bw * 0.62} ry={9} fill="rgba(10,12,20,0.22)" />}
+      {p.shadow !== false && <ellipse cx={0} cy={3} rx={bw * 0.85} ry={14} fill={`url(#${gid}g)`} />}
       <g transform={`rotate(${tilt * 0.3},0,${hipY})`}>
         {/* задняя рука */}
-        <Limb segs={armSeg(AB, true)} />
+        <Limb segs={armSeg(AB, true)} id={gid + "ab"} />
         <Hand x={AB.e2[0]} y={AB.e2[1]} dir={AB.dir} skin={dark(skin, 0.08)} />
         {p.item2 && (p.item2At === undefined || fr >= p.item2At) && <g transform={`translate(${AB.e2[0]},${AB.e2[1]}) scale(0.78)`}><ItemDraw kind={p.item2} x={0} y={0} /></g>}
         {/* задняя нога */}
-        <Limb segs={legSeg(LB, true)} />
+        <Limb segs={legSeg(LB, true)} id={gid + "lb"} />
         <Shoe x={LB.an[0]} y={LB.an[1]} c={dark(shoes, 0.1)} rot={a.sit ? 0 : LB.sh * 0.35} />
         {/* таз */}
         <path d={`M ${-bw * 0.4} ${hipY - 16} L ${bw * 0.4} ${hipY - 16} L ${bw * 0.38} ${hipY + 18} Q 0 ${hipY + 26} ${-bw * 0.38} ${hipY + 18} Z`} fill={skirt ? skirt : pants} stroke={line(skirt ?? pants)} strokeWidth={LW} />
         {/* передняя нога */}
-        <Limb segs={legSeg(LF, false)} />
+        <Limb segs={legSeg(LF, false)} id={gid + "lf"} />
         <Shoe x={LF.an[0]} y={LF.an[1]} c={shoes} rot={a.sit ? 0 : LF.sh * 0.35} />
         <g transform={`rotate(${tilt},0,${hipY})`}>
           {skirt && <path d={`M ${-bw * 0.42} ${hipY - 12} L ${bw * 0.42} ${hipY - 12} L ${bw * 0.56} ${hipY + (a.sit ? 40 : 96)} Q 0 ${hipY + (a.sit ? 50 : 104)} ${-bw * 0.56} ${hipY + (a.sit ? 40 : 96)} Z`} fill={skirt} stroke={line(skirt)} strokeWidth={LW} strokeLinejoin="round" />}
@@ -173,17 +181,17 @@ export const Human: React.FC<HumanProps> = (p) => {
           {/* торс */}
           <path d={torso} fill={L.topC} stroke={line(L.topC)} strokeWidth={LW} strokeLinejoin="round" />
           <TopDetail L={L} bw={bw} shY={shY} hipY={hipY} skin={skin} />
-          <path d={torso} fill={`url(#${gid})`} />
+          <path d={torso} fill={`url(#${gid})`} /><path d={torso} fill={`url(#${gid}v)`} />
           {/* складки у подмышек */}
           <path d={`M ${-bw * 0.42} ${shY + 40} q 8 10 4 22 M ${bw * 0.42} ${shY + 40} q -8 10 -4 22`} stroke={dark(L.topC, 0.3)} strokeWidth={2} fill="none" opacity={0.6} />
           {/* голова */}
           <g transform={`translate(0,${headY}) scale(${HS}) rotate(${p.still ? 0 : Math.sin(frame * 0.04 + h * 20) * 2 + (ex === 'sad' || pose === 'slump' ? 8 : 0)})`}>
-            <Head L={L} skin={skin} blink={blink} ex={ex} open={open} gx={(p.gaze ?? 0) * 1.6} gy={(p.gazeY ?? 0) * 1.2} old={old} frame={frame} />
+            <Head L={L} skin={skin} blink={blink} ex={ex} open={open} gx={(p.gaze ?? 0) * 1.6} gy={(p.gazeY ?? 0) * 1.2} old={old} frame={frame} h={h} id={gid} />
             {p.sweat && <path d="M 26 -18 q 4 7 0 10 q -4 -3 0 -10 z" fill={P.ice} stroke={line(P.ice)} strokeWidth={1.5} transform={`translate(0,${(frame % 30) * 0.4})`} />}
           </g>
         </g>
         {/* передняя рука */}
-        <Limb segs={armSeg(AF, false)} />
+        <Limb segs={armSeg(AF, false)} id={gid + "af"} />
         {p.item && <g transform={`translate(${AF.e2[0]},${AF.e2[1]}) scale(0.78)`}><ItemDraw kind={p.item} x={0} y={0} /></g>}
         <Hand x={AF.e2[0]} y={AF.e2[1]} dir={AF.dir} skin={skin} />
       </g>
@@ -260,13 +268,22 @@ const TopDetail: React.FC<{L: HLook; bw: number; shY: number; hipY: number; skin
   return null;
 };
 
-const Head: React.FC<{L: HLook; skin: string; blink: boolean; ex: HExpr; open: number; gx: number; gy: number; old: boolean; frame: number}> = ({L, skin, blink, ex, open, gx, gy, old, frame}) => {
+const Head: React.FC<{L: HLook; skin: string; blink: boolean; ex: HExpr; open: number; gx: number; gy: number; old: boolean; frame: number; h: number; id: string}> = ({L, skin, blink, ex, open, gx, gy, old, frame, h, id}) => {
   const hc = L.hairC ?? '#2B1D14'; const hl = line(hc); const sl = line(skin); const fx = 3;
   const brow = {neutral: 0, happy: -2, smug: 3, shock: -5, sad: -5, angry: 6, worried: -4, greedy: 2, determined: 4, cry: -6}[ex];
   const face = `M -22 -6 Q -23 -30 1 -30 Q 25 -30 24 -6 Q 24 14 13 24 Q 6 29 1 29 Q -4 29 -11 24 Q -22 14 -22 -6 Z`;
   const eyeY = -3; const eyes = [-2 + fx, 13 + fx];
-  const S = {fill: hc, stroke: hl, strokeWidth: LW, strokeLinejoin: 'round' as const};
+  const S = {fill: `url(#${id}hg)`, stroke: hl, strokeWidth: LW, strokeLinejoin: 'round' as const};
+  const iris = ['#5A3A22', '#3E5F7A', '#4E6A3A', '#6B4A2A', '#2E2A26', '#4A5560'][Math.floor(h * 6) % 6];
+  const lc = L.lips ?? mix(skin, '#A8453F', 0.38);
+  const browC = L.hair === 'bald' ? dark(skin, 0.45) : dark(hc, 0.1);
+  const bp = (x0: number, y0: number, xm: number, ym: number, x1: number, y1: number) => `M ${x0} ${y0 - 1.4} Q ${xm} ${ym - 1.2} ${x1} ${y1 - 0.3} L ${x1} ${y1 + 0.4} Q ${xm} ${ym + 1.1} ${x0} ${y0 + 1.4} Z`;
   return <g>
+    <defs>
+      <radialGradient id={id + 'fg'} cx="64%" cy="28%" r="80%"><stop offset="0" stopColor="#fff" stopOpacity={0.2} /><stop offset="0.45" stopColor="#fff" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.2} /></radialGradient>
+      <linearGradient id={id + 'hg'} x1="0.2" y1="0" x2="0.5" y2="1"><stop offset="0" stopColor={lite(hc, 0.08)} /><stop offset="1" stopColor={dark(hc, 0.22)} /></linearGradient>
+      <radialGradient id={id + 'ir'} cx="45%" cy="40%" r="60%"><stop offset="0" stopColor={lite(iris, 0.35)} /><stop offset="1" stopColor={dark(iris, 0.25)} /></radialGradient>
+    </defs>
     {/* волосы сзади */}
     {(L.hair === 'long' || L.hair === 'wavy') && <path d={`M -24 -14 Q -34 26 -30 52 Q -10 58 -16 30 Q -16 10 -18 -2 Z M 24 -14 Q 30 10 26 30 Q 24 44 30 50 Q 36 24 26 -14 Z`} {...S} />}
     {L.hair === 'bob' && <path d="M -26 -14 Q -31 18 -22 26 L 24 26 Q 31 18 26 -14 Z" {...S} />}
@@ -274,30 +291,43 @@ const Head: React.FC<{L: HLook; skin: string; blink: boolean; ex: HExpr; open: n
     {L.hair === 'bun' && <ellipse cx={-14} cy={-28} rx={11} ry={10} {...S} />}
     {/* ухо */}
     <ellipse cx={-19} cy={0} rx={5} ry={8} fill={skin} stroke={sl} strokeWidth={LW} />
-    <path d="M -20 -3 q 3 3 0 6" stroke={sl} strokeWidth={1.4} fill="none" />
+    <ellipse cx={-19.5} cy={0.5} rx={2.6} ry={5} fill={dark(skin, 0.2)} opacity={0.6} />
+    <path d="M -20 -3 q 3 3 0 6" stroke={sl} strokeWidth={1.2} fill="none" />
     {L.earrings && <circle cx={-19} cy={10} r={2.6} fill={L.earrings} stroke={line(L.earrings)} strokeWidth={1} />}
     {/* лицо */}
     <path d={face} fill={skin} stroke={sl} strokeWidth={LW} />
     <path d="M -22 -6 Q -22 14 -11 24 Q -4 29 1 29 Q -8 22 -12 6 Q -14 -10 -22 -6 Z" fill={dark(skin, 0.12)} opacity={0.7} />
-    <ellipse cx={19} cy={8} rx={4.5} ry={3} fill={P.coral} opacity={ex === 'happy' || ex === 'greedy' ? 0.22 : 0.1} />
+    <path d={face} fill={`url(#${id}fg)`} />
+    <ellipse cx={18} cy={9} rx={5} ry={3.2} fill={P.coral} opacity={ex === 'happy' || ex === 'greedy' ? 0.16 : 0.07} />
+    <path d={`M ${12 + fx} ${eyeY + 13} Q ${15 + fx} ${eyeY + 17} ${13 + fx} 20`} stroke={sl} strokeWidth={0.9} fill="none" opacity={0.28} />
+    <path d="M -6 26 Q 1 30 9 26" stroke={dark(skin, 0.2)} strokeWidth={1.6} fill="none" opacity={0.35} />
     {/* волосы спереди */}
     <HairFront kind={L.hair} S={S} hc={hc} />
+    {!['bald', 'buzz', 'curly'].includes(L.hair) && <g stroke={lite(hc, 0.32)} strokeWidth={0.9} fill="none" opacity={0.55} strokeLinecap="round"><path d="M -15 -25 Q -2 -32 13 -29" /><path d="M -9 -21 Q 4 -28 19 -23" /><path d="M -19 -14 Q -12 -24 -2 -27" /><path d="M 6 -31 Q 16 -30 22 -22" /></g>}
     {old && <g stroke={sl} strokeWidth={1.3} fill="none" opacity={0.55}><path d="M 9 8 q 2 5 6 7" /><path d="M -4 -18 q 9 -3 18 0" /><path d="M 22 -1 l 3 -1" /></g>}
-    {/* брови */}
-    <g stroke={L.hair === 'bald' ? dark(skin, 0.4) : hc} strokeWidth={2.6} strokeLinecap="round" fill="none">
-      <path d={`M ${eyes[0] - 6} ${eyeY - 7 - (brow < 0 ? -brow * 0.5 : 0)} Q ${eyes[0]} ${eyeY - 9 + brow * 0.2} ${eyes[0] + 5} ${eyeY - 7 + brow * 0.5}`} />
-      <path d={`M ${eyes[1] - 4} ${eyeY - 7 + brow * 0.5} Q ${eyes[1] + 1} ${eyeY - 9 + brow * 0.2 - (ex === 'smug' ? 2 : 0)} ${eyes[1] + 6} ${eyeY - 7 - (brow < 0 ? -brow * 0.5 : 0)}`} />
+    {/* брови: сужающиеся к краю */}
+    <g fill={browC} opacity={0.92}>
+      <path d={bp(eyes[0] - 6, eyeY - 7 - (brow < 0 ? -brow * 0.5 : 0), eyes[0], eyeY - 9 + brow * 0.2, eyes[0] + 5, eyeY - 7 + brow * 0.5)} />
+      <path d={bp(eyes[1] - 4, eyeY - 7 + brow * 0.5, eyes[1] + 1, eyeY - 9 + brow * 0.2 - (ex === 'smug' ? 2 : 0), eyes[1] + 6.5, eyeY - 6.5 - (brow < 0 ? -brow * 0.5 : 0))} />
     </g>
-    {/* глаза */}
-    {eyes.map((x, i) => blink ? <path key={i} d={`M ${x - 4.5} ${eyeY} Q ${x} ${eyeY + 2} ${x + 4.5} ${eyeY}`} stroke={sl} strokeWidth={1.8} fill="none" strokeLinecap="round" /> :
+    {/* глаза: миндалевидные, радужка с градиентом, линия ресниц, складка века */}
+    {eyes.map((x, i) => { const eh = ex === 'shock' ? 4.8 : ex === 'happy' ? 2.6 : 3.7; const ew = 4.7;
+      const al = `M ${x - ew} ${eyeY} Q ${x - 1} ${eyeY - eh * 1.25} ${x + ew} ${eyeY - 0.5} Q ${x + 0.5} ${eyeY + eh * 0.95} ${x - ew} ${eyeY} Z`;
+      return blink ? <path key={i} d={`M ${x - ew} ${eyeY} Q ${x} ${eyeY + 1.8} ${x + ew} ${eyeY - 0.4}`} stroke="#2A1E1A" strokeWidth={1.7} fill="none" strokeLinecap="round" /> :
       <g key={i}>
-        <ellipse cx={x} cy={eyeY} rx={4.4} ry={ex === 'shock' ? 4.6 : ex === 'happy' ? 2.6 : 3.5} fill={P.white} stroke={sl} strokeWidth={1.4} />
-        <circle cx={x + 1 + gx} cy={eyeY + 0.2 + gy} r={ex === 'shock' ? 1.9 : 2.5} fill={ex === 'greedy' ? '#C98410' : '#3A2A1E'} />
-        <circle cx={x + 1 + gx} cy={eyeY + 0.2 + gy} r={1.1} fill="#0E0A08" />
-        <circle cx={x + 1.8 + gx} cy={eyeY - 0.8 + gy} r={0.7} fill="#fff" />
-        <path d={`M ${x - 4.6} ${eyeY - 1.2} Q ${x} ${eyeY - 4.6} ${x + 4.6} ${eyeY - 1.2}`} stroke={sl} strokeWidth={1.6} fill="none" />
-        {(ex === 'sad' || ex === 'cry' || ex === 'worried' || ex === 'smug' || old) && <path d={`M ${x - 4.6} ${eyeY - 1.6} Q ${x} ${eyeY - 4.8} ${x + 4.6} ${eyeY - 1.6} L ${x + 4.6} ${eyeY - 0.4} Q ${x} ${eyeY - 2.4} ${x - 4.6} ${eyeY - 0.4} Z`} fill={dark(skin, 0.1)} />}
-      </g>)}
+        <clipPath id={id + 'e' + i}><path d={al} /></clipPath>
+        <path d={al} fill="#F2ECE4" />
+        <g clipPath={`url(#${id}e${i})`}>
+          <circle cx={x + 0.8 + gx} cy={eyeY - 0.3 + gy} r={ex === 'shock' ? 2.1 : 2.75} fill={ex === 'greedy' ? '#C98410' : `url(#${id}ir)`} />
+          <circle cx={x + 0.8 + gx} cy={eyeY - 0.3 + gy} r={1.15} fill="#0E0A08" />
+          <circle cx={x + 1.7 + gx} cy={eyeY - 1.3 + gy} r={0.65} fill="#fff" opacity={0.9} />
+          <path d={`M ${x - ew} ${eyeY - 4.5} L ${x + ew} ${eyeY - 4.5} L ${x + ew} ${eyeY - 3.1} Q ${x} ${eyeY - 3.6} ${x - ew} ${eyeY - 2.4} Z`} fill="#000" opacity={0.12} />
+        </g>
+        <path d={`M ${x - ew} ${eyeY} Q ${x - 1} ${eyeY - eh * 1.25} ${x + ew} ${eyeY - 0.5} l 1.2 -0.9`} stroke="#2A1E1A" strokeWidth={1.4} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={`M ${x - ew + 1} ${eyeY + 0.6} Q ${x + 0.5} ${eyeY + eh * 0.95 + 0.4} ${x + ew - 0.5} ${eyeY}`} stroke={sl} strokeWidth={0.8} fill="none" opacity={0.4} />
+        <path d={`M ${x - ew + 0.6} ${eyeY - eh - 1.6} Q ${x} ${eyeY - eh - 3.4} ${x + ew - 0.4} ${eyeY - eh - 1.8}`} stroke={sl} strokeWidth={0.9} fill="none" opacity={0.45} />
+        {(ex === 'sad' || ex === 'cry' || ex === 'smug') && <path d={`M ${x - ew} ${eyeY - 1.3} Q ${x - 1} ${eyeY - eh * 1.3} ${x + ew} ${eyeY - 1.6} L ${x + ew} ${eyeY - 0.6} Q ${x} ${eyeY - 1.6} ${x - ew} ${eyeY - 0.2} Z`} fill={dark(skin, 0.1)} />}
+      </g>; })}
     {L.glasses && <g fill="none" stroke={L.glasses === 'chain' ? '#6B5A40' : '#2A2A30'} strokeWidth={1.8}>
       {L.glasses === 'square' ? <><rect x={eyes[0] - 7} y={eyeY - 6} width={13} height={10} rx={2} /><rect x={eyes[1] - 6} y={eyeY - 6} width={13} height={10} rx={2} /></> :
         <><circle cx={eyes[0]} cy={eyeY} r={6.5} /><circle cx={eyes[1]} cy={eyeY} r={6.5} /></>}
@@ -305,9 +335,12 @@ const Head: React.FC<{L: HLook; skin: string; blink: boolean; ex: HExpr; open: n
       {L.glasses === 'chain' && <path d="M -17 -2 Q -26 24 -14 40" stroke={P.gold} strokeWidth={1.4} />}
     </g>}
     {/* нос */}
-    <path d={`M ${7 + fx} ${eyeY + 1} Q ${12 + fx} ${eyeY + 10} ${11 + fx} ${eyeY + 12} Q ${8 + fx} ${eyeY + 13} ${6 + fx} ${eyeY + 11}`} fill="none" stroke={sl} strokeWidth={1.7} strokeLinecap="round" />
+    <path d={`M ${6 + fx} ${eyeY + 2} Q ${10 + fx} ${eyeY + 8} ${9.5 + fx} ${eyeY + 12} Q ${7 + fx} ${eyeY + 13.4} ${4.5 + fx} ${eyeY + 12} Q ${7 + fx} ${eyeY + 8} ${6 + fx} ${eyeY + 2} Z`} fill={dark(skin, 0.22)} opacity={0.45} />
+    <path d={`M ${7 + fx} ${eyeY + 1} Q ${12 + fx} ${eyeY + 10} ${11 + fx} ${eyeY + 12} Q ${8 + fx} ${eyeY + 13} ${6 + fx} ${eyeY + 11}`} fill="none" stroke={sl} strokeWidth={1.35} strokeLinecap="round" opacity={0.85} />
+    <ellipse cx={8 + fx} cy={eyeY + 11.6} rx={1.5} ry={0.8} fill={dark(skin, 0.5)} opacity={0.8} />
+    <circle cx={10.6 + fx} cy={eyeY + 8.6} r={1.2} fill="#fff" opacity={0.22} />
     {/* рот */}
-    <Mouth ex={ex} open={open} x={4 + fx} y={16} lips={L.lips} sl={sl} />
+    <Mouth ex={ex} open={open} x={4 + fx} y={16} lips={L.lips} sl={sl} lc={lc} />
     {/* растительность */}
     {L.facial === 'mustache' && <path d={`M ${-3 + fx} 13 Q ${4 + fx} 9 ${12 + fx} 13 Q ${4 + fx} 11 ${-3 + fx} 13 Z`} fill={hc} stroke={hl} strokeWidth={1.4} />}
     {L.facial === 'stubble' && <path d="M -14 12 Q 1 34 22 10 Q 20 24 1 29 Q -10 26 -14 12 Z" fill={hc} opacity={0.2} />}
@@ -337,8 +370,8 @@ const HairFront: React.FC<{kind: Hair; S: any; hc: string}> = ({kind, S, hc}) =>
   return null;
 };
 
-const Mouth: React.FC<{ex: HExpr; open: number; x: number; y: number; lips?: string; sl: string}> = ({ex, open, x, y, lips, sl}) => {
-  const st = {stroke: lips ?? sl, strokeWidth: lips ? 2.4 : 1.8, strokeLinecap: 'round' as const, fill: 'none'};
+const Mouth: React.FC<{ex: HExpr; open: number; x: number; y: number; lips?: string; sl: string; lc: string}> = ({ex, open, x, y, lips, sl, lc}) => {
+  const st = {stroke: dark(lc, 0.35), strokeWidth: lips ? 2.4 : 1.7, strokeLinecap: 'round' as const, fill: 'none'};
   if (open > 0.12) return <ellipse cx={x} cy={y + 1} rx={5} ry={1.5 + open * 4.5} fill="#5A1E24" stroke={lips ?? sl} strokeWidth={1.6} />;
   switch (ex) {
     case 'happy': case 'greedy': return <g><path d={`M ${x - 7} ${y - 1} Q ${x} ${y + 7} ${x + 7} ${y - 1} Z`} fill="#fff" stroke={lips ?? sl} strokeWidth={1.8} strokeLinejoin="round" /></g>;
@@ -349,5 +382,11 @@ const Mouth: React.FC<{ex: HExpr; open: number; x: number; y: number; lips?: str
     case 'worried': return <path d={`M ${x - 6} ${y + 1} Q ${x - 3} ${y - 1} ${x} ${y + 1} Q ${x + 3} ${y + 3} ${x + 6} ${y}`} {...st} />;
     case 'determined': return <path d={`M ${x - 5} ${y + 1} L ${x + 6} ${y}`} {...st} />;
   }
-  return <path d={`M ${x - 5} ${y} Q ${x} ${y + 2.5} ${x + 6} ${y - 0.5}`} {...st} />;
+  // нейтральный: верхняя и нижняя губа, тень под губой
+  return <g>
+    <path d={`M ${x - 6} ${y} Q ${x - 2} ${y - 1.9} ${x} ${y - 0.9} Q ${x + 2} ${y - 1.9} ${x + 6.5} ${y - 0.4} Q ${x} ${y + 0.7} ${x - 6} ${y} Z`} fill={dark(lc, 0.12)} />
+    <path d={`M ${x - 5} ${y + 0.3} Q ${x} ${y + 0.9} ${x + 5.6} ${y} Q ${x + 0.6} ${y + 3.6} ${x - 5} ${y + 0.3} Z`} fill={lc} />
+    <path d={`M ${x - 6} ${y} Q ${x} ${y + 1} ${x + 6.5} ${y - 0.4}`} stroke={dark(lc, 0.45)} strokeWidth={1.1} fill="none" strokeLinecap="round" />
+    <path d={`M ${x - 2.5} ${y + 5} Q ${x + 0.5} ${y + 6} ${x + 3.5} ${y + 5}`} stroke={dark(lc, 0.3)} strokeWidth={1} fill="none" opacity={0.3} />
+  </g>;
 };

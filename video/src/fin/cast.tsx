@@ -46,6 +46,16 @@ export const LOOK: Record<string, HLook> = {
   investigator: {skin: P.skin1, hair: 'short', hairC: '#4A3A2E', top: 'shirt', topC: '#DCE6F2', top2: '#DCE6F2', tie: '#2A3A5A', glasses: 'square', pants: '#2E3440', old: false},
   lawyer: {skin: P.skin2, hair: 'long', hairC: '#3A2418', top: 'blazer', topC: '#2A2E38', top2: '#F4F0E6', lips: '#9A4A5A', pants: '#2A2E38'},
   victim: {skin: P.skin2, hair: 'side', hairC: '#4A3A2E', top: 'shirt', topC: '#C7D3E0', top2: '#C7D3E0', pants: '#3A4152', facial: 'stubble'},
+  // ep04 FTX (реальные люди — стилизованные образы)
+  oleg: {skin: P.skin2, hair: 'short', hairC: '#4A3424', top: 'tshirt', topC: '#34465A', pants: '#2A3040', shoes: '#3A3E48', glasses: 'square', facial: 'stubble'},
+  sbf: {skin: P.skin1, hair: 'curly', hairC: '#2A1E16', top: 'tshirt', topC: '#5E6A7A', pants: '#8A7A55', shoes: '#5A5A60', wide: 1.12},
+  ellison: {skin: P.skin1, hair: 'wavy', hairC: '#7A5232', top: 'sweater', topC: '#7A8A9A', glasses: 'round', lips: '#A85A63', pants: '#2E3440'},
+  cz: {skin: P.skin1, hair: 'short', hairC: '#151212', top: 'shirt', topC: '#2A2E38', top2: '#2A2E38', pants: '#2A2E38'},
+  ray: {skin: P.skin1, hair: 'side', hairC: '#E2DED8', top: 'suit', topC: '#2E3440', tie: '#7A2E3A', glasses: 'square', old: true, pants: '#2E3440'},
+  prosecutor: {skin: P.skin3, hair: 'bun', hairC: '#1E1510', top: 'blazer', topC: '#22325A', top2: '#F4F0E6', lips: '#9A4A5A', pants: '#22325A'},
+  skeptic: {skin: P.skin1, hair: 'bald', hairC: '#CFC9C0', top: 'sweater', topC: '#B9A98A', glasses: 'square', old: true, pants: '#5A5246'},
+  journo: {skin: P.skin2, hair: 'long', hairC: '#2A1E16', top: 'shirt', topC: '#E8EEF6', top2: '#E8EEF6', glasses: 'square', lips: '#9A4A5A', pants: '#3A4050'},
+  dima: {skin: P.skin3, hair: 'short', hairC: '#1E1510', top: 'hoodie', topC: '#3E5A7A', pants: '#2E3440', shoes: '#E8E8E8'},
 };
 
 export const Who: React.FC<Omit<HumanProps, 'look'> & {who: keyof typeof LOOK}> = ({who, ...p}) => <Human look={LOOK[who]} {...p} />;

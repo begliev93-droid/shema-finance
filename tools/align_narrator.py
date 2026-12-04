@@ -45,7 +45,7 @@ def pauses(thr, minp):
     return out, nz[0] / 100, (nz[-1] + 1) / 100
 
 for thr in (-38, -35, -32):
-    P, s0, s1 = pauses(thr, 0.18)
+    P, s0, s1 = pauses(thr, float(os.environ.get("MINP", "0.18")))
     P = [p for p in P if p[0] > s0 and p[1] < s1]
     if len(P) >= N - 1: break
 M = len(P); ps = np.array([p[0] for p in P]); pe = np.array([p[1] for p in P]); pl = pe - ps
@@ -57,11 +57,30 @@ rate = ((s1 - s0) - pl.sum() * 0.0 - 0.55 * (N - 1) - SP * nsent.sum()) / chars.
 exp = chars * rate + SP * nsent
 W, B = 6.0, 2.2  # штраф за отклонение длины / бонус за длинную паузу на границе
 
+# слоговые «часы»: пики огибающей 300–2500 Гц ≈ гласные. Граница реплики k должна быть рядом
+# с моментом, когда число слогов в звуке догоняет число гласных в тексте до конца реплики k.
+try:
+    from scipy.signal import butter, sosfiltfilt, find_peaks
+    bb = sosfiltfilt(butter(4, [300, 2500], btype='band', fs=sr, output='sos'), a)
+    h2 = sr // 200; n2 = len(bb) // h2
+    env = np.convolve(np.sqrt(np.mean(bb[:n2 * h2].reshape(n2, h2) ** 2, 1)), np.ones(6) / 6, 'same')
+    edb = 20 * np.log10(env + 1e-9)
+    pk, _ = find_peaks(edb, distance=18, prominence=4, height=edb.max() - 35); tpk = pk / 200
+    vow = np.array([len(re.findall('[аеёиоуыэюя]', x['text'].lower())) for x in lines], float)
+    cv = np.cumsum(vow) * len(tpk) / vow.sum()
+    TEST = np.interp(cv, np.arange(1, len(tpk) + 1), tpk)
+    if os.environ.get("NOANCHOR"): TEST = None
+    SIG = 2.5; Q = 1.0
+    print(f'слоговые часы: гласных {int(vow.sum())}, слогов в звуке {len(tpk)}')
+except ImportError:
+    TEST = None
+def anchor(k, j): return 0.0 if TEST is None else Q * ((ps[j] - TEST[k]) / SIG) ** 2
+
 INF = 1e18
 dp = np.full((N, M), INF); bk = np.full((N, M), -1, int)
 def cost(d, k): return W * ((d - exp[k]) / max(exp[k], 0.6)) ** 2
 # реплика 0: s0 → ps[j]
-for j in range(M): dp[0, j] = cost(ps[j] - s0, 0) - B * pl[j]
+for j in range(M): dp[0, j] = cost(ps[j] - s0, 0) - B * pl[j] + anchor(0, j)
 for k in range(1, N - 1):
     mx = exp[k] * 3 + 4
     prev = dp[k - 1]
@@ -72,7 +91,7 @@ for k in range(1, N - 1):
         ii = np.arange(lo, hi)
         v = prev[ii] + W * (((ps[j] - pe[ii]) - exp[k]) / max(exp[k], 0.6)) ** 2
         m = int(np.argmin(v))
-        if v[m] < INF / 2: dp[k, j] = v[m] - B * pl[j]; bk[k, j] = ii[m]
+        if v[m] < INF / 2: dp[k, j] = v[m] - B * pl[j] + anchor(k, j); bk[k, j] = ii[m]
 # последняя реплика: pe[j] → s1
 fin = np.array([dp[N - 2, j] + cost(s1 - pe[j], N - 1) for j in range(M)])
 j = int(np.argmin(fin)); path = [j]

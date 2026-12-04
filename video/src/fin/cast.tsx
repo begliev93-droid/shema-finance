@@ -69,6 +69,16 @@ export const LOOK: Record<string, HLook> = {
   hanes: {skin: P.skin1, hair: 'side', hairC: '#B8B2AA', top: 'suit', topC: '#2A3040', tie: '#3E5C8A', glasses: 'square', old: true, wide: 1.1, pants: '#2A3040'},
   soldier: {skin: P.skin3, hair: 'buzz', hairC: '#14100C', top: 'uniform', topC: '#4A5A30', top2: '#4A5A30', pants: '#3A4A26', hat: 'cap', hatC: '#3A4A26'},
   lawyerX: {skin: P.skin1, hair: 'slick', hairC: '#2A1E16', top: 'suit', topC: '#1E2A44', tie: '#C9A33A', pants: '#1E2A44', glasses: 'square'},
+  // ep06 «Личный брокер» (собирательные образы)
+  sergey: {skin: P.skin1, hair: 'side', hairC: '#8A8078', top: 'sweater', topC: '#4A5A6A', top2: '#C9D2DA', glasses: 'square', pants: '#3A3E48', facial: 'stubble', wide: 1.08},
+  lena: {skin: P.skin1, hair: 'bob', hairC: '#7A4A2E', top: 'cardigan', topC: '#7A8A6A', top2: '#F1E4D3', pants: '#3A3F4E', lips: '#A85A63'},
+  dasha: {skin: P.skin1, hair: 'ponytail', hairC: '#8A5A3A', top: 'sweater', topC: '#D86A7A', pants: '#2F3B55', lips: '#B0606A'},
+  kirillB: {skin: P.skin2, hair: 'slick', hairC: '#2A1E16', top: 'shirt', topC: '#E8EEF6', top2: '#E8EEF6', headset: true, pants: '#2E3440', tall: 1.02},
+  senior: {skin: P.skin2, hair: 'side', hairC: '#5A5048', top: 'suit', topC: '#2A2A32', tie: '#7A1E2E', pants: '#2A2A32', shoes: '#1A1A1A', facial: 'stubble', wide: 1.1},
+  findept: {skin: P.skin1, hair: 'bun', hairC: '#1E1510', top: 'blazer', topC: '#1E2A44', top2: '#F4F0E6', glasses: 'square', lips: '#8A3A4A', pants: '#1E2A44', headset: true},
+  nika: {skin: P.skin2, hair: 'long', hairC: '#3A2418', top: 'blazer', topC: '#8A9AB0', top2: '#F4F0E6', headset: true, lips: '#B0505A', pants: '#2E3440'},
+  analystB: {skin: P.skin3, hair: 'short', hairC: '#1E1510', top: 'shirt', topC: '#2A3A5A', top2: '#2A3A5A', headset: true, pants: '#1E2230', glasses: 'square'},
+  lawyerR: {skin: P.skin1, hair: 'short', hairC: '#3A2A1E', top: 'suit', topC: '#3A3A44', tie: '#2C3E6B', pants: '#3A3A44', headset: true},
 };
 
 export const Who: React.FC<Omit<HumanProps, 'look'> & {who: keyof typeof LOOK}> = ({who, ...p}) => <Human look={LOOK[who]} {...p} />;

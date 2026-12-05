@@ -42,7 +42,7 @@ while i > 0 or j > 0:
     else: extra.append(j - 1); j -= 1
 # әр сөздің ұқсастығы
 ok = [pair[i] is not None and sim(S[i][2], A[pair[i]]['n']) >= 0.5 for i in range(N)]
-out, lines = [], ['# kz01 — диктор дауысын сценариймен салыстыру (ASR)', '']
+out, lines = [], [f'# {ep.rstrip("/").split("/")[-1][:4]} — диктор дауысын сценариймен салыстыру (ASR)', '']
 bad_total = 0
 for p, x in enumerate(paras):
     idx = [i for i in range(N) if S[i][0] == p]

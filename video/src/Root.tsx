@@ -4,6 +4,7 @@ import {Thumb} from './Thumb';
 import {Kz01Thumb} from './kz01/Thumb';
 import {Kz02Lab} from './kz02/Lab';
 import {Kz02, KZ02_FRAMES} from './kz02/Kz02';
+import {Kz02Thumb} from './kz02/Thumb';
 import {Banner} from './Banner';
 import {LabFin, LAB_N} from './fin/Lab';
 import {Ep01, EP01_FRAMES, shots as ep01shots} from './ep01/Ep01';
@@ -35,6 +36,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Kz01" component={Kz01} durationInFrames={KZ01_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="Kz01Thumb" component={Kz01Thumb} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{v: 'A' as const}} />
     <Composition id="Kz02" component={Kz02} durationInFrames={KZ02_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="Kz02Thumb" component={Kz02Thumb} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{v: 'A' as const}} />
     <Composition id="Kz02Lab" component={Kz02Lab} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{sheet: 0}} />
     <Composition id="KzSheet" component={KzSheet} durationInFrames={5} fps={30} width={1920} height={1080} />
     <Composition id="Lab" component={LabFin} durationInFrames={LAB_N * 60} fps={30} width={1920} height={1080} />

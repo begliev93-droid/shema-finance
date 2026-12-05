@@ -12,6 +12,7 @@ import {Ep05, EP05_FRAMES} from './ep05/Ep05';
 import {Ep06, EP06_FRAMES} from './ep06/Ep06';
 import {CastSheet} from './fin/CastSheet';
 import {KzSheet} from './kz/KzSheet';
+import {Kz01, KZ01_FRAMES} from './kz01/Kz01';
 
 
 export const RemotionRoot: React.FC = () => (
@@ -28,6 +29,7 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={{img: 'thumb/ep01.jpg', lines: ['30% В МЕСЯЦ?'], accent: 0}} />
     <Composition id="Cast" component={CastSheet} durationInFrames={30} fps={30} width={1920} height={1080} defaultProps={{sheet: 0}} />
     <Composition id="Banner" component={Banner} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{guides: false}} />
+    <Composition id="Kz01" component={Kz01} durationInFrames={KZ01_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="KzSheet" component={KzSheet} durationInFrames={5} fps={30} width={1920} height={1080} />
     <Composition id="Lab" component={LabFin} durationInFrames={LAB_N * 60} fps={30} width={1920} height={1080} />
   </>

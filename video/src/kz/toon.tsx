@@ -1,4 +1,6 @@
 import React from 'react';
+import {useCurrentFrame} from 'remotion';
+import {useMouth} from '../lib/ctx';
 // «ЕГЕР?» арнасының кейіпкерлері: үлкен бас (бойдың ~1/3), қарапайым дене —
 // бірақ бет-әлпет (қабақ, қас, мұрын, ерін, әжім) және қол (5 саусақ, буын, тырнақ) шынайы адамдікіндей.
 // Координаттар: аяқ (0,0), бой 1000 бірлік; <Toon s={0.5}/> → 500 px.
@@ -144,8 +146,8 @@ const EXP: Record<Expr, EX> = {
   suspicious: {brow: 0, inner: -0.3, lid: 0.55, smile: 0.15, open: 0, teeth: false, asym: 1},
   cry: {brow: 0.2, inner: 1, lid: 0.45, smile: -1, open: 0.55, teeth: false, tear: true},
 };
-export const Head: React.FC<{L: Look; expr?: Expr; gaze?: number; blink?: number}> = ({L, expr = 'neutral', gaze = 0, blink = 1}) => {
-  const E = EXP[expr]; const f = L.sex === 'f'; const sk = L.skin; const old = !!L.old;
+export const Head: React.FC<{L: Look; expr?: Expr; gaze?: number; blink?: number; talk?: number}> = ({L, expr = 'neutral', gaze = 0, blink = 1, talk = 0}) => {
+  const E0 = EXP[expr]; const E = talk > 0 ? {...E0, open: Math.max(E0.open, talk * 0.55)} : E0; const f = L.sex === 'f'; const sk = L.skin; const old = !!L.old;
   const jaw = f ? 86 : 98; const wide = L.belly ? 1.04 : 1;
   const head = smooth([[0, -168], [96 * wide, -150], [146 * wide, -88], [154 * wide, -5], [144 * wide, 66], [jaw * wide, 132], [44, 160], [0, 166], [-44, 160], [-jaw * wide, 132], [-144 * wide, 66], [-154 * wide, -5], [-146 * wide, -88], [-96 * wide, -150]]);
   const eye = (s: 1 | -1) => {
@@ -262,7 +264,9 @@ const HairFront: React.FC<{L: Look}> = ({L}) => {
 };
 
 // ================= ДЕНЕ =================
-export const Toon: React.FC<{L: Look; x?: number; y?: number; s?: number; pose?: Pose; expr?: Expr; gaze?: number; flip?: boolean}> = ({L, x = 0, y = 0, s = 1, pose = {}, expr = 'neutral', gaze = 0, flip}) => {
+export const Toon: React.FC<{L: Look; x?: number; y?: number; s?: number; pose?: Pose; expr?: Expr; gaze?: number; flip?: boolean; talk?: boolean; seed?: number}> = ({L, x = 0, y = 0, s = 1, pose = {}, expr = 'neutral', gaze = 0, flip, talk, seed = 0}) => {
+  const fr = useCurrentFrame(); const mouth = useMouth(); const ph = (seed * 37 + (L.hairC.charCodeAt(3) || 0)) % 97;
+  const blink = (fr + ph) % 113 < 4 ? 0.08 : 1; const sway = Math.sin((fr + ph) * 0.045) * 1.6; const breath = Math.sin((fr + ph) * 0.07) * 3;
   const f = L.sex === 'f'; const b = L.build ?? 1; const bel = L.belly ?? 0; const sk = L.skin; const T = L.tall ?? 1;
   const sh = (f ? 104 : 122) * b, waist = (f ? 84 : 100) * b + bel * 30, hip = (f ? 110 : 104) * b + bel * 14;
   const yNeck = -668, ySh = -628, yWaist = -440, yHip = -360, yCrotch = -318;
@@ -289,7 +293,7 @@ export const Toon: React.FC<{L: Look; x?: number; y?: number; s?: number; pose?:
   const topLen = L.topKind === 'dress' ? 0 : L.topKind === 'blazer' || L.topKind === 'jacket' || L.topKind === 'hoodie' ? 30 : 0;
   const topShape = smooth([[-38, yNeck + 18], [-sh + 26, ySh], [-sh, ySh + 40], [-sh + 10, ySh + 120], [-waist - 4, yWaist], [-hip - 6, yHip + topLen], [0, yHip + topLen + 8], [hip + 6, yHip + topLen], [waist + 4, yWaist], [sh - 10, ySh + 120], [sh, ySh + 40], [sh - 26, ySh], [38, yNeck + 18]]);
   const shoes = legs.map(({sn, sd}) => <path key={'sh' + sd} d={smooth([[sn.b[0] - 30, sn.b[1] - 6], [sn.b[0] + 30, sn.b[1] - 6], [sn.b[0] + sd * 40 + 6, sn.b[1] + 10], [sn.b[0] + sd * 30, sn.b[1] + 24], [sn.b[0] - sd * 30, sn.b[1] + 24], [sn.b[0] - sd * 34, sn.b[1] + 8]])} fill={L.shoes} stroke={ln(L.shoes)} strokeWidth={SW} />);
-  const H = <g transform={`translate(0,${-836}) rotate(${pose.tilt ?? 0})`}><Head L={L} expr={expr} gaze={gaze} /></g>;
+  const H = <g transform={`translate(0,${-836 + breath}) rotate(${(pose.tilt ?? 0) + sway})`}><Head L={L} expr={expr} gaze={gaze} blink={blink} talk={talk ? mouth : 0} /></g>;
   const Arm = ({A}: {A: ReturnType<typeof armDef>}) => <g>
     <Shape2 ds={sleeveFull ? [A.up.d, A.fo.d] : [A.up.d]} c={L.topKind === 'dress' ? L.bottom : L.top} />
     {!sleeveFull && <Shape2 ds={[A.fo.d]} c={sk} />}

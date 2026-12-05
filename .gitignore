@@ -4,3 +4,5 @@ out/
 *.wav
 video/node_modules/
 video/out/
+# kz01: уақытша дыбыссыз дауыс (нақты озвучка sync_video.sh арқылы келеді)
+video/public/kz01/voice.mp3

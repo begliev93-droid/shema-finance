@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """«ЕГЕР?» дыбыс кітапханасы: барлық фон мен эффектілер кодпен синтезделеді (Content ID жоқ, 100% өзіміздікі).
-usage: sfx_synth.py <out_dir>   → <out_dir>/<name>.mp3 (44.1 кГц, моно)"""
+usage: sfx_synth.py <out_dir> [kz02]   (kz02 — тек жаңа дыбыстар) → <out_dir>/<name>.mp3 (44.1 кГц, моно)"""
 import sys, os, subprocess, wave
 import numpy as np
 OUT = sys.argv[1]; SR = 44100; rng = np.random.default_rng(7)
@@ -182,6 +182,70 @@ def bubble_pop():
 def tea_pour():
     t = T(3); return water()[:len(t)] * np.sin(np.pi * t / 3) ** 0.5
 
+# ---------- kz02: жаңа дыбыстар ----------
+def car_pass(dur=2.6):  # көлік өтіп кетеді: доплер + мотор
+    t = T(dur); a = np.exp(-((t - dur / 2) / (dur / 5)) ** 2); f0 = np.where(t < dur / 2, 95, 75)
+    eng = np.sin(2 * np.pi * np.cumsum(f0 * (1 + 0.04 * np.sin(2 * np.pi * 7 * t))) / SR) + 0.5 * np.sin(4 * np.pi * np.cumsum(f0) / SR)
+    return (lpf(noise(dur), np.interp(t, [0, dur / 2, dur], [500, 1800, 400]).mean(), 2) * 1.6 + eng * 0.5) * a
+def horn():
+    t = T(0.55); sq = lambda f: np.tanh(4 * np.sin(2 * np.pi * f * t)); return lpf(sq(400) + sq(500), 2500, 1) * env(len(t), 0.01, 0.6, curve=1.5) * (t < 0.5)
+def bike_bell():
+    out = np.zeros(int(SR * 1.2))
+    for k in (0, 0.18):
+        t = T(1.0); r = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, a, d in [(2650, 1, 5), (3980, 0.5, 7), (5300, 0.3, 9)]); i = int(k * SR); out[i:i + len(r)] += r
+    return out
+def doorbell():
+    t = T(1.6); a = np.sin(2 * np.pi * 659 * t) * np.exp(-t * 2.5); b = np.zeros_like(t); k = int(SR * 0.45); b[k:] = np.sin(2 * np.pi * 523 * t[:-k]) * np.exp(-t[:-k] * 2.5)
+    return a + b + 0.2 * (np.sin(2 * np.pi * 1318 * t) * np.exp(-t * 4))
+def fridge_open():
+    t = T(1.6); pop_ = lpf(noise(1.6), 300) * np.exp(-t * 25) * 3; hum = (np.sin(2 * np.pi * 100 * t) + 0.4 * np.sin(2 * np.pi * 200 * t)) * 0.15 * np.minimum(1, t * 4); return pop_ + hum
+def coffee_machine(dur=3.5):
+    t = T(dur); grind = bp(noise(dur), 300, 3000) * (0.6 + 0.4 * np.sin(2 * np.pi * 31 * t)) * (t < 1.6)
+    hiss = bp(noise(dur), 2500, 9000) * np.clip((t - 1.8) * 3, 0, 1) * 0.5; return grind + hiss
+def drill(dur=2.5):
+    t = T(dur); f = 2200 + 300 * smooth_rand(dur, 4); return (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.3 * np.sin(4 * np.pi * np.cumsum(f) / SR)) * env(len(t), 0.05, dur, curve=0.3) * 0.6 + bp(noise(dur), 3000, 8000) * 0.1
+def sizzle(dur=3):
+    t = T(dur); x = bp(noise(dur), 2500, 10000) * (0.5 + 0.5 * smooth_rand(dur, 12)); cr = np.zeros_like(t)
+    for k in rng.uniform(0, dur, 40): i = int(k * SR); n = int(SR * 0.01); cr[i:i + n] += rng.uniform(-1, 1) * np.exp(-np.arange(min(n, len(cr) - i)) / 60)
+    return x * 0.6 + cr * 0.8
+def cheer(dur=3.5):
+    t = T(dur); c = crowd_burst(dur) ; cl = np.zeros_like(t)
+    for k in rng.uniform(0, dur, 160): i = int(k * SR); n = int(SR * 0.03); seg = bp(noise(0.03), 800, 6000)[:max(0, min(n, len(cl) - i))] * np.exp(-np.arange(max(0, min(n, len(cl) - i))) / 300); cl[i:i + len(seg)] += seg * rng.uniform(0.3, 1)
+    return c * np.sin(np.pi * t / dur) + cl * 0.8 * np.sin(np.pi * t / dur) ** 0.5
+def crowd_burst(dur):
+    return sum(bp(noise(dur), lo, lo * 1.6) * smooth_rand(dur, 6, 0.2, 1) for lo in (300, 500, 800, 1200))
+def amb_cafe():  # кафе: күбір + ыдыс сыңғыры
+    t = T(AMB); x = sum(bp(noise(AMB), lo, lo * 1.5) * smooth_rand(AMB, 1.5, 0.3, 1) for lo in (250, 450, 800)) * 0.4
+    for k in rng.uniform(0, AMB, 120):
+        i = int(k * SR); tt = T(0.4); c = sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt * 12) for f in rng.uniform(2500, 6000, 3)) * 0.25; x[i:i + len(c)] += c[:len(x) - i]
+    return x
+def amb_office():  # кеңсе: кондиционер + пернетақта
+    x = lpf(noise(AMB), 250) * 0.5
+    for k in rng.uniform(0, AMB, 900):
+        i = int(k * SR); n = int(SR * 0.02); x[i:i + n] += bp(noise(0.02), 1500, 5000)[:len(x[i:i + n])] * np.exp(-np.arange(len(x[i:i + n])) / 150) * 0.5
+    return x
+def amb_party():  # той: қарапайым домбыра тәрізді әуен + бас (синтез, өзіміздікі)
+    bpm = 118; beat = 60 / bpm; x = np.zeros(int(SR * AMB)); notes = [220, 247, 262, 294, 330, 294, 262, 247]
+    def pluck(f, d=0.35):
+        n = int(SR * d); p = int(SR / f); buf = rng.uniform(-1, 1, p); out = np.empty(n)
+        for i in range(n): out[i] = buf[i % p]; buf[i % p] = 0.5 * (buf[i % p] + buf[(i + 1) % p]) * 0.996
+        return out
+    cache = {f: pluck(f) for f in set(notes + [110, 147])}
+    k = 0; tt = 0.0
+    while tt < AMB - 1:
+        i = int(tt * SR); n = cache[notes[k % 8]]; x[i:i + len(n)] += n[:len(x) - i] * 0.5
+        if k % 2 == 0: b = cache[110 if (k // 8) % 2 == 0 else 147]; x[i:i + len(b)] += b[:len(x) - i] * 0.6
+        if k % 4 == 0: j = int(SR * 0.12); tb = T(0.12); x[i:i + j] += (np.sin(2 * np.pi * 60 * tb) * np.exp(-tb * 30))[:len(x) - i] * 0.9
+        k += 1; tt += beat / 2
+    return x + crowd_burst(AMB) * 0.08
+NEW = [('car_pass', car_pass), ('horn', horn), ('bike_bell', bike_bell), ('doorbell', doorbell), ('fridge_open', fridge_open), ('coffee_machine', coffee_machine),
+       ('drill', drill), ('sizzle', sizzle), ('cheer', cheer)]
+NEW_AMB = [('amb_cafe', amb_cafe), ('amb_office', amb_office), ('amb_party', amb_party)]
+
+if __name__ == '__main__' and len(sys.argv) > 2 and sys.argv[2] == 'kz02':
+    for n, f in NEW: save(n, f())
+    for n, f in NEW_AMB: save(n, f(), 0.8, loop=True)
+    sys.exit()
 if __name__ == '__main__':
     for n, f in [('amb_wind', wind), ('amb_rain', rain), ('amb_water', water), ('amb_room_night', room_night), ('amb_city', city), ('amb_birds', birds),
                  ('amb_crowd', crowd), ('amb_shop', shop), ('amb_bank', bank_hall), ('amb_construction', construction), ('amb_garage', garage),

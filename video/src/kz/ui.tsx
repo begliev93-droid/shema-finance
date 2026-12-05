@@ -38,8 +38,8 @@ export const Stamp: React.FC<{t: string; x: number; y: number; c?: string; rot?:
     <text textAnchor="middle" y={size * 0.33} fontFamily={F} fontWeight={900} fontSize={size} fill={c}>{t}</text></g>;
 };
 /** HUD: күн, логотип, есептегіш */
-export const Day: React.FC<{n: number}> = ({n}) => <g transform="translate(40,36)"><rect width={232} height={80} rx={16} fill={K.teal} stroke="#FFFFFF" strokeWidth={3} />
-  <text x={116} y={54} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={38} fill="#FFF">{n ? `КҮН ${n}/7` : 'ШЫН ӨМІР'}</text></g>;
+export const Day: React.FC<{n: number; of?: number}> = ({n, of = 7}) => <g transform="translate(40,36)"><rect width={232} height={80} rx={16} fill={K.teal} stroke="#FFFFFF" strokeWidth={3} />
+  <text x={116} y={54} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={38} fill="#FFF">{n ? `КҮН ${n}/${of}` : "ШЫН ӨМІР"}</text></g>;
 export const Logo: React.FC = () => <g transform="translate(1690,36)"><rect width={190} height={72} rx={16} fill={K.ink} stroke="#FFF" strokeWidth={3} />
   <text x={95} y={52} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={42} fill="#FFF">ЕГЕР<tspan fill={K.or}>?</tspan></text></g>;
 export const Debt: React.FC<{from?: number; to?: number; at?: number; label?: string; red?: boolean}> = ({from = 4230000, to = 0, at = 10, label = 'ЕРЛАННЫҢ ҚАРЫЗЫ', red}) => {

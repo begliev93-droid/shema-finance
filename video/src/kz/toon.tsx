@@ -14,7 +14,8 @@ export type Look = {
   bottom: string; bottomKind: 'jeans' | 'trousers' | 'skirt' | 'dressLong'; shoes: string;
   glasses?: boolean; stubble?: boolean; mustache?: boolean; vest?: string; apron?: string; badge?: boolean; earrings?: boolean; scarfC?: string; curl?: string; print?: string; check?: boolean;
 };
-export type Pose = {la?: number; le?: number; ra?: number; re?: number; lg?: Gesture; rg?: Gesture; tilt?: number; lItem?: 'phone' | 'book' | 'cup' | 'notebook'; rItem?: 'phone' | 'book' | 'cup' | 'notebook'};
+// lt/rt — сан бұрышы (0 = төмен, + = экранда оңға), lk/rk — тізе бүгілуі; sit — отырған (сан алдыға қарай қысқарады); bob — дененің тербелісі (px)
+export type Pose = {la?: number; le?: number; ra?: number; re?: number; lg?: Gesture; rg?: Gesture; tilt?: number; lt?: number; lk?: number; rt?: number; rk?: number; sit?: boolean; bob?: number; lItem?: 'phone' | 'book' | 'cup' | 'notebook'; rItem?: 'phone' | 'book' | 'cup' | 'notebook'};
 
 // ---------- түс ----------
 const hx = (c: string) => { const n = parseInt(c.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
@@ -263,9 +264,22 @@ const HairFront: React.FC<{L: Look}> = ({L}) => {
   return null;
 };
 
+// ================= ҚОЗҒАЛЫС =================
+/** жүру/жүгіру циклі: t — қадам фазасы (0..1 бір толық цикл). Оңға қарай жүргенде дұрыс; солға — flip. */
+export const gait = (t: number, run = false): Pose => {
+  const p = t * Math.PI * 2, A = run ? 34 : 22, K = run ? 80 : 38, sn = Math.sin(p), cs = Math.cos(p);
+  return {rt: A * sn, lt: -A * sn, rk: K * Math.max(0, cs) + 4, lk: K * Math.max(0, -cs) + 4,
+    ra: (run ? 24 : 12) - (run ? 12 : 8) * sn, la: (run ? 24 : 12) + (run ? 12 : 8) * sn, re: run ? 34 + 16 * sn : 10, le: run ? 34 - 16 * sn : 10, rg: run ? 'fist' : 'relaxed', lg: run ? 'fist' : 'relaxed', bob: -Math.abs(cs) * (run ? 22 : 9)};
+};
+/** велосипед педалі: екі аяқ кезекпен көтеріледі */
+export const pedal = (t: number): Pose => { const p = t * Math.PI * 2;
+  return {sit: true, rt: 18 + 14 * Math.sin(p), lt: 18 - 14 * Math.sin(p), rk: 40 + 30 * Math.cos(p), lk: 40 - 30 * Math.cos(p), la: 62, le: 30, ra: 62, re: 30, lg: 'fist', rg: 'fist'}; };
+
 // ================= ДЕНЕ =================
-export const Toon: React.FC<{L: Look; x?: number; y?: number; s?: number; pose?: Pose; expr?: Expr; gaze?: number; flip?: boolean; talk?: boolean; seed?: number}> = ({L, x = 0, y = 0, s = 1, pose = {}, expr = 'neutral', gaze = 0, flip, talk, seed = 0}) => {
-  const fr = useCurrentFrame(); const mouth = useMouth(); const ph = (seed * 37 + (L.hairC.charCodeAt(3) || 0)) % 97;
+export const Toon: React.FC<{L: Look; x?: number; y?: number; s?: number; pose?: Pose; expr?: Expr; gaze?: number; flip?: boolean; talk?: boolean; seed?: number; walk?: number; run?: boolean}> = ({L, x = 0, y = 0, s = 1, pose: pose0 = {}, expr = 'neutral', gaze = 0, flip, talk, seed = 0, walk, run}) => {
+  const fr = useCurrentFrame();
+  // walk — бір қадам циклінің ұзақтығы (кадр); қолдағы позаны (телефон т.б.) сақтаймыз
+  const pose: Pose = walk ? {...gait(fr / walk, run), ...pose0} : pose0; const mouth = useMouth(); const ph = (seed * 37 + (L.hairC.charCodeAt(3) || 0)) % 97;
   const blink = (fr + ph) % 113 < 4 ? 0.08 : 1; const sway = Math.sin((fr + ph) * 0.045) * 1.6; const breath = Math.sin((fr + ph) * 0.07) * 3;
   const f = L.sex === 'f'; const b = L.build ?? 1; const bel = L.belly ?? 0; const sk = L.skin; const T = L.tall ?? 1;
   const sh = (f ? 104 : 122) * b, waist = (f ? 84 : 100) * b + bel * 30, hip = (f ? 110 : 104) * b + bel * 14;
@@ -273,8 +287,10 @@ export const Toon: React.FC<{L: Look; x?: number; y?: number; s?: number; pose?:
   // аяқтар
   const legTop = yHip + 10; const longSkirt = L.bottomKind === 'dressLong';
   const legs = [-1, 1].map((sd) => {
-    const a: P2 = [sd * (hip * 0.45), legTop]; const ang = sd * 2;
-    const th = segPath(a, ang, 160, 92 * b, 70, 4); const sn = segPath(th.b, -ang * 0.5, 150, 70, 56);
+    const a: P2 = [sd * (hip * 0.45), legTop];
+    const tA = (sd === -1 ? pose.rt : pose.lt); const kA = (sd === -1 ? pose.rk : pose.lk) ?? 0;
+    const ang = tA ?? sd * 2; const thL = pose.sit ? 46 : 160;
+    const th = segPath(a, ang, thL, 92 * b, pose.sit ? 84 : 70, 4); const sn = segPath(th.b, tA === undefined ? -ang * 0.5 : ang - kA, 150, 70, 56);
     return {th, sn, sd};
   });
   const pants = L.bottomKind === 'jeans' || L.bottomKind === 'trousers';
@@ -303,12 +319,14 @@ export const Toon: React.FC<{L: Look; x?: number; y?: number; s?: number; pose?:
   </g>;
   const skirt = L.bottomKind === 'skirt' ? <path d={smooth([[-waist, yWaist + 10], [waist, yWaist + 10], [hip + 26, -170], [0, -158], [-hip - 26, -170]])} fill={L.bottom} stroke={ln(L.bottom)} strokeWidth={SW} />
     : longSkirt ? <path d={smooth([[-waist, yWaist], [waist, yWaist], [hip + 30, -200], [hip + 50, -40], [0, -30], [-hip - 50, -40], [-hip - 30, -200]])} fill={L.bottom} stroke={ln(L.bottom)} strokeWidth={SW} /> : null;
+  const dy = (pose.sit ? 114 : 0) + (pose.bob ?? 0);
   return <g transform={`translate(${x},${y}) scale(${(flip ? -s : s) * 1},${s * T})`}>
     <ellipse cx={0} cy={14} rx={170} ry={22} fill="#000" opacity={0.16} />
+    <g transform={`translate(0,${dy})`}>
     {legs.map(({th, sn, sd}) => <Shape2 key={sd} ds={[th.d, sn.d]} c={legC} />)}
     {pants && <path d={smooth([[-waist, yWaist + 20], [waist, yWaist + 20], [hip + 4, yCrotch + 30], [0, yCrotch + 50], [-hip - 4, yCrotch + 30]])} fill={L.bottom} stroke={ln(L.bottom)} strokeWidth={SW} />}
     {pants && legs.map(({th, sd}) => <path key={'pl' + sd} d={th.d} fill={L.bottom} />)}
-    {L.bottomKind === 'jeans' && legs.map(({sn, sd}) => <path key={'st' + sd} d={`M${sn.b[0] - sd * 6},${-150} L${sn.b[0] - sd * 10},${-30}`} stroke={lt(L.bottom, 0.3)} strokeWidth={3} strokeDasharray="8 6" />)}
+    {L.bottomKind === 'jeans' && legs.map(({th, sn, sd}) => <path key={'st' + sd} d={`M${th.b[0] - sd * 6},${th.b[1] + 12} L${sn.b[0] - sd * 10},${sn.b[1] - 30}`} stroke={lt(L.bottom, 0.3)} strokeWidth={3} strokeDasharray="8 6" />)}
     {shoes}
     {skirt}
     {/* мойын */}
@@ -321,6 +339,7 @@ export const Toon: React.FC<{L: Look; x?: number; y?: number; s?: number; pose?:
     {arms.filter((A) => Math.abs(A.fa) <= 100).map((A) => <Arm key={A.sd} A={A} />)}
     {H}
     {arms.filter((A) => Math.abs(A.fa) > 100).map((A) => <Arm key={A.sd} A={A} />)}
+    </g>
   </g>;
 };
 const TopDetail: React.FC<{L: Look; sh: number; yNeck: number; ySh: number; yWaist: number; yHip: number; waist: number; hip: number}> = ({L, sh, yNeck, ySh, yWaist, yHip, waist, hip}) => {

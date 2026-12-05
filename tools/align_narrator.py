@@ -66,7 +66,7 @@ try:
     env = np.convolve(np.sqrt(np.mean(bb[:n2 * h2].reshape(n2, h2) ** 2, 1)), np.ones(6) / 6, 'same')
     edb = 20 * np.log10(env + 1e-9)
     pk, _ = find_peaks(edb, distance=18, prominence=4, height=edb.max() - 35); tpk = pk / 200
-    vow = np.array([len(re.findall('[аеёиоуыэюя]', x['text'].lower())) for x in lines], float)
+    vow = np.array([len(re.findall('[аеёиоуыэюяәөүұі]', x['text'].lower())) for x in lines], float)
     cv = np.cumsum(vow) * len(tpk) / vow.sum()
     TEST = np.interp(cv, np.arange(1, len(tpk) + 1), tpk)
     if os.environ.get("NOANCHOR"): TEST = None

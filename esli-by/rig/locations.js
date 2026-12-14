@@ -126,7 +126,7 @@ LOC.garages = () => {
 };
 
 // 4. Кухня хрущёвки
-LOC.kitchen = () => {
+LOC.kitchen = (o = {}) => {
   let s = wallpaper(780, '#e9dfc0', '#c9b98a');
   s += R(0, 380, W, 400, '#d6e4e0') + Array.from({ length: 24 }, (_, i) => line(`M${i * 80},380 L${i * 80},780`, 1.4, '#b9cbc6')).join('') + Array.from({ length: 5 }, (_, i) => line(`M0,${380 + i * 80} L${W},${380 + i * 80}`, 1.4, '#b9cbc6')).join('');
   s += win(760, 120, 380, 300, { glass: '#bfe0f2', curtain: '#f2b8b0' });
@@ -136,9 +136,7 @@ LOC.kitchen = () => {
   s += R(140, 380, 220, 150, '#2b2b30', { r: 8 }) + R(152, 392, 196, 120, '#5a7a9a') + T(250, 460, '', 10, '#fff') + R(220, 530, 60, 20, '#2b2b30');
   s += floorWood(780, '#a36d4a');
   // стол с клеёнкой в клетку
-  let cloth = R(520, 700, 760, 60, '#ffffff');
-  for (let x = 520; x < 1280; x += 40) cloth += `<rect x="${x}" y="700" width="20" height="60" fill="#d9534f" opacity="0.55"/>`;
-  s += R(560, 760, 26, 200, '#7a5230') + R(1214, 760, 26, 200, '#7a5230') + cloth + at(760, 704, 1.1, PR.plate()) + at(1000, 704, 1.1, PR.plate()) + at(1160, 696, 0.9, PR.borodinsky());
+  if (o.table !== false) s += LOC.parts.kitchenTable();
   s += at(950, 140, 0.9, PR.clock({ h: 7, m: 20 })).replace('Зуевы', '');
   return s;
 };
@@ -197,8 +195,7 @@ LOC.bakeryShop = (o = {}) => {
   s += R(760, 330, 400, 330, '#5a3a22', { k: 4 }) + R(780, 350, 360, 290, '#2b1d14') + T(960, 300, 'ЦЕХ', 22, '#7a2420') + `<rect x="780" y="350" width="360" height="290" fill="#ffb347" opacity="0.18"/>`;
   s += lamp(560, 160) + lamp(1360, 160);
   s += floorWood(790, '#b98a5a');
-  s += at(960, 900, 1.0, PR.counter({ register: true, w: 900 }));
-  s += at(1100, 734, 1.2, PR.tray({ buns: true }));
+  if (o.counter !== false) s += LOC.parts.bakeryCounter();
   if (o.door !== false) s += R(1780, 260, 140, 540, '#7a4a2a') + win(1800, 300, 100, 200, {}) + at(1795, 300, 1.4, PR.doorBell());
   return s;
 };
@@ -221,20 +218,20 @@ LOC.bakeryWork = () => {
 };
 
 // 10. Опорный пункт полиции (участковый)
-LOC.policePost = () => {
+LOC.policePost = (o = {}) => {
   let s = wallpaper(790, '#c9d4dc');
   s += R(0, 480, W, 310, '#7f97ab');
   s += R(120, 120, 300, 200, '#f4f1ea', { k: 3 }) + T(270, 175, 'ОПОРНЫЙ', 26, '#2b3a52') + T(270, 210, 'ПУНКТ', 26, '#2b3a52') + T(270, 260, 'ПОЛИЦИИ', 26, '#2b3a52') + `<circle cx="270" cy="292" r="12" fill="#e6c36a" stroke="${OL}" stroke-width="2"/>`;
   s += win(560, 120, 420, 300, { glass: '#a9c6da' });
   s += R(1200, 130, 520, 360, '#7a5a3a', { k: 4 }) + Array.from({ length: 7 }, (_, i) => R(1230 + i * 66, 160 + (i % 3) * 6, 50, 300 - (i % 3) * 6, ['#a8262e', '#2f5c95', '#d9b56a', '#3a7b4a'][i % 4], { k: 2 })).join('');
   s += floorWood(790, '#8a7a6a');
-  s += R(500, 760, 960, 40, '#6b4a33', { r: 4, k: 4 }) + R(540, 800, 30, 180, '#5a3b22') + R(1390, 800, 30, 180, '#5a3b22');
-  s += at(900, 760, 1.6, PR.monitor({ kids: true })) + at(1250, 740, 1.2, `<rect x="-60" y="-14" width="120" height="14" fill="#f3ead6" stroke="${OL}" stroke-width="2"/><rect x="-55" y="-26" width="110" height="12" fill="#e8dcc0" stroke="${OL}" stroke-width="2"/>`);
+  if (o.desk !== false) s += LOC.parts.policeDesk();
+  s +=  at(1250, 740, 1.2, `<rect x="-60" y="-14" width="120" height="14" fill="#f3ead6" stroke="${OL}" stroke-width="2"/><rect x="-55" y="-26" width="110" height="12" fill="#e8dcc0" stroke="${OL}" stroke-width="2"/>`);
   return s;
 };
 
 // 11. Кабинет ПДН (вечер, дождь, мигающая лампа)
-LOC.pdn = () => {
+LOC.pdn = (o = {}) => {
   let s = wallpaper(790, '#9fb0b8');
   s += R(0, 470, W, 320, '#6f8590');
   s += win(160, 110, 460, 330, { glass: '#2c3a4a' });
@@ -244,8 +241,7 @@ LOC.pdn = () => {
   s += T(1510, 110, 'ПДН', 28, '#2b3a52');
   s += `<rect x="760" y="0" width="300" height="24" fill="#dfe8ec" stroke="${OL}" stroke-width="2.6"/><rect x="770" y="24" width="280" height="10" fill="#f2fbff"/><ellipse cx="910" cy="420" rx="520" ry="420" fill="#e8fbff" opacity="0.12"/>`;
   s += floorWood(790, '#6e6a66');
-  s += R(420, 740, 900, 40, '#5a4a3a', { r: 4, k: 4 }) + R(460, 780, 30, 200, '#4a3a2a') + R(1250, 780, 30, 200, '#4a3a2a');
-  s += at(1080, 742, 1.4, PR.dumplings()) + at(700, 740, 1.3, `<rect x="-70" y="-16" width="140" height="16" fill="#f3ead6" stroke="${OL}" stroke-width="2"/>`) + R(880, 610, 140, 130, '#3a3a40', { r: 6 }) + R(890, 620, 120, 90, '#6d8aa8');
+  if (o.desk !== false) s += LOC.parts.pdnDesk();
   return s;
 };
 
@@ -264,6 +260,19 @@ LOC.shop24 = () => {
   s += floorWood(790, '#cfd6da');
   s += R(1240, 700, 680, 200, '#4a4f5c', { k: 6 }) + R(1230, 690, 700, 22, '#6a7280') + at(1420, 690, 0.9, PR.terminal({ ok: true })) + at(1560, 690, 1.0, PR.energy()) + at(1620, 690, 1.0, PR.energy()) + at(1720, 692, 0.8, PR.chips());
   return s;
+};
+
+
+// Части для слоёв (персонаж «за столом / за прилавком»)
+LOC.parts = {
+  kitchenTable: () => {
+    let cloth = R(520, 700, 760, 60, '#ffffff');
+    for (let x = 520; x < 1280; x += 40) cloth += `<rect x="${x}" y="700" width="20" height="60" fill="#d9534f" opacity="0.55"/>`;
+    return R(560, 760, 26, 200, '#7a5230') + R(1214, 760, 26, 200, '#7a5230') + cloth + at(760, 704, 1.1, PR.plate()) + at(1000, 704, 1.1, PR.plate()) + at(1160, 696, 0.9, PR.borodinsky());
+  },
+  bakeryCounter: () => at(960, 900, 1.0, PR.counter({ register: true, w: 900 })) + at(1100, 734, 1.2, PR.tray({ buns: true })),
+  policeDesk: () => R(500, 760, 960, 40, '#6b4a33', { r: 4, k: 4 }) + R(540, 800, 30, 180, '#5a3b22') + R(1390, 800, 30, 180, '#5a3b22') + at(900, 760, 1.6, PR.monitor({ kids: true })),
+  pdnDesk: () => R(420, 740, 900, 40, '#5a4a3a', { r: 4, k: 4 }) + R(460, 780, 30, 200, '#4a3a2a') + R(1250, 780, 30, 200, '#4a3a2a') + at(1080, 742, 1.4, PR.dumplings()) + at(700, 740, 1.3, `<rect x="-70" y="-16" width="140" height="16" fill="#f3ead6" stroke="${OL}" stroke-width="2"/>`) + R(880, 610, 140, 130, '#3a3a40', { r: 6 }) + R(890, 620, 120, 90, '#6d8aa8'),
 };
 
 // Список для листа локаций

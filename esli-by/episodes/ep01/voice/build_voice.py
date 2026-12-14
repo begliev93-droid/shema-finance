@@ -20,8 +20,9 @@ VOICE = {
  'СЕМЁНОВ': '50 лет. Служебный, неторопливый, обстоятельный.',
  'ЛИЗА': '12 лет. Лёгкая, весёлая, немного кокетливая.',
  'МАЛЬЧИШКА': '10–11 лет. Восторженный выкрик.',
+ 'ДИКТОР': 'Взрослый мужской (или женский) тёплый голос рассказчика. Только заставки и финальный титр — неспешно, «сказочно», без пафоса.',
  'ГОЛОС ОПЕРАТОРА': 'Вежливый механический голос колл-центра (можно с телефонным фильтром).'}
-FNAME = lambda o: f"ep01_{o['id']}_{o['key']}.wav"
+FNAME = lambda o: f"{o['id']}_{o['key']}.mp3"
 def spoken(t):
     for a, b in SPOKEN.items(): t = t.replace(a, b)
     return t
@@ -59,9 +60,9 @@ for o in L:
 open('voice/voice_script.md', 'w').write('\n'.join(md) + '\n')
 
 # per-role plain text (for recording / TTS)
-for w in cnt:
-    rows = [o for o in L if o['who'] == w]
-    k = rows[0]['key']; out = [f'{w} — {VOICE[w]}', '=' * 60, '']
+for k in dict.fromkeys(o['key'] for o in L):
+    rows = [o for o in L if o['key'] == k]
+    w = rows[0]['who']; out = [f"{w}{' (за кадром)' if k.endswith('_vo') else ''} — {VOICE[w]}", '=' * 60, '']
     for o in rows:
         out.append(f"[{o['id']}] {o['scene']}" + ('  [VO]' if vo(o) else ''))
         if note(o): out.append(f"  ({note(o)})")

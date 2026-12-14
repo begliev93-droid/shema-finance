@@ -4,3 +4,4 @@ out/
 *.wav
 video/node_modules/
 video/out/
+__pycache__/

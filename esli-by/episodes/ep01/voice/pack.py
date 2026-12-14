@@ -98,9 +98,6 @@ for k in ORDER:
     if es:
         with open(f'{B}/2_нөмірленген/{NUM[k]}_{k}.txt', 'a') as f:
             f.write('\n' + '=' * 60 + '\nЭМОЦИЯ ДЫБЫСТАРЫ\n\n' + '\n'.join(f"{e['id']}  (после {e['after']}) {e['what']} — {e['how']} [~{e['dur']} с] → {efile(e)}" for e in es) + '\n')
-z = f'voice/{R}.zip'
-with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
-    for root, _, fs in os.walk(B):
-        for fn in sorted(fs): p = os.path.join(root, fn); zf.write(p, os.path.relpath(p, 'voice'))
+# архив собирает voice/pack_simple.py
 shutil.rmtree(B)
-print(readme); print(z, os.path.getsize(z))
+print('tsv/clean ok')

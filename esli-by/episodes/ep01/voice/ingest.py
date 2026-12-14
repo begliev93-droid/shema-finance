@@ -10,7 +10,7 @@ EXP.update({efile(e)[:-4]: e['slug'] for e in EM})
 os.makedirs('audio/lines', exist_ok=True)
 new = []
 for p in sorted(glob.glob(f'{U}/*.mp3')):
-    b = os.path.basename(p); n = re.sub(r'^[0-9a-f]{8}-', '', b); n = re.sub(r'_\d{3}(?=\.mp3$)', '', n)[:-4]
+    b = os.path.basename(p); n = re.sub(r'^[0-9a-f]{8}-', '', b); n = re.sub(r'_\d{3}(_\d+)?(?=\.mp3$)', '', n)[:-4]
     m = re.match(r'^(E\d\d)_(\w+?)$', n)
     if n not in EXP and m:
         hit = [efile(e)[:-4] for e in EM if e['id'] == m.group(1)]

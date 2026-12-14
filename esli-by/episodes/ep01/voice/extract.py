@@ -10,6 +10,7 @@ for ln in open('script.md'):
     notes=re.findall(r'\*\(([^)]*)\)\*',t)
     t=re.sub(r'\s*\*\([^)]*\)\*\s*',' ',t).strip()
     t=re.sub(r'…\s+…','… ',t)
+    t=re.sub(r'\s+:\s+',' ',t)
     n+=1
     key=SP[who]+('_vo' if who=='АРТЁМ' and 'голос за кадром' in d else '')
     out.append(dict(id=f'{n:03d}',scene=scene,who=who,key=key,dir=d,inline=notes,text=t))

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """lines.json -> voice/lines.tsv, voice/clean/NN_<голос>.txt, архив ep01_ozvuchka.zip (как в «Ертөстік»)."""
-import json, os, re, shutil, zipfile, collections
+import json, os, re, shutil, zipfile, collections, sys
+sys.path.insert(0, 'voice'); from emotions import E
 L = json.load(open('voice/lines.json'))
 SPOKEN = {'«Шторм-7»': '«Шторм-семь»', '«Продукты 24»': '«Продукты двадцать четыре»'}
 def sp(t):
@@ -22,6 +23,13 @@ shutil.rmtree('voice/clean', ignore_errors=True); os.makedirs('voice/clean')
 for k, rs in by.items():
     open(f'voice/clean/{NUM[k]}_{k}.txt', 'w').write('\n\n'.join(sp(o['text']) for o in rs) + '\n')
 
+LID = {o['id']: o for o in L}
+EM = sorted(E, key=lambda e: (e[0], ORDER.index(e[1])))
+EM = [dict(id=f'E{i+1:02d}', after=a, key=k, slug=sl, what=w, how=h, dur=d) for i, (a, k, sl, w, h, d) in enumerate(EM)]
+efile = lambda e: f"{e['id']}_{e['key']}_{e['slug']}.mp3"
+with open('voice/emotions.tsv', 'w') as f:
+    f.write('id\tvoice\tfile\tafter_line\twhat\thow\tdur_s\n')
+    for e in EM: f.write(f"{e['id']}\t{NAME[e['key']]}\t{efile(e)}\t{e['after']}\t{e['what']}\t{e['how']}\t{e['dur']}\n")
 R = 'ep01_ozvuchka'
 words = lambda rs: sum(len(o['text'].split()) for o in rs)
 readme = f"""ЕСЛИ БЫ ТЫ ПОСТУПИЛ ИНАЧЕ · 1-серия «КОШЕЛЁК С МИЛЛИОНОМ» — ОЗВУЧКА
@@ -36,6 +44,11 @@ readme = f"""ЕСЛИ БЫ ТЫ ПОСТУПИЛ ИНАЧЕ · 1-серия «К
                        Оқу/репетицияға арналған (нөмірді, жақшаны ОҚЫМАЙСЫЗ).
   3_реплика_бойынша/ — әр реплика жеке файлда: 001_abramova.txt, 002_nikolai.txt ...
                        Бөлек жазсаңыз, аудио атауы дәл осындай болсын: 001_abramova.mp3.
+  4_эмоция_дыбыстары/ — сөзсіз дыбыстар ({len(EM)} дана): күрсіну, күлу, жылау, жұтыну, ентігу, жөтелу, вскрик...
+                       Әр дыбыс жеке файл: E01_artyom_glotok.txt → аудио E01_artyom_glotok.mp3.
+                       Ішінде: кім, не болып жатыр, қалай айту керек, ұзақтығы, қай репликадан кейін.
+                       Әр дыбысты 2–3 нұсқада жазсаңыз жақсы (E01_..._1.mp3, E01_..._2.mp3) — ең жақсысын таңдаймын.
+  эмоциялар.tsv      — эмоция дыбыстарының толық тізімі.
   lines.tsv          — толық тізім: нөмір · кейіпкер · аудио файл атауы · мәтін.
   сценарий_озвучки.md — барлық реплика сахна ретімен, интонациясымен (кесте).
   ударения.txt       — екпіндер (Зу́евы, бороди́нский, Лихосла́вль ...).
@@ -43,6 +56,7 @@ readme = f"""ЕСЛИ БЫ ТЫ ПОСТУПИЛ ИНАЧЕ · 1-серия «К
 ЕКІ ЖОЛДЫҢ БІРІН ТАҢДАҢЫЗ
   А) Дауыс бойынша бір файл: 1_дауыс_бойынша/ → 17 аудио (01_narrator.mp3 ... 17_operator.mp3).
   Б) Әр реплика бөлек: 3_реплика_бойынша/ → {len(L)} аудио (001_abramova.mp3 ... ).
+  + Эмоциялар: 4_эмоция_дыбыстары/ → {len(EM)} аудио (E01_... .mp3).
 
 МАҢЫЗДЫ
   • 01 ДИКТОР — тек заставка мен соңғы титр (3 реплика).
@@ -52,10 +66,10 @@ readme = f"""ЕСЛИ БЫ ТЫ ПОСТУПИЛ ИНАЧЕ · 1-серия «К
   • Формат: mp3/wav, 44.1–48 кГц, моно, басы-соңында 0.3–0.5 сек тыныштық.
 
 ДАУЫСТАР
-""" + '\n'.join(f"  {NUM[k]}  {NAME[k]:<34} {len(rs):>3} реплика  {words(rs):>4} сөз" for k, rs in by.items()) + '\n'
+""" + '\n'.join(f"  {NUM[k]}  {NAME[k]:<34} {len(rs):>3} реплика  {words(rs):>4} сөз  {sum(e['key']==k for e in EM):>2} эмоция" for k, rs in by.items()) + '\n'
 
 shutil.rmtree(f'voice/{R}', ignore_errors=True); B = f'voice/{R}'
-for d in ['1_дауыс_бойынша', '2_нөмірленген', '3_реплика_бойынша']: os.makedirs(f'{B}/{d}')
+for d in ['1_дауыс_бойынша', '2_нөмірленген', '3_реплика_бойынша', '4_эмоция_дыбыстары']: os.makedirs(f'{B}/{d}')
 open(f'{B}/00_НҰСҚАУ.txt', 'w').write(readme)
 shutil.copy('voice/lines.tsv', f'{B}/lines.tsv'); shutil.copy('voice/voice_script.md', f'{B}/сценарий_озвучки.md')
 shutil.copy('voice/ударения.txt', f'{B}/ударения.txt')
@@ -68,6 +82,22 @@ for k, rs in by.items():
     open(f'{B}/2_нөмірленген/{NUM[k]}_{k}.txt', 'w').write('\n'.join(out))
 for o in L:
     open(f"{B}/3_реплика_бойынша/{o['id']}_{o['key']}.txt", 'w').write(sp(o['text']) + '\n')
+shutil.copy('voice/emotions.tsv', f'{B}/эмоциялар.tsv')
+for e in EM:
+    o = LID[e['after']]
+    open(f"{B}/4_эмоция_дыбыстары/{efile(e)[:-4]}.txt", 'w').write(
+        f"{e['id']} · {NAME[e['key']]}\n"
+        f"Аудио: {efile(e)}\n"
+        f"Не болып жатыр: {e['what']}\n"
+        f"Қалай айту: {e['how']}\n"
+        f"Ұзақтығы: ~{e['dur']} сек\n"
+        f"Қай жерде: {o['id']} репликадан кейін ({o['who']}: «{sp(o['text'])[:70]}») · {o['scene']}\n")
+# per-voice emotions also appended to 2_нөмірленген
+for k in ORDER:
+    es = [e for e in EM if e['key'] == k]
+    if es:
+        with open(f'{B}/2_нөмірленген/{NUM[k]}_{k}.txt', 'a') as f:
+            f.write('\n' + '=' * 60 + '\nЭМОЦИЯ ДЫБЫСТАРЫ\n\n' + '\n'.join(f"{e['id']}  (после {e['after']}) {e['what']} — {e['how']} [~{e['dur']} с] → {efile(e)}" for e in es) + '\n')
 z = f'voice/{R}.zip'
 with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
     for root, _, fs in os.walk(B):

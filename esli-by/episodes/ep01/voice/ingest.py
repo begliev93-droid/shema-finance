@@ -11,6 +11,11 @@ os.makedirs('audio/lines', exist_ok=True)
 new = []
 for p in sorted(glob.glob(f'{U}/*.mp3')):
     b = os.path.basename(p); n = re.sub(r'^[0-9a-f]{8}-', '', b); n = re.sub(r'_\d{3}(?=\.mp3$)', '', n)[:-4]
+    m = re.match(r'^(E\d\d)_(\w+?)$', n)
+    if n not in EXP and m:
+        hit = [efile(e)[:-4] for e in EM if e['id'] == m.group(1)]
+        if hit and hit[0].split('_')[1] != m.group(2).split('_')[0]: print('⚠ эмоция другого голоса:', b, '→ ожидался', hit[0]); continue
+        if hit: n = hit[0]
     if n not in EXP: print('⚠ неизвестное имя:', b); continue
     dst = f'audio/lines/{n}.mp3'
     if not os.path.exists(dst) or os.path.getmtime(p) > os.path.getmtime(dst): shutil.copy(p, dst); new.append(n)

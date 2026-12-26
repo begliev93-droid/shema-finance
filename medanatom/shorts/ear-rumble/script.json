@@ -1,0 +1,211 @@
+{
+ "voice": "bm_george",
+ "speed": 1,
+ "lead": 0.15,
+ "tail": 0.35,
+ "lines": [
+  {
+   "id": "s00",
+   "text": "Your ears can make thunder.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 0
+  },
+  {
+   "id": "s01",
+   "text": "Want to hear it?",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 0
+  },
+  {
+   "id": "s02",
+   "text": "Go somewhere quiet.",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 1
+  },
+  {
+   "id": "s03",
+   "text": "Now squeeze your eyes shut, as tight as you can.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 1
+  },
+  {
+   "id": "s04",
+   "text": "And listen.",
+   "speed": 1,
+   "gap": 3.6,
+   "p": 1
+  },
+  {
+   "id": "s05",
+   "text": "Did you hear a low rumble?",
+   "speed": 1,
+   "gap": 0.7,
+   "p": 2
+  },
+  {
+   "id": "s06",
+   "text": "That sound was not in the room.",
+   "speed": 1,
+   "gap": 0.4,
+   "p": 2
+  },
+  {
+   "id": "s07",
+   "text": "It came from inside your head.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 2
+  },
+  {
+   "id": "s08",
+   "text": "Let's go in.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 3
+  },
+  {
+   "id": "s09",
+   "text": "This is your eardrum.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 3
+  },
+  {
+   "id": "s10",
+   "text": "Behind it sit the three smallest bones in your body.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 3
+  },
+  {
+   "id": "s11",
+   "text": "And a tiny muscle pulls on one of them.",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 3
+  },
+  {
+   "id": "s12",
+   "text": "It's called the tensor tympani. It's less than an inch long.",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 4
+  },
+  {
+   "id": "s13",
+   "text": "When it tightens, it pulls the bone, and your eardrum goes tight.",
+   "speed": 1,
+   "gap": 0.7,
+   "p": 4
+  },
+  {
+   "id": "s14",
+   "text": "But a working muscle is never still. It trembles, dozens of times a second.",
+   "speed": 1,
+   "gap": 0.7,
+   "p": 4
+  },
+  {
+   "id": "s15",
+   "text": "And this one sits right beside your inner ear.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 4
+  },
+  {
+   "id": "s16",
+   "text": "So you may hear it as thunder.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 4
+  },
+  {
+   "id": "s17",
+   "text": "Squeezing your eyes can set it off.",
+   "speed": 1,
+   "gap": 0.35,
+   "p": 5
+  },
+  {
+   "id": "s90",
+   "text": "So can a big yawn.",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 5
+  },
+  {
+   "id": "s18",
+   "text": "Why do we have it? It may turn down the noise of your own chewing. Scientists still aren't sure.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 5
+  },
+  {
+   "id": "s19",
+   "text": "Heard nothing? That's normal. Try this.",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 6
+  },
+  {
+   "id": "s20",
+   "text": "Gently close your ears with your thumbs.",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 6
+  },
+  {
+   "id": "s21",
+   "text": "Now make tight fists.",
+   "speed": 1,
+   "gap": 3.2,
+   "p": 6
+  },
+  {
+   "id": "s22",
+   "text": "That distant thunder is the muscles in your arms, working.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 6
+  },
+  {
+   "id": "s23",
+   "text": "And some people can rumble their ears on command.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 7
+  },
+  {
+   "id": "s24",
+   "text": "No squeezing. They just do it.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 7
+  },
+  {
+   "id": "s25",
+   "text": "Can you?",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 7
+  },
+  {
+   "id": "s26",
+   "text": "Tell me what worked. Eyes, fists, or on command?",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 7
+  },
+  {
+   "id": "s27",
+   "text": "Then show a friend, and tell them...",
+   "speed": 1,
+   "gap": 0.35,
+   "p": 7
+  }
+ ]
+}

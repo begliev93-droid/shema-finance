@@ -1,0 +1,5 @@
+- Juncturae tendinum: PMC4461641; Yammine 2015 (мета-талдау, Folia Morphologica 2013.0040 — мәйіт зерттеуі)
+- EIP/EDM — сұқ саусақ пен шынашақтың өз жазғышы: orthobullets, musculoskeletalkey (Extensor tendon injury)
+- W. S. Forbes, Boston Med Surg J 1884;111:601–602 (zenodo.org/records/1579726): 1857 жылдан бері 14 адам
+- Ота кейін сыналған: музыканттардың шамадан тыс жүктеме жарақаттарына шолу (ResearchGate 343928798)
+- Ескерту: түпнұсқа мәтін тікелей ашылған жоқ, деректер іздеу нәтижесінен алынды

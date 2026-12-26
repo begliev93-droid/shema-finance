@@ -44,10 +44,10 @@ export async function anatomy(spec){ // spec: {regex: material}
  const l=new GLTFLoader();l.setMeshoptDecoder(MeshoptDecoder);const g=await l.loadAsync('/node_modules/open-anatomy-3d/models/anatomy-male.glb');
  const root=new THREE.Group(),parts={},box={};g.scene.updateMatrixWorld(true);
  g.scene.traverse(o=>{if(!o.isMesh)return;const e=spec.find(([r])=>r.test(o.name));if(!e)return;if(!o.geometry.attributes.normal)o.geometry.computeVertexNormals();
-  const m=new THREE.Mesh(o.geometry,e[1]);m.matrixAutoUpdate=false;m.matrix.copy(o.matrixWorld);m.name=o.name;m.frustumCulled=false;const b=new THREE.Box3().setFromObject(o);box[o.name]=b;m.renderOrder=e[1].uniforms.uXray.value?5:0;parts[o.name]=m;root.add(m)});
+  const m=new THREE.Mesh(o.geometry,e[1]);m.matrixAutoUpdate=false;m.matrix.copy(o.matrixWorld);m.name=o.name;m.frustumCulled=false;const b=new THREE.Box3().setFromObject(o);box[o.name]=b;m.renderOrder=e[1].uniforms.uXray?.value?5:0;parts[o.name]=m;root.add(m)});
  const H=await(await fetch('/models/extra.json')).json(),buf=await(await fetch('/models/extra.bin')).arrayBuffer();
  for(const[n,h]of Object.entries(H)){const e=spec.find(([r])=>r.test(n));if(!e)continue;const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(new Float32Array(buf,h.p,h.v*3),3));q.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(buf,h.n,h.v*3),3));q.setIndex(new THREE.BufferAttribute(new Uint32Array(buf,h.i,h.c),1));
-  if(parts[n])root.remove(parts[n]);const m=new THREE.Mesh(q,e[1]);m.name=n;m.frustumCulled=false;m.renderOrder=e[1].uniforms.uXray.value?5:e[1].transparent?3:0;q.computeBoundingBox();box[n]=q.boundingBox;parts[n]=m;root.add(m)}
+  if(parts[n])root.remove(parts[n]);const m=new THREE.Mesh(q,e[1]);m.name=n;m.frustumCulled=false;m.renderOrder=e[1].uniforms.uXray?.value?5:e[1].transparent?3:0;q.computeBoundingBox();box[n]=q.boundingBox;parts[n]=m;root.add(m)}
  return{root,parts,box}}
 // камера: [[t,[px,py,pz],[tx,ty,tz]],...]
 export function cam(keys,t){let i=0;while(i<keys.length-1&&keys[i+1][0]<=t)i++;const a=keys[i],b=keys[Math.min(i+1,keys.length-1)],k=b===a?0:ss(a[0],b[0],t);return{p:a[1].map((v,j)=>mix(v,b[1][j],k)),t:a[2].map((v,j)=>mix(v,b[2][j],k))}}
@@ -59,3 +59,7 @@ export function caption(g,lines,t,y=1370){const l=lines.find(l=>t>=l.start-.05&&
   r.forEach((w,i)=>{const on=t>=w.s-.04&&t<(w.e+.06);g.lineWidth=20;g.strokeStyle='rgba(2,6,16,.92)';g.strokeText(w.w.toUpperCase(),px,yy);g.fillStyle=on?'#FFD84A':'#fff';g.fillText(w.w.toUpperCase(),px,yy);px+=rw[i]+gap()})});g.restore()}
 export function label(g,cameraObj,pt,text,k,dx,dy,color='#fff'){if(k<=0)return;const v=pt.clone().project(cameraObj),x=(v.x+1)*540,y=(1-v.y)*960,ex=clamp(x+dx,60,1020),ey=clamp(y+dy,610,1240);g.save();g.globalAlpha=k;g.strokeStyle=color;g.lineWidth=4;g.beginPath();g.arc(x,y,9,0,7);g.stroke();g.beginPath();g.moveTo(x,y);g.lineTo(mix(x,ex,k),mix(y,ey,k));g.stroke();
  g.font='800 44px R';const w=g.measureText(text).width+44,bx=clamp(ex-w/2,36,1044-w);g.fillStyle='rgba(4,12,28,.86)';g.beginPath();g.roundRect(bx,ey-37,w,74,16);g.fill();g.stroke();g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.fillText(text,bx+w/2,ey+3);g.restore()}
+export function glow(color,n,size){const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3).setUsage(THREE.DynamicDrawUsage));
+ const m=new THREE.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{c:{value:new THREE.Color(color)},s:{value:size},a:{value:1}},vertexShader:'uniform float s;void main(){vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=s/-p.z;}',fragmentShader:'uniform vec3 c;uniform float a;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(c*(pow(max(1.-d,0.),2.)*1.1+smoothstep(.35,.2,d))*a,1.);}'});
+ const p=new THREE.Points(G,m);p.frustumCulled=false;p.renderOrder=9;return p}
+export const setP=(p,f)=>{const a=p.geometry.attributes.position;for(let i=0;i<a.count;i++)a.setXYZ(i,...f(i));a.needsUpdate=true};

@@ -1,0 +1,22 @@
+{
+ "voice": "am_michael", "speed": 1.06, "lead": 0.15, "tail": 1.0,
+ "lines": [
+  {"id":"hook","text":"Take a deep breath, and hold it. Let's see how long you last.","gap":0.35},
+  {"id":"lungs","text":"Right now, your lungs can hold up to six liters of air.","gap":0.25},
+  {"id":"heart","text":"With every heartbeat, your blood pulls more oxygen out of it.","gap":0.45},
+  {"id":"urge","text":"Now you feel it. The urge to breathe.","gap":0.3},
+  {"id":"twist","text":"But you are not running out of oxygen yet.","gap":0.25},
+  {"id":"co2","text":"It's carbon dioxide. It builds up, and makes your blood more acidic.","gap":0.3},
+  {"id":"alarm","text":"Sensors in your neck and brainstem detect it, and sound the alarm.","gap":0.4},
+  {"id":"spleen","text":"Then your spleen squeezes, and pushes extra red blood cells into your blood.","gap":0.4},
+  {"id":"still","text":"Still holding?","gap":0.45},
+  {"id":"diaphragm","text":"Next, your diaphragm starts to jerk, trying to force you to breathe.","gap":0.25},
+  {"id":"minute","text":"Without training, many people give up within about a minute.","gap":0.4},
+  {"id":"danger","text":"But here is the dangerous part. Breathe fast before you hold, and you flush out carbon dioxide.","gap":0.25},
+  {"id":"silent","text":"The alarm stays silent, while your oxygen keeps falling.","gap":0.25},
+  {"id":"blackout","text":"You can black out without warning. So never try this in water.","gap":0.5},
+  {"id":"breathe","text":"Okay. Breathe!","gap":0.6},
+  {"id":"rush","text":"Within seconds, fresh oxygen is racing to your brain.","gap":0.35},
+  {"id":"end","text":"So, how many seconds did you last?","gap":0}
+ ]
+}

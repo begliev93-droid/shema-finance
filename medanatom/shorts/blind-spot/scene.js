@@ -73,3 +73,7 @@ let LIST;const NOCAP=[1e9,1e9];
 export function frame(t){LIST??=SH();let i=LIST.findLastIndex(s=>s[0]<=t);const go=j=>{reset(t);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none';LIST[j][1](t)};go(i);const f=.18,fr=t-LIST[i][0],soft=[8,9,10,12,16];
  if(i&&fr<f&&soft.includes(i)){const c=G.tmp??=document.createElement('canvas');c.width=1080;c.height=1920;c.getContext('2d').drawImage(cv,0,0);go(i-1);g.globalAlpha=ss(0,f,fr);g.drawImage(c,0,0);g.globalAlpha=1}
  caption(g,T.lines,t);return cv.toDataURL('image/jpeg',.94)}
+export function thumb(v){LIST??=SH();reset(0);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+ if(v==='A'){back('#1a2c40','#04070d');outer();H.g.rotation.set(-.13,-.06,0);look([.4,.3,11.2],[.1,.62,0],24,0);G.dot.visible=true;G.dot.position.set(.72,1.12,1.5);G.dot.scale.setScalar(.30);put(X.eye,{bloom:.16});vig(.5);text('THIS DOT',540,190,170,'#fff');text('DISAPPEARS',540,365,150,'#ffd93b')}
+ else{back('#2a120c','#0a0302');for(const q of['iris','cornea','lens','sclera',...MUS])B[q].visible=false;B.fibres.visible=true;B.fibres.traverse(q=>q.isMesh&&(q.material.uniforms.uPul.value=1));B.retina.material.uniforms.uDim.value=.7;look([.0,.03,.45],[.18,.0,-1],62,0);put(X.eye,{bloom:.2});const[x,y]=scr(DISC.clone().multiplyScalar(1.07));g.strokeStyle='#ff3b28';g.lineWidth=20;g.beginPath();g.arc(x,y,150,0,7);g.stroke();vig(.6);text('YOUR EYE',540,190,170,'#fff');text('HAS A HOLE',540,365,155,'#ff5a45')}
+ return cv.toDataURL('image/jpeg',.95)}

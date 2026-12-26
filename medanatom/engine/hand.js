@@ -142,9 +142,9 @@ export async function hand(file='hand'){const PM=file=='palm',M=await(await fetc
  const pose=({tilt=0,h=.021,yaw=0,f=[]})=>{const A=U.An.value;for(let i=0;i<5;i++){const s=f[i]||{},a=(s.fold?((A,B,k)=>A.map((v,j)=>v+(B[j]-v)*(j?Math.min(1,k*1.25):Math.max(0,(k-.12)/.88))))(solve(i,s.c||[10,6],tilt,h,.0065),solve(i,[112,24],tilt,h,0,1),s.fold):solve(i,s.c||(i?[10-.45*(s.lift||0),6-.4*(s.lift||0)]:[4,-4]),tilt,h,s.cl??(i?.0056:.0075)));const l=s.lift||0;for(let k=0;k<3;k++)A[i*3+k]=(a[k]+(k==0?-l:0)+(k==1&&s.add||0))*R}root.rotation.set(tilt*R,0,0);root.position.set(0,h*10,0);g.rotation.y=yaw;g.updateMatrixWorld(true)};
  const world=(i,k)=>{const A=U.An.value,p=fk(i,[A[i*3]/R,A[i*3+1]/R,A[i*3+2]/R],0,0)[k];root.updateWorldMatrix(true,false);return root.localToWorld(p)};
  // --- алақан үлгісі: wr — білек бүгілуі (рад), op — бас бармақ пен шынашақтың түйісуі, cu — қалған саусақтардың бүгілуі, fi — жұдырық, roll — 0 алақан төмен … 1 алақан жоғары
- const OP=[.218,-1.026,.215,.209,.193,-.556,.017,-.176,1.16,1.225];
- const poseP=({wr=0,op=0,cu=.25,fi=0,roll=1,h=.026,pl=0,rg=0}={})=>{const A=U.An.value,X=U.X0.value;U.uWr.value=wr;U.uPl.value=pl;U.uRg.value=rg;
-  for(let i=0;i<5;i++){const ax=v3(F[i].axis);let b=[0,0,0],rv=ax.clone().multiplyScalar(0);if(i==0){rv.set(...OP.slice(0,3)).multiplyScalar(op);b=[0,OP[3]*op+.1*cu,OP[4]*op+.1*cu];if(fi)rv.lerp(new THREE.Vector3(...OP.slice(0,3)).multiplyScalar(.62),fi),b=[0,mix1(b[1],.75,fi),mix1(b[2],.75,fi)]}
+ const OP=[-0.338,0.283,1.548,0.443,-0.096,-1.016,-0.685,-0.878,-0.031,-0.345],TF=[0.126,0.583,1.482,0.372,0.656];   // engine/opp.py
+ const poseP=({wr=0,op=0,cu=.25,fi=0,th=1,roll=1,h=.026,pl=0,rg=0}={})=>{const A=U.An.value,X=U.X0.value;U.uWr.value=wr;U.uPl.value=pl;U.uRg.value=rg;
+  for(let i=0;i<5;i++){const ax=v3(F[i].axis);let b=[0,0,0],rv=ax.clone().multiplyScalar(0);if(i==0){rv.set(...OP.slice(0,3)).multiplyScalar(op);b=[0,OP[3]*op+.1*cu,OP[4]*op+.1*cu];if(fi&&th){const e=Math.min(1,fi/.85);rv.lerp(new THREE.Vector3(...TF.slice(0,3)),e);b=[0,mix1(b[1],TF[3],e),mix1(b[2],TF[4],e)]}}
    else{const k=cu*(1+.12*(i-2));b=[k*.55,k*.9,k*.5];rv.copy(ax).multiplyScalar(b[0]);if(i==4){rv.lerp(new THREE.Vector3(...OP.slice(5,8)),op);b[1]=mix1(b[1],OP[8],op);b[2]=mix1(b[2],OP[9],op)}if(fi){rv.lerp(ax.clone().multiplyScalar(1.22),fi);b[1]=mix1(b[1],1.45,fi);b[2]=mix1(b[2],.75,fi)}}
    const a=rv.length();X[i].copy(a>1e-5?rv.clone().divideScalar(a):ax);A[i*3]=a;A[i*3+1]=b[1];A[i*3+2]=b[2]}
   root.rotation.set(0,0,Math.PI*roll);root.position.set(0,h*10,0);g.updateMatrixWorld(true)};

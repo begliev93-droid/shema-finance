@@ -11,7 +11,8 @@ const open=async()=>{const b=await pw.chromium.launch({args:['--use-gl=angle','-
  p.on('console',m=>/error|warn/.test(m.type())&&console.log('[page]',m.text().slice(0,400)));
  await p.goto(`http://127.0.0.1:${srv.address().port}/engine/page.html?s=${s}&scale=${opt('scale','1')}`);await p.waitForFunction('window.ready',null,{timeout:90000});const r=await p.evaluate('window.ready');if(r!==1)throw Error(r);return{b,p}};
 const shot=async(p,t)=>Buffer.from((await p.evaluate(t=>window.frame(t),t)).split(',')[1],'base64');
-if(opt('stills')){const{b,p}=await open();if(a.includes('--info'))console.log(await p.evaluate('window.info()'));
+if(opt('thumb')){const{b,p}=await open();for(const v of opt('thumb').split(','))fs.writeFileSync(`${out}/thumb_${v}.jpg`,Buffer.from((await p.evaluate(v=>window.thumb(v),v)).split(',')[1],'base64'));await b.close()}
+else if(opt('stills')){const{b,p}=await open();if(a.includes('--info'))console.log(await p.evaluate('window.info()'));
  for(const t of opt('stills').split(',').map(Number)){const k=Date.now();fs.writeFileSync(`${out}/still_${String(t).padStart(5,'0')}.jpg`,await shot(p,t));console.log(t,Date.now()-k,'ms')}await b.close()}
 else{const F=Math.round(+opt('from','0')*FPS),E=Math.round(+opt('to',T.duration)*FPS),W=+opt('workers','3'),n=Math.ceil((E-F)/W);
  await Promise.all([...Array(W)].map(async(_,w)=>{const{b,p}=await open(),st=F+w*n,en=Math.min(E,st+n);

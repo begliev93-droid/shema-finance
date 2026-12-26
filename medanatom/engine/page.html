@@ -4,5 +4,5 @@
 <script type="module">
 const q=new URLSearchParams(location.search);
 try{await Promise.all([document.fonts.load('800 40px R'),document.fonts.load('900 40px R')]);
-const m=await import(`/shorts/${q.get('s')}/scene.js`);await m.init(+q.get('scale')||1);window.frame=m.frame;window.info=m.info;window.ready=1}catch(e){window.ready='ERR '+e.stack}
+const m=await import(`/shorts/${q.get('s')}/scene.js`);await m.init(+q.get('scale')||1);window.frame=m.frame;window.info=m.info;window.thumb=m.thumb;window.ready=1}catch(e){window.ready='ERR '+e.stack}
 </script>

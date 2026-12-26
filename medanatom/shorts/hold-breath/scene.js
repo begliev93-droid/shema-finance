@@ -33,7 +33,7 @@ function vessel(t,k){ // k: 0..1 CO2 мөлшері
   for(const j of[0,1]){O.position.copy(p).addScaledVector(d,j?1:-1);O.scale.setScalar(.055*on+1e-4);O.updateMatrix();co2[1].setMatrixAt(i*2+j,O.matrix)}}co2.forEach(m=>m.instanceMatrix.needsUpdate=true);
  for(let i=0;i<100;i++){const a=rnd(i+600)*6.28,r=.2+rnd(i+690)*1.05,on=i/100<.55-.2*k?1:0;const p=V(Math.cos(a)*r,Math.sin(a)*r,w(i*.22+rnd(i+27)*3+sp));O.position.copy(p);O.scale.setScalar(.045*on+1e-4);O.updateMatrix();o2.setMatrixAt(i,O.matrix)}o2.instanceMatrix.needsUpdate=true;
  camera.fov=62;camera.position.set(Math.sin(t*.5)*.18,Math.cos(t*.4)*.15,2.2);camera.lookAt(0,0,-8);camera.rotateZ(Math.sin(t*.25)*.2)}
-let keys;
+let keys,TH=null;
 function buildKeys(){const k=[];const S=(id,p,q,off=0)=>k.push([at(id)+off,p,q]);const w=id=>k.push([at(id)-.001,k.at(-1)[1],k.at(-1)[2]]);
  k.push([0,[.1,1.44,2.15],[0,1.36,0]]);k.push([3.6,[-.25,1.36,1.55],[0,1.3,0]]);
  k.push([at('lungs')+1.4,[-.3,1.3,1.12],[0,1.3,0]]);k.push([at('lungs',1),[.12,1.32,1.02],[0,1.3,0]]);
@@ -79,12 +79,13 @@ export function frame(t){keys??=buildKeys();const HOLD=2.0,REL=at('breathe')+.45
  g.fillStyle='#7fc4ff';for(let i=0;i<46;i++){const y=((rnd(i)*2100-t*(12+30*rnd(i+4)))%2100+2100)%2100-90,x=rnd(i+20)*1080+Math.sin(t*.4+i)*22,r=2+rnd(i+11)*(i%9?5:26);g.globalAlpha=(i%9?.22:.05);g.beginPath();g.arc(x,y,r,0,7);g.fill()}g.globalAlpha=1;
  const v0=at('co2')-.15,v1=at('alarm')-.2,vk=ss(v0-.2,v0+.15,t)*(1-ss(v1-.15,v1+.2,t));
  const draw=(sc,a)=>{R.render(sc,camera);g.globalAlpha=a;g.drawImage(R.domElement,0,0,1080,1920);const b=bl.getContext('2d');b.globalCompositeOperation='copy';b.filter='blur(5px) brightness(1.15)';b.drawImage(R.domElement,0,0,135,240);g.globalCompositeOperation='screen';g.globalAlpha=.42*a;g.drawImage(bl,0,0,1080,1920);g.globalCompositeOperation='source-over';g.globalAlpha=1};
- if(vk<1){const c=cam(keys,t);camera.fov=30;camera.position.set(...c.p);if(jerk)camera.position.y+=.012*jerk;camera.lookAt(...c.t);camera.setViewOffset(1080,1920,0,-150*ss(2,4,t)*(1-ss(at('end')+.3,T.duration,t)),1080,1920);camera.updateProjectionMatrix();draw(body,1)}
+ if(vk<1){const c=TH?TH.cam:cam(keys,t);camera.fov=30;camera.position.set(...c.p);if(jerk)camera.position.y+=.012*jerk;camera.lookAt(...c.t);camera.setViewOffset(1080,1920,0,TH?0:-150*ss(2,4,t)*(1-ss(at('end')+.3,T.duration,t)),1080,1920);camera.updateProjectionMatrix();draw(body,1)}
  const bc=camera.clone();if(vk>0){camera.clearViewOffset();vessel(t,ss(v0,v1-.6,t)*.95+.05);camera.updateProjectionMatrix();draw(ves,vk)}
  if(inX>0){const s=near('blackout','blackout')?ss(at('blackout')+1.6,at('blackout')+2.4,t)*(1-ss(REL-.1,REL+.3,t)):0;if(s>0){g.globalAlpha=s;const w=g.createLinearGradient(0,0,0,1920);w.addColorStop(0,'rgba(40,150,200,.35)');w.addColorStop(1,'rgba(0,20,60,.8)');g.fillStyle=w;g.fillRect(0,0,1080,1920);g.strokeStyle='rgba(200,245,255,.35)';g.lineWidth=5;for(let j=0;j<5;j++){g.beginPath();for(let x=0;x<=1080;x+=20){const y=90+j*34+Math.sin(x*.012+t*2+j)*16+Math.sin(x*.027-t*1.4+j*2)*8;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}g.globalAlpha=1}}
  {const v=g.createRadialGradient(540,960,500,540,960,1200);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,`rgba(0,0,0,${.55+.4*dark})`);g.fillStyle=v;g.fillRect(0,0,1080,1920)}
  if(inA>0){const v=g.createRadialGradient(540,960,620,540,960,1200);v.addColorStop(0,'rgba(255,20,10,0)');v.addColorStop(1,`rgba(255,20,10,${.38*inA*bl2})`);g.fillStyle=v;g.fillRect(0,0,1080,1920)}
  const fl=Math.exp(-Math.pow((t-REL-.65)/.13,2));if(fl>.02){g.fillStyle=`rgba(190,240,255,${.45*fl})`;g.fillRect(0,0,1080,1920)}
+ if(TH){TH.draw(bc);return cv.toDataURL('image/jpeg',.95)}
  // --- белгілер
  const on=(id,a=.4,b=.1)=>ss(at(id)+a,at(id)+a+.35,t)*(1-ss(at(id,1)+b-.2,at(id,1)+b,t));
  label(g,bc,V(-.085,1.28,.05),'Lungs: up to 6 L',on('lungs',1.3),60,-330,'#8fe6ff');label(g,bc,V(.03,1.26,.06),'Heart',on('heart',1),200,-330,'#ff9a90');
@@ -102,3 +103,10 @@ export function frame(t){keys??=buildKeys();const HOLD=2.0,REL=at('breathe')+.45
  const nw=ss(at('blackout')+1.9,at('blackout')+2.3,t)*(1-ss(REL-.1,REL+.1,t));if(nw>0){g.save();g.globalAlpha=nw;g.fillStyle='#e3211b';g.beginPath();g.roundRect(170,620,740,120,24);g.fill();g.font='900 68px R';g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText('NEVER IN WATER',540,684);g.restore()}
  const hk=1-ss(1.75,2.0,t);if(hk>0){g.save();g.globalAlpha=hk;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';const z=1+.05*ss(0,1.8,t);g.translate(540,300);g.scale(z,z);g.strokeStyle='rgba(2,6,16,.95)';g.lineWidth=24;[['CAN YOU LAST',84,-60,'#fff'],[`${Math.floor(REL-HOLD)} SECONDS?`,136,56,'#FFD84A']].forEach(([s,f,y,c])=>{g.font=`900 ${f}px R`;g.strokeText(s,0,y);g.fillStyle=c;g.fillText(s,0,y)});g.restore()}
  caption(g,T.lines,t);return cv.toDataURL('image/jpeg',.94)}
+
+// превью: мәтін ортаңғы 4:5 аймақта (y 285..1635), тор көрінісінде қиылмайды
+const big=(s,y,f,c,w=990)=>{g.save();g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';do{g.font=`900 ${f}px R`;f-=2}while(g.measureText(s).width>w);g.shadowColor='rgba(0,0,0,.8)';g.shadowBlur=40;g.strokeStyle='#020610';g.lineWidth=36;g.strokeText(s,540,y);g.shadowBlur=0;g.fillStyle=c;g.fillText(s,540,y);g.restore()};
+export function thumb(v){const T_={
+ A:{t:4.3,cam:{p:[-.12,1.42,1.5],t:[0,1.395,0]},draw(){big('CAN YOU LAST',1290,130,'#fff');big('51 SEC?',1465,250,'#FFD84A')}},
+ B:{t:24.17,cam:{p:[1.02,1.6,.42],t:[0,1.56,.0]},draw(){big("DON'T",1290,190,'#fff');big('BREATHE',1470,230,'#FF4A3D')}}};
+ TH=T_[v];const r=frame(TH.t);TH=null;return r}

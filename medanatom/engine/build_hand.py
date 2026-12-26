@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Оң қол (BodyParts3D, CC BY 4.0) → models/hand.{bin,json}: тері, сүйек, жазғыш сіңірлер + саусақ буындары (hand.js топсалы риг).
 Жүйе: басы — 3-саусақтың MCP буыны, −z — саусақ бағыты, y — қол сырты, x — бас бармаққа қарай(-)."""
-import json, gzip, re, os, numpy as np, trimesh
+import json, gzip, re, os, sys, numpy as np, trimesh
 from scipy.spatial import cKDTree
 from scipy import sparse
 from scipy.sparse.csgraph import connected_components
 R = os.path.dirname(os.path.abspath(__file__)) + '/..'; M = R + '/node_modules/@dagno/anatomy-model/model/'
+PALM = 'palm' in sys.argv   # palm: алақан жағы, бүгуші сіңірлер бөлек → models/palm.{bin,json}
 A = json.load(open(M + 'atlas.json')); C = {}
 def get(name, sysn=None):
     p = next(p for p in A['parts'] if p['name'] == name)
@@ -65,14 +66,22 @@ for i, f in enumerate(F):
 for nme in 'capitate hamate lunate pisiform scaphoid trapezium trapezoid triquetral radius ulna'.split(): s = sub(tm(get('Right ' + nme)), 2); L.append((s, one(2, len(s.vertices)), np.zeros(len(s.vertices))))
 m, u, k = cat(L); put('bones', m, u, k)
 # --- жазғыш сіңірлер/бұлшықеттер
-def soft(k, names, n=2):
+def soft(k, names, n=2, f=None):
     L = []
-    for q in names: s = sub(tm(get(q)), n); a, _ = fld(s); L.append((s, np.eye(5)[a], np.full(len(a), -1.)))
+    for q in names: s = sub(tm(get(q)), n); a = fld(s)[0] if f is None else np.full(len(s.vertices), 0 if 'pollicis' in q else f); L.append((s, np.eye(5)[a], np.full(len(a), -1.)))
     m, u, r = cat(L); put(k, m, u, r); print(k, len(m.faces), 'шек', m.vertices.min(0).round(3), m.vertices.max(0).round(3))
-soft('edc', ['Right extensor digitorum']); soft('ei', ['Right extensor indicis']); soft('edm', ['Right extensor digiti minimi'])
-soft('others', ['Right extensor pollicis longus', 'Right extensor pollicis brevis', 'Right abductor pollicis longus', 'Right extensor carpi ulnaris', 'Right extensor carpi radialis longus', 'Right extensor carpi radialis brevis', 'Right brachioradialis', 'Right anconeus'], 1)
-soft('deep', ['Set of dorsal interossei of right hand', 'Set of lumbricals of right hand', 'Right flexor digitorum profundus', 'Right flexor digitorum superficialis', 'Humeral head of right flexor carpi ulnaris', 'Ulnar head of right flexor carpi ulnaris', 'Right flexor carpi radialis', 'Right palmaris longus', 'Abductor digiti minimi of right hand', 'Right abductor pollicis brevis', 'Right opponens pollicis', 'Transverse head of right adductor pollicis', 'Oblique head of right adductor pollicis', 'Right supinator', 'Right pronator quadratus', 'Right flexor pollicis longus'], 1)
-soft('veins', ['Dorsal venous network of right hand'], 1)
+if not PALM:
+    soft('edc', ['Right extensor digitorum']); soft('ei', ['Right extensor indicis']); soft('edm', ['Right extensor digiti minimi'])
+    soft('others', ['Right extensor pollicis longus', 'Right extensor pollicis brevis', 'Right abductor pollicis longus', 'Right extensor carpi ulnaris', 'Right extensor carpi radialis longus', 'Right extensor carpi radialis brevis', 'Right brachioradialis', 'Right anconeus'], 1)
+    soft('deep', ['Set of dorsal interossei of right hand', 'Set of lumbricals of right hand', 'Right flexor digitorum profundus', 'Right flexor digitorum superficialis', 'Humeral head of right flexor carpi ulnaris', 'Ulnar head of right flexor carpi ulnaris', 'Right flexor carpi radialis', 'Right palmaris longus', 'Abductor digiti minimi of right hand', 'Right abductor pollicis brevis', 'Right opponens pollicis', 'Transverse head of right adductor pollicis', 'Oblique head of right adductor pollicis', 'Right supinator', 'Right pronator quadratus', 'Right flexor pollicis longus'], 1)
+    soft('veins', ['Dorsal venous network of right hand'], 1)
+else:
+    soft('pl', ['Right palmaris longus'], 2, 2); soft('ret', ['Flexor retinaculum of right wrist'], 2, 2); soft('fcr', ['Right flexor carpi radialis'], 2, 2); soft('fcu', ['Humeral head of right flexor carpi ulnaris', 'Ulnar head of right flexor carpi ulnaris'], 1, 2)
+    soft('fds', ['Right flexor digitorum superficialis', 'Right flexor digitorum profundus']); soft('fpl', ['Right flexor pollicis longus'], 1, 0)
+    soft('edc', ['Right extensor digitorum', 'Right extensor indicis', 'Right extensor digiti minimi'], 1)
+    soft('others', ['Right extensor pollicis longus', 'Right extensor pollicis brevis', 'Right abductor pollicis longus', 'Right extensor carpi ulnaris', 'Right extensor carpi radialis longus', 'Right extensor carpi radialis brevis', 'Right brachioradialis', 'Right anconeus', 'Humeral head of right pronator teres', 'Ulnar head of right pronator teres', 'Right supinator'], 1, 2)
+    soft('deep', ['Set of dorsal interossei of right hand', 'Set of lumbricals of right hand', 'Right pronator quadratus']); soft('thenar', ['Right abductor pollicis brevis', 'Right opponens pollicis', 'Transverse head of right adductor pollicis', 'Oblique head of right adductor pollicis', 'Abductor digiti minimi of right hand'], 1)
+    soft('art', ['Right ulnar artery', 'Right radial artery'], 1, 2); s = sub(tm(get('Right humerus')), 1); put('hum', s, one(2, len(s.vertices)), np.zeros(len(s.vertices))); print('hum', s.vertices.min(0).round(3), s.vertices.max(0).round(3))
 # --- тері
 S = weld(tm(get('Skin'))); c = S.triangles_center; w0 = get('Skin').vertices; Vw = S.vertices @ Q + j3; fc = Vw[S.faces].mean(1); S.update_faces((fc[:, 0] < -.165) & (fc[:, 1] < 1.16) & (fc[:, 1] > .70)); S.remove_unreferenced_vertices(); S = max(S.split(only_watertight=False), key=lambda m: len(m.faces)); S = sub(S, 2); trimesh.smoothing.filter_taubin(S, iterations=6)
 a, D = fld(S); V = S.vertices; e = S.edges_unique; n = len(V); G = sparse.coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (n, n)); G = (G + G.T).tocsr()
@@ -86,19 +95,29 @@ for q in range(nc):
 u = np.eye(5)[a]; W = sparse.diags(1 / np.asarray(G.sum(1)).ravel()) @ G; u0 = u.copy()
 for _ in range(260): u = .5 * u + .5 * (W @ u); u[fix] = u0[fix]
 put('skin', S, u / u.sum(1, keepdims=True)); print('тері', n, len(S.faces), V.min(0).round(3), V.max(0).round(3))
-# тері асты рельеф: вена мен сіңірге дейінгі қашықтық (мм)
-vt = tm(get('Dorsal venous network of right hand')).subdivide().subdivide().vertices; tt = np.concatenate([out[k][0] for k in ('edc', 'ei', 'edm')]); tt = tt[tt[:, 2] < .09]
-ext = {'skin': np.stack([cKDTree(vt).query(V)[0], cKDTree(tt).query(V)[0]], 1).astype('<f4') * 1000}
-# сіңір арасындағы жолақтар (juncturae tendinum): EDC-тің орта сызықтары
-E, Ue = out['edc'][0], out['edc'][2].argmax(1); line = {}
-for i in (1, 2, 3, 4):
-    q = []
-    for z0 in np.arange(.002, .050, .003):
-        h = E[(Ue == i) & (abs(E[:, 2] - z0) < .003)]
-        if len(h): q.append([float(np.median(h[:, 0])), float(np.quantile(h[:, 1], .8)), float(z0)])
-    line[i] = q; print('сіңір', F[i], np.round(q[::3], 3).tolist())
+if not PALM:
+    # тері асты рельеф: вена мен сіңірге дейінгі қашықтық (мм)
+    vt = tm(get('Dorsal venous network of right hand')).subdivide().subdivide().vertices; tt = np.concatenate([out[k][0] for k in ('edc', 'ei', 'edm')]); tt = tt[tt[:, 2] < .09]
+    ext = {'skin': np.stack([cKDTree(vt).query(V)[0], cKDTree(tt).query(V)[0]], 1).astype('<f4') * 1000}
+    # сіңір арасындағы жолақтар (juncturae tendinum): EDC-тің орта сызықтары
+    E, Ue = out['edc'][0], out['edc'][2].argmax(1); line = {}
+    for i in (1, 2, 3, 4):
+        q = []
+        for z0 in np.arange(.002, .050, .003):
+            h = E[(Ue == i) & (abs(E[:, 2] - z0) < .003)]
+            if len(h): q.append([float(np.median(h[:, 0])), float(np.quantile(h[:, 1], .8)), float(z0)])
+        line[i] = q; print('сіңір', F[i], np.round(q[::3], 3).tolist())
+else:   # сіңірдің орта сызығы: теріден бүйірлік қашықтық (мм, таңбалы) — hand.js тері бетін көтереді
+    line = {}; col = []
+    for k in ('pl', 'fcr'):
+        P = out[k][0]; q = []
+        for z0 in np.arange(P[:, 2].min() + .002, P[:, 2].max(), .004):
+            h = P[abs(P[:, 2] - z0) < .004]
+            if len(h): q.append([float(z0), float(np.median(h[:, 0])), float(np.median(h[:, 1])), float(np.ptp(h[:, 0]))])
+        line[k] = q; q = np.array(q); print(k, np.round(q[::3], 4).tolist()); col.append((V[:, 0] - np.interp(V[:, 2], q[:, 0], q[:, 1])) * 1000)
+    ext = {'skin': np.stack(col, 1).astype('<f4')}; print('білезік', T(wrist).round(4))
 H, buf = {}, b''
 for k, (p, nn, u, r, i) in out.items():
     q = np.concatenate([u, r[:, None]], 1).astype('<f4'); H[k] = dict(v=len(p), p=len(buf), n=len(buf) + p.nbytes, u=len(buf) + 2 * p.nbytes, i=len(buf) + 2 * p.nbytes + q.nbytes, c=int(i.size)); buf += p.tobytes() + nn.tobytes() + q.tobytes() + i.tobytes()
     if k in ext: H[k]['e'] = len(buf); buf += ext[k].tobytes()
-open(R + '/models/hand.bin', 'wb').write(buf); json.dump(dict(mesh=H, rig=[rig[f] for f in F], line=line), open(R + '/models/hand.json', 'w')); print({k: v['c'] // 3 for k, v in H.items()}, len(buf) >> 20, 'MB')
+open(R + f'/models/{"palm" if PALM else "hand"}.bin', 'wb').write(buf); json.dump(dict(mesh=H, rig=[rig[f] for f in F], line=line), open(R + f'/models/{"palm" if PALM else "hand"}.json', 'w')); print({k: v['c'] // 3 for k, v in H.items()}, len(buf) >> 20, 'MB')

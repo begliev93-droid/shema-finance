@@ -1,0 +1,218 @@
+{
+ "voice": "bm_george",
+ "speed": 1,
+ "lead": 0.15,
+ "tail": 0.35,
+ "lines": [
+  {
+   "id": "s00",
+   "text": "You might be missing a tendon.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 0
+  },
+  {
+   "id": "s01",
+   "text": "You can check in ten seconds.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 0
+  },
+  {
+   "id": "s02",
+   "text": "Turn your palm up.",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 1
+  },
+  {
+   "id": "s03",
+   "text": "Touch your thumb to your little finger.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 1
+  },
+  {
+   "id": "s04",
+   "text": "Now bend your wrist, just a little.",
+   "speed": 1,
+   "gap": 1.0,
+   "p": 1
+  },
+  {
+   "id": "s05",
+   "text": "Look at the middle of your wrist.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 2
+  },
+  {
+   "id": "s06",
+   "text": "Does a cord pop up?",
+   "speed": 1,
+   "gap": 3.2,
+   "p": 2
+  },
+  {
+   "id": "s07",
+   "text": "If it does, you have it.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 3
+  },
+  {
+   "id": "s08",
+   "text": "If it doesn't, you may have been born without it.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 3
+  },
+  {
+   "id": "s09",
+   "text": "Let's look inside.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 3
+  },
+  {
+   "id": "s10",
+   "text": "This is the palmaris longus.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 4
+  },
+  {
+   "id": "s11",
+   "text": "It's a slim muscle in your forearm, with a long, thin tendon.",
+   "speed": 1,
+   "gap": 0.7,
+   "p": 4
+  },
+  {
+   "id": "s12",
+   "text": "Most of the tendons here go through a tight tunnel in your wrist.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 5
+  },
+  {
+   "id": "s13",
+   "text": "This one runs over the top.",
+   "speed": 1,
+   "gap": 0.4,
+   "p": 5
+  },
+  {
+   "id": "s14",
+   "text": "That's why you can see it under your skin.",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 5
+  },
+  {
+   "id": "s15",
+   "text": "But roughly one in six people don't have it.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 6
+  },
+  {
+   "id": "s16",
+   "text": "And in studies, their grip is just as strong.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 6
+  },
+  {
+   "id": "s17",
+   "text": "Bigger muscles do the same job.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 6
+  },
+  {
+   "id": "s18",
+   "text": "So why do we have it at all?",
+   "speed": 1,
+   "gap": 0.7,
+   "p": 7
+  },
+  {
+   "id": "s19",
+   "text": "Orangutans live in the trees, and they always seem to have it.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 7
+  },
+  {
+   "id": "s20",
+   "text": "In gorillas, chimps, and us, it can be missing.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 7
+  },
+  {
+   "id": "s21",
+   "text": "It may be a leftover from climbing.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 7
+  },
+  {
+   "id": "s22",
+   "text": "But surgeons love it.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 8
+  },
+  {
+   "id": "s23",
+   "text": "They can take it out, and use it to rebuild a torn ligament in the elbow.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 8
+  },
+  {
+   "id": "s24",
+   "text": "It's like a spare part, already inside you.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 8
+  },
+  {
+   "id": "s25",
+   "text": "Now check your other arm.",
+   "speed": 1,
+   "gap": 2.4,
+   "p": 9
+  },
+  {
+   "id": "s26",
+   "text": "Some people have it on one side only.",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 9
+  },
+  {
+   "id": "s27",
+   "text": "So, what did you get?",
+   "speed": 1,
+   "gap": 0.4,
+   "p": 10
+  },
+  {
+   "id": "s28",
+   "text": "Both, one, or none?",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 10
+  },
+  {
+   "id": "s29",
+   "text": "Then show this to a friend, and say…",
+   "speed": 1,
+   "gap": 0.3,
+   "p": 10
+  }
+ ]
+}

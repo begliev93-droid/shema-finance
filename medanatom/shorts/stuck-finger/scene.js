@@ -65,3 +65,7 @@ let LIST;
 export function frame(t){LIST??=SH();let i=LIST.findLastIndex(s=>s[0]<=t);const f=.18,fr=t-LIST[i][0];const go=j=>{reset(t);g.globalAlpha=1;LIST[j][1](t)};go(i);
  if(i&&fr<f&&i!=4&&i!=3){const c=X.tmp??=document.createElement('canvas');c.width=1080;c.height=1920;c.getContext('2d').drawImage(cv,0,0);go(i-1);g.globalAlpha=ss(0,f,fr);g.drawImage(c,0,0);g.globalAlpha=1}
  caption(g,T.lines,t);return cv.toDataURL('image/jpeg',.94)}
+export function thumb(v){LIST??=SH();reset(0);g.globalAlpha=1;g.globalCompositeOperation='source-over';P(1,[0,0,0,1.5,0]);
+ if(v==='A'){look([-1.45,2.7,-5.4],[.16,.32,-.25],24,-60);hi('skin',3,.95,RED);skinShot(0);vig(.7);tick(tipUp(3).add(V(-.05,.25,0)),1,0,2.1);text("YOU CAN'T",540,190,165,'#fff');text('LIFT THIS',540,365,165,'#ffd93b')}
+ else{look([-1.3,4.3,-4.4],[.10,.40,-.05],24,-60);hi('edc',3,.9,RED);hi('edc',2,.5,RED);hi('band',null,.95,GOLD);inside(0,{x:.7});vig(.6);tick(tipUp(3),1,0,1.8);text('THIS FINGER',540,190,140,'#fff');text('IS LOCKED',540,360,165,'#ff5a45')}
+ return cv.toDataURL('image/jpeg',.95)}

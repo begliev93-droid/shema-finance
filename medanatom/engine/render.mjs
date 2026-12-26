@@ -14,6 +14,11 @@ const shot=async(p,t)=>Buffer.from((await p.evaluate(t=>window.frame(t),t)).spli
 if(opt('thumb')){const{b,p}=await open();for(const v of opt('thumb').split(','))fs.writeFileSync(`${out}/thumb_${v}.jpg`,Buffer.from((await p.evaluate(v=>window.thumb(v),v)).split(',')[1],'base64'));await b.close()}
 else if(opt('stills')){const{b,p}=await open();if(a.includes('--info'))console.log(await p.evaluate('window.info()'));
  for(const t of opt('stills').split(',').map(Number)){const k=Date.now();fs.writeFileSync(`${out}/still_${String(t).padStart(5,'0')}.jpg`,await shot(p,t));console.log(t,Date.now()-k,'ms')}await b.close()}
+else if(opt('chunk')){ // --chunk i/n → parts/NN.mp4 (engine/full.sh)
+ const[i,n]=opt('chunk').split('/').map(Number),N=Math.round(T.duration*FPS),A=Math.round(N*i/n),B=Math.round(N*(i+1)/n),d=`${out}/parts`,f=`${d}/${String(i).padStart(2,'0')}`;fs.mkdirSync(d,{recursive:true});
+ if(!fs.existsSync(f+'.mp4')){const{b,p}=await open(),ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-c:v','mjpeg','-framerate',FPS,'-i','-','-c:v','libx264','-threads','1','-preset','veryfast','-crf','15','-pix_fmt','yuv420p',f+'.tmp.mp4'],{stdio:['pipe','inherit','inherit']}),k=Date.now();
+  for(let q=A;q<B;q++)if(!ff.stdin.write(await shot(p,q/FPS)))await new Promise(r=>ff.stdin.once('drain',r));
+  ff.stdin.end();const c=await new Promise(r=>ff.on('close',r));if(c)throw Error('ffmpeg '+c);fs.renameSync(f+'.tmp.mp4',f+'.mp4');await b.close();console.log(`part ${i} ${B-A}f ${((Date.now()-k)/(B-A)/1000).toFixed(2)}s/f`)}}
 else{const F=Math.round(+opt('from','0')*FPS),E=Math.round(+opt('to',T.duration)*FPS),W=+opt('workers','3'),n=Math.ceil((E-F)/W);
  await Promise.all([...Array(W)].map(async(_,w)=>{const{b,p}=await open(),st=F+w*n,en=Math.min(E,st+n);
   const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-c:v','mjpeg','-framerate',FPS,'-i','-','-c:v','libx264','-preset','veryfast','-crf','16','-pix_fmt','yuv420p',`${out}/seg${w}.mp4`],{stdio:['pipe','inherit','inherit']});

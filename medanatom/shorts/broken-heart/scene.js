@@ -94,3 +94,9 @@ function gold(t,a,inn){if(a<=.01)return;setP(G.adr,i=>{const u=(rnd(i)+t*.5)%1,q
 const ORD=Object.keys(SH);
 export function frame(t){const st=ORD.map((id,i)=>i?(S(ORD[i-1],1)+S(id))/2:-1);let i=st.findLastIndex(s=>s<=t);const f=.22,to=st[i+1]-t,fr=t-st[i];g.globalAlpha=1;g.globalCompositeOperation='source-over';A_=1;SH[ORD[i]](t);if(i&&fr<f){A_=1-ss(0,f,fr);SH[ORD[i-1]](t);A_=1}
  caption(g,T.lines,t);return cv.toDataURL('image/jpeg',.94)}
+// превью: мәтін ортаңғы 4:5 аймақта (y 285..1635)
+const big=(s,y,f,c,w=980)=>{g.save();g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';do{g.font=`900 ${f}px R`;f-=2}while(g.measureText(s).width>w);g.shadowColor='rgba(0,0,0,.8)';g.shadowBlur=40;g.strokeStyle='#0a0204';g.lineWidth=36;g.strokeText(s,540,y);g.shadowBlur=0;g.fillStyle=c;g.fillText(s,540,y);g.restore()};
+export function thumb(v){A_=1;g.globalAlpha=1;g.globalCompositeOperation='source-over';const t=33.9;
+ if(v==='A'){look([.10,1.30,.60],[.030,1.283,.02],24);heartShot(t,{b:1.15,p:.35,bri:1.08});big('GRIEF',1300,230,'#fff');big('DID THIS',1490,230,'#FFD84A')}
+ else{cutShot(t,1.1,.50);big('YOUR HEART',1300,170,'#fff');big('CAN BREAK',1480,200,'#FF4A3D')}
+ return cv.toDataURL('image/jpeg',.94)}

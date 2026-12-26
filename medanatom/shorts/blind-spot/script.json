@@ -1,0 +1,232 @@
+{
+ "voice": "bm_george",
+ "speed": 1,
+ "lead": 0.15,
+ "tail": 0.35,
+ "lines": [
+  {
+   "id": "s00",
+   "text": "I can make this dot disappear.",
+   "speed": 1,
+   "gap": 0.4,
+   "p": 0
+  },
+  {
+   "id": "s01",
+   "text": "Without touching your screen.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 0
+  },
+  {
+   "id": "s02",
+   "text": "Cover your left eye.",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 1
+  },
+  {
+   "id": "s03",
+   "text": "With your right eye, look at the cross.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 1
+  },
+  {
+   "id": "s04",
+   "text": "Only at the cross.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 1
+  },
+  {
+   "id": "s05",
+   "text": "Hold the phone at arm's length.",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 2
+  },
+  {
+   "id": "s06",
+   "text": "Now, slowly, bring it closer.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 2
+  },
+  {
+   "id": "s07",
+   "text": "Keep looking at the cross.",
+   "speed": 1,
+   "gap": 5.5,
+   "p": 2
+  },
+  {
+   "id": "s08",
+   "text": "There. For most people, the dot is gone.",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 3
+  },
+  {
+   "id": "s09",
+   "text": "It is still on your screen. Your eye just can't see it.",
+   "speed": 1,
+   "gap": 0.7,
+   "p": 3
+  },
+  {
+   "id": "s10",
+   "text": "Let's look inside.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 3
+  },
+  {
+   "id": "s11",
+   "text": "Light passes through your lens, and lands on the retina.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 4
+  },
+  {
+   "id": "s12",
+   "text": "It's a thin layer at the back of your eye, packed with around a hundred million light sensors.",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 4
+  },
+  {
+   "id": "s13",
+   "text": "But there is a problem with the wiring.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 5
+  },
+  {
+   "id": "s14",
+   "text": "The nerve fibers run along the inside, in front of the sensors.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 5
+  },
+  {
+   "id": "s15",
+   "text": "To reach your brain, about a million of them have to leave through one small exit.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 5
+  },
+  {
+   "id": "s16",
+   "text": "And that exit has no light sensors.",
+   "speed": 1,
+   "gap": 0.4,
+   "p": 6
+  },
+  {
+   "id": "s17",
+   "text": "None.",
+   "speed": 1,
+   "gap": 0.7,
+   "p": 6
+  },
+  {
+   "id": "s18",
+   "text": "The light from the dot landed right there.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 6
+  },
+  {
+   "id": "s19",
+   "text": "So why don't you see a hole, all day long?",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 7
+  },
+  {
+   "id": "s20",
+   "text": "Because your other eye covers for it.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 7
+  },
+  {
+   "id": "s21",
+   "text": "And when it can't, your brain fills the hole with a guess.",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 7
+  },
+  {
+   "id": "s22",
+   "text": "Want to catch it guessing?",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 8
+  },
+  {
+   "id": "s23",
+   "text": "Same eye. Same cross.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 8
+  },
+  {
+   "id": "s24",
+   "text": "This time, there is a gap in the line.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 8
+  },
+  {
+   "id": "s25",
+   "text": "Bring the phone closer again.",
+   "speed": 1,
+   "gap": 5.5,
+   "p": 8
+  },
+  {
+   "id": "s26",
+   "text": "Many people see the line become whole.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 9
+  },
+  {
+   "id": "s27",
+   "text": "But nothing is there. Your brain drew it.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 9
+  },
+  {
+   "id": "s28",
+   "text": "An octopus doesn't have this problem.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 10
+  },
+  {
+   "id": "s29",
+   "text": "Its nerve fibers run behind the sensors, so there is no hole.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 10
+  },
+  {
+   "id": "s30",
+   "text": "So, did your dot disappear? Tell me: gone, or still there.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 11
+  },
+  {
+   "id": "s31",
+   "text": "Then show this to a friend, and say...",
+   "speed": 1,
+   "gap": 0.35,
+   "p": 11
+  }
+ ]
+}

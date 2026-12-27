@@ -7,9 +7,10 @@ const NO=`float h(vec3 p){p=fract(p*.3183099+vec3(.1,.17,.13));p*=17.;return fra
 float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fb(vec3 p){return ns(p)*.5+ns(p*2.03+3.1)*.28+ns(p*4.1+7.7)*.22;}
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}`;
-const VS=`attribute vec2 e;uniform float uSq,uK,uTr,uT;varying vec3 vP,vW,vN,vN0;varying vec2 vE;varying float vSq;
+const VS=`attribute vec2 e;uniform float uSq,uK,uTr,uT;uniform vec2 uNp;varying vec3 vP,vW,vN,vN0;varying vec2 vE;varying float vSq;
 void main(){vec3 p=position,n=normal;vP=p;vE=e;vN0=normal;vSq=0.;
 #ifdef HEAD
+ for(int s=0;s<2;s++){float g=s==0?-1.:1.,k=s==0?uNp.x:uNp.y;vec3 q=(p-vec3(g*.135,-.345,.89))/vec3(.075,.075,.10);p.x-=g*.062*k*exp(-dot(q,q));}
  for(int s=0;s<2;s++){vec3 E=vec3(s==0?-${EYE[0]}:${EYE[0]},${EYE[1]},${EYE[2]});vec2 d=(p.xy-E.xy);float w=exp(-d.x*d.x/.075-d.y*d.y/.050)*smoothstep(.25,.45,p.z)*uSq;vSq=max(vSq,w);float y0=E.y-.018;p.y=y0+(p.y-y0)*(1.-.80*w);p.z+=.030*w*smoothstep(.02,.12,abs(d.y))-.008*w;p.x+=-sign(E.x)*.022*w*smoothstep(0.,.2,d.y);}
 #endif
 #if KIND==2
@@ -46,7 +47,7 @@ void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);bool in_=dot(n,v
  al=mix(cA,cB,fb(p*9.)*.8);al=mix(al,cC,.55*smoothstep(.55,.8,fb(p*3.+4.)));
 #ifdef HEAD
  float ck=exp(-pow((abs(p.x)-.38)/.17,2.)-pow((p.y+.24)/.14,2.))*step(.2,p.z),no=exp(-p.x*p.x/.012-pow((p.y+.24)/.09,2.))*step(.7,p.z);al=mix(al,cC*vec3(1.,.82,.80),.45*ck+.45*no+.35*vSq);
- float lp=smoothstep(.020,.004,vE.x);float br=smoothstep(.034,.006,vE.y),hs=ns(vec3(p.x*(150.)+p.y*60.*sign(p.x),p.y*70.-abs(p.x)*40.,p.z*20.));al=mix(al,vec3(.045,.027,.018),smoothstep(.62-br*.62,.80-br*.50,hs)*smoothstep(0.,.35,br)*.93);al=mix(al,vec3(.42,.16,.14),lp*.75);float bd=smoothstep(-.42,-.55,p.y+.10*abs(p.x)*2.)*smoothstep(.0,.25,p.z)*(1.-lp);al*=1.-.20*bd*(.5+ns(p*120.));
+ float lp=smoothstep(.020,.004,vE.x);{vec2 q=vec2(abs(p.x)-.060-(.94-p.z)*.10,(p.z-.945))/vec2(.022,.042);al*=mix(vec3(1.),vec3(.10,.05,.045),smoothstep(1.15,.62,length(q))*step(p.y,-.33)*smoothstep(-.05,-.45,vN0.y));}float br=smoothstep(.034,.006,vE.y),hs=ns(vec3(p.x*(150.)+p.y*60.*sign(p.x),p.y*70.-abs(p.x)*40.,p.z*20.));al=mix(al,vec3(.045,.027,.018),smoothstep(.62-br*.62,.80-br*.50,hs)*smoothstep(0.,.35,br)*.93);al=mix(al,vec3(.42,.16,.14),lp*.75);float bd=smoothstep(-.42,-.55,p.y+.10*abs(p.x)*2.)*smoothstep(.0,.25,p.z)*(1.-lp);al*=1.-.20*bd*(.5+ns(p*120.));
  for(int s=0;s<2;s++){vec2 d=p.xy-vec2(s==0?-.306:.306,-.03);al*=1.-.30*exp(-d.x*d.x/.03-d.y*d.y/.012)*step(.3,p.z);}
 #endif
  
@@ -95,7 +96,8 @@ void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);bool in_=dot(n,v
 #endif
  c=mix(c,c*.35+uGc*(.40+.5*fr)*dot(c,vec3(.5))*2.,min(uGl,1.)*.75);c+=uGc*uGl*(.10+.55*pow(fr,1.6));c*=uDim;gl_FragColor=vec4(pow(aces(c*1.05),vec3(1./2.2)),a);}`;
 const C=x=>new THREE.Color(x);
-const M=(K,a,b=a,c=a,o={})=>new THREE.ShaderMaterial({vertexShader:(o.head?'#define HEAD\n':'')+`#define KIND ${K}\n`+VS,fragmentShader:(o.head?'#define HEAD\n':'')+(K&&K<6||K==8?'#define MID\n':'')+`#define KIND ${K}\n`+FS,side:THREE.DoubleSide,transparent:!!o.tr,depthWrite:!o.tr||!!o.dw,uniforms:{cA:{value:C(a)},cB:{value:C(b)},cC:{value:C(c)},uGc:{value:new THREE.Color(1,.55,.06)},uFl:{value:V(0,0,0)},uGl:{value:0},uA:{value:1},uDim:{value:1},uX:{value:0},uT:{value:0},uSq:{value:0},uK:{value:0},uTr:{value:0},uCut:{value:99},uCz:{value:99},uWv:{value:0}}});
+const M=(K,a,b=a,c=a,o={})=>new THREE.ShaderMaterial({vertexShader:(o.head?'#define HEAD\n':'')+`#define KIND ${K}\n`+VS,fragmentShader:(o.head?'#define HEAD\n':'')+(K&&K<6||K==8?'#define MID\n':'')+`#define KIND ${K}\n`+FS,side:THREE.DoubleSide,transparent:!!o.tr,depthWrite:!o.tr||!!o.dw,uniforms:{cA:{value:C(a)},cB:{value:C(b)},cC:{value:C(c)},uGc:{value:new THREE.Color(1,.55,.06)},uFl:{value:V(0,0,0)},uGl:{value:0},uA:{value:1},uDim:{value:1},uX:{value:0},uT:{value:0},uSq:{value:0},uK:{value:0},uTr:{value:0},uCut:{value:99},uCz:{value:99},uWv:{value:0},uNp:{value:new THREE.Vector2()}}});
+export async function nasalParts(){const D=[await(await fetch('/models/nasal.json')).json(),await(await fetch('/models/nasal.bin')).arrayBuffer()],K=kit(),X=(k,a,b)=>K.add(k,geo(D,k),M(7,a,b,undefined,{tr:1}));X('brain','#3a2f55','#d9b8e8');X('stem','#33406a','#a9c8f0');X('thal','#2a4a70','#9fd0f5');K.add('hyp',geo(D,'hyp'),M(4,'#c98a3a','#a8621f'));X('body','#1d4f7c','#a8dcff');X('ribs','#24587f','#b4deff');return K}
 let DATA;const data=async()=>DATA??=[await(await fetch('/models/ear.json')).json(),await(await fetch('/models/ear.bin')).arrayBuffer()];
 const geo=([H,B],k)=>{const q=H[k],G=new THREE.BufferGeometry(),f=(o,n,s)=>new THREE.BufferAttribute(new Float32Array(B,o,n),s);G.setAttribute('position',f(q.p,q.v*3,3));G.setAttribute('normal',f(q.n,q.v*3,3));G.setAttribute('e',f(q.e,q.v*2,2));G.setIndex(new THREE.BufferAttribute(new Uint32Array(B,q.i,q.c),1));return G};
 const gridG=(n,m,f)=>{const P=[],E=[],I=[];for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){const[p,e]=f(i/n,j/m);P.push(...p);E.push(...e);if(i<n&&j<m){const a=i*(m+1)+j;I.push(a,a+1,a+m+1,a+1,a+m+2,a+m+1)}}const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P),3));G.setAttribute('e',new THREE.BufferAttribute(new Float32Array(E),2));G.setIndex(I);G.computeVertexNormals();return G};

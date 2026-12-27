@@ -1,0 +1,232 @@
+{
+ "voice": "bm_george",
+ "speed": 1,
+ "lead": 0.15,
+ "tail": 0.35,
+ "lines": [
+  {
+   "id": "s00",
+   "text": "Press one side of your nose closed, and breathe in.",
+   "speed": 1,
+   "gap": 2.0,
+   "p": 0
+  },
+  {
+   "id": "s01",
+   "text": "Now switch to the other side.",
+   "speed": 1,
+   "gap": 2.0,
+   "p": 0
+  },
+  {
+   "id": "s02",
+   "text": "Does one nostril feel wide open, while the other feels slightly stuffed?",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 0
+  },
+  {
+   "id": "s03",
+   "text": "That doesn't mean you're getting sick.",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 0
+  },
+  {
+   "id": "s04",
+   "text": "Right now, your nose is running a hidden program called the nasal cycle.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 1
+  },
+  {
+   "id": "s05",
+   "text": "And it uses a type of tissue you definitely didn't expect to find in your face.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 1
+  },
+  {
+   "id": "s06",
+   "text": "Look inside your nasal cavity, and it isn't just two empty tunnels.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 2
+  },
+  {
+   "id": "s07",
+   "text": "Lining the walls are three curved shelves of bone called turbinates, covered in soft, spongy tissue.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 2
+  },
+  {
+   "id": "s08",
+   "text": "Inside that tissue sits a dense network of blood vessels.",
+   "speed": 1,
+   "gap": 0.4,
+   "p": 2
+  },
+  {
+   "id": "s09",
+   "text": "Technically, erectile tissue.",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 2
+  },
+  {
+   "id": "s10",
+   "text": "Every few hours, your brain sends a signal to flood the vessels on one side with extra blood.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 3
+  },
+  {
+   "id": "s11",
+   "text": "That side swells up, narrowing the airway, while the opposite side shrinks and does most of the breathing.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 3
+  },
+  {
+   "id": "s12",
+   "text": "You can't control this switch yourself.",
+   "speed": 1,
+   "gap": 0.4,
+   "p": 4
+  },
+  {
+   "id": "s13",
+   "text": "It's run automatically by your hypothalamus, through the autonomic nervous system.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 4
+  },
+  {
+   "id": "s14",
+   "text": "Roughly every two to four hours, the blood drains from one side and fills the other, trading shifts without you noticing.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 4
+  },
+  {
+   "id": "s15",
+   "text": "Unless you have a cold. Then extra swelling and mucus can make the full side feel completely blocked.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 4
+  },
+  {
+   "id": "s16",
+   "text": "So why would evolution block half your nose?",
+   "speed": 1,
+   "gap": 0.7,
+   "p": 5
+  },
+  {
+   "id": "s17",
+   "text": "First, it may be maintenance.",
+   "speed": 1,
+   "gap": 0.35,
+   "p": 5
+  },
+  {
+   "id": "s18",
+   "text": "Breathing dry air all day is hard on the delicate lining, so the resting side gets a break to rebuild its moisture.",
+   "speed": 1,
+   "gap": 0.7,
+   "p": 5
+  },
+  {
+   "id": "s19",
+   "text": "But the second reason is even wilder. It may upgrade your sense of smell.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 6
+  },
+  {
+   "id": "s20",
+   "text": "Some odor molecules dissolve quickly in nasal mucus, so they're easiest to detect in fast-moving air.",
+   "speed": 1,
+   "gap": 0.35,
+   "p": 6
+  },
+  {
+   "id": "s21",
+   "text": "Your open nostril.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 6
+  },
+  {
+   "id": "s22",
+   "text": "Others dissolve slowly, and need more time to land on your smell receptors.",
+   "speed": 1,
+   "gap": 0.35,
+   "p": 6
+  },
+  {
+   "id": "s23",
+   "text": "Your slow, stuffy nostril.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 6
+  },
+  {
+   "id": "s24",
+   "text": "Two airflow speeds at once give your brain a wider range of scents.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 6
+  },
+  {
+   "id": "s25",
+   "text": "Here's one last trick. Lie on your side, and the lower nostril often clogs up.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 7
+  },
+  {
+   "id": "s26",
+   "text": "And that's not just gravity.",
+   "speed": 1,
+   "gap": 0.35,
+   "p": 7
+  },
+  {
+   "id": "s27",
+   "text": "Pressure under your arm can trigger a reflex that opens the upper nostril, so you can breathe easier.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 7
+  },
+  {
+   "id": "s28",
+   "text": "Check again right now.",
+   "speed": 1,
+   "gap": 1.0,
+   "p": 8
+  },
+  {
+   "id": "s29",
+   "text": "Which side is more open for you?",
+   "speed": 1,
+   "gap": 0.4,
+   "p": 8
+  },
+  {
+   "id": "s30",
+   "text": "Left, right, or equal?",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 8
+  },
+  {
+   "id": "s31",
+   "text": "Drop it in the comments.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 8
+  }
+ ]
+}

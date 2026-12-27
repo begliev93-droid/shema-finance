@@ -143,9 +143,9 @@ export async function hand(file='hand'){const PM=file=='palm',M=await(await fetc
  const world=(i,k)=>{const A=U.An.value,p=fk(i,[A[i*3]/R,A[i*3+1]/R,A[i*3+2]/R],0,0)[k];root.updateWorldMatrix(true,false);return root.localToWorld(p)};
  // --- алақан үлгісі: wr — білек бүгілуі (рад), op — бас бармақ пен шынашақтың түйісуі, cu — қалған саусақтардың бүгілуі, fi — жұдырық, roll — 0 алақан төмен … 1 алақан жоғары
  const OP=[-0.338,0.283,1.548,0.443,-0.096,-1.016,-0.685,-0.878,-0.031,-0.345],TF=[0.126,0.583,1.482,0.372,0.656];   // engine/opp.py
- const poseP=({wr=0,op=0,cu=.25,fi=0,th=1,roll=1,h=.026,pl=0,rg=0}={})=>{const A=U.An.value,X=U.X0.value;U.uWr.value=wr;U.uPl.value=pl;U.uRg.value=rg;
+ const poseP=({wr=0,op=0,cu=.25,fi=0,th=1,roll=1,h=.026,pl=0,rg=0,ix=0}={})=>{const A=U.An.value,X=U.X0.value;U.uWr.value=wr;U.uPl.value=pl;U.uRg.value=rg;
   for(let i=0;i<5;i++){const ax=v3(F[i].axis);let b=[0,0,0],rv=ax.clone().multiplyScalar(0);if(i==0){rv.set(...OP.slice(0,3)).multiplyScalar(op);b=[0,OP[3]*op+.1*cu,OP[4]*op+.1*cu];if(fi&&th){const e=Math.min(1,fi/.85);rv.lerp(new THREE.Vector3(...TF.slice(0,3)),e);b=[0,mix1(b[1],TF[3],e),mix1(b[2],TF[4],e)]}}
-   else{const k=cu*(1+.12*(i-2));b=[k*.55,k*.9,k*.5];rv.copy(ax).multiplyScalar(b[0]);if(i==4){rv.lerp(new THREE.Vector3(...OP.slice(5,8)),op);b[1]=mix1(b[1],OP[8],op);b[2]=mix1(b[2],OP[9],op)}if(fi){rv.lerp(ax.clone().multiplyScalar(1.22),fi);b[1]=mix1(b[1],1.45,fi);b[2]=mix1(b[2],.75,fi)}}
+   else{const k=cu*(1+.12*(i-2));b=[k*.55,k*.9,k*.5];rv.copy(ax).multiplyScalar(b[0]);if(i==4){rv.lerp(new THREE.Vector3(...OP.slice(5,8)),op);b[1]=mix1(b[1],OP[8],op);b[2]=mix1(b[2],OP[9],op)}if(fi){const F1=i==1?fi*(1-ix):fi;rv.lerp(ax.clone().multiplyScalar(1.22),F1);b[1]=mix1(b[1],1.45,F1);b[2]=mix1(b[2],.75,F1)}}
    const a=rv.length();X[i].copy(a>1e-5?rv.clone().divideScalar(a):ax);A[i*3]=a;A[i*3+1]=b[1];A[i*3+2]=b[2]}
   root.rotation.set(0,0,Math.PI*roll);root.position.set(0,h*10,0);g.updateMatrixWorld(true)};
  const mix1=(a,b,k)=>a+(b-a)*k,wrist=p=>{const s=Math.min(1,Math.max(0,(.022-(p.z-.076))/.036)),w=s*s*(3-2*s)*U.uWr.value,c=new THREE.Vector3(0,-.008,.074);return p.clone().sub(c).applyAxisAngle(new THREE.Vector3(1,0,0),-w).add(c)};

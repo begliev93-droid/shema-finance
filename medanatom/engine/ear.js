@@ -23,7 +23,7 @@ void main(){vec3 p=position,n=normal;vP=p;vE=e;vN0=normal;vSq=0.;
  p.x-=(1.05*uK+uTr*.16*sin(uT*75.))*(1.-e.x)*(1.-.25*e.x);p.x+=uTr*.07*sin(e.x*15.-uT*58.)*e.x*(1.-e.x)*4.;
 #endif
  vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*n);gl_Position=projectionMatrix*viewMatrix*w;}`;
-const FS=`precision highp float;uniform vec3 cA,cB,cC,uGc,uFl;uniform float uGl,uA,uDim,uX,uT,uSq,uK,uTr,uCut,uWv,uCz;varying vec3 vP,vW,vN,vN0;varying vec2 vE;varying float vSq;${NO}
+const FS=`precision highp float;uniform vec3 cA,cB,cC,uGc,uFl;uniform float uGl,uA,uDim,uX,uT,uSq,uK,uTr,uCut,uWv,uCz,uCx;varying vec3 vP,vW,vN,vN0;varying vec2 vE;varying float vSq;${NO}
 float skH(vec3 p){float H=(1.-abs(ns(p*70.)*2.-1.))*.0011+(ns(p*150.)-.5)*.0009+(fb(p*24.)-.5)*.0030;
 #ifdef HEAD
  for(int s=0;s<2;s++){float sg=s==0?-1.:1.;vec2 o=p.xy-vec2(sg*.445,-.045);o.x*=sg;float r=length(o),a=atan(o.y,o.x+.02);H-=uSq*.0075*pow(.5+.5*cos(a*15.+ns(p*9.)*2.2),5.)*smoothstep(.02,.07,r)*exp(-r*r/.022)*step(-.01,o.x);
@@ -40,7 +40,7 @@ vec3 lit(vec3 al,vec3 n,vec3 v,float wet,float sss){vec3 L=normalize(vec3(.50,.7
 #endif
  float d=dot(n,L);vec3 df=vec3(max((d+sss)/(1.+sss),0.),max((d+sss*.45)/(1.+sss*.45),0.),max((d+sss*.3)/(1.+sss*.3),0.));
  vec3 c=al*(df*vec3(1.55,1.46,1.36)+vec3(.10,.13,.18)*(.7+.5*n.y)+max(dot(n,L3),0.)*vec3(.20,.19,.20));vec3 H=normalize(L+v);c+=vec3(1.,.96,.9)*(pow(max(dot(n,H),0.),80.)*.75+pow(max(dot(n,H),0.),14.)*.11)*wet;c+=vec3(.35,.60,.95)*(pow(max(dot(n,L2),0.),1.5)*.28*al*2.+pow(1.-max(dot(n,v),0.),3.)*.30*max(dot(n,L2)+.4,0.));return c+al*uFl;}
-void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);bool in_=dot(n,v)<0.;if(in_)n=-n;vec3 p=vP,al=cA,c;float a=uA,fr=1.-max(dot(n,v),0.);
+void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);bool in_=dot(n,v)<0.;if(in_)n=-n;vec3 p=vP,al=cA,c;float a=uA,fr=1.-max(dot(n,v),0.);if(vW.x>uCx)discard;
 #if KIND==0
  if(uX>0.){float f=pow(fr,2.0);c=mix(vec3(.05,.16,.32),vec3(.45,.78,1.),f);gl_FragColor=vec4(c*uDim,clamp((f*.75+.03)*uX,0.,1.));return;}
  float E=.0035,h0=skH(p);vec3 g=(vec3(skH(p+vec3(E,0,0)),skH(p+vec3(0,E,0)),skH(p+vec3(0,0,E)))-h0)/E,n0=normalize(vN0);g-=n0*dot(g,n0);n=normalize(n-mat3(1.)*g*(in_?0.:mix(.22,.85,smoothstep(1.5,5.5,distance(cameraPosition,vW)))));
@@ -96,7 +96,7 @@ void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);bool in_=dot(n,v
 #endif
  c=mix(c,c*.35+uGc*(.40+.5*fr)*dot(c,vec3(.5))*2.,min(uGl,1.)*.75);c+=uGc*uGl*(.10+.55*pow(fr,1.6));c*=uDim;gl_FragColor=vec4(pow(aces(c*1.05),vec3(1./2.2)),a);}`;
 const C=x=>new THREE.Color(x);
-const M=(K,a,b=a,c=a,o={})=>new THREE.ShaderMaterial({vertexShader:(o.head?'#define HEAD\n':'')+`#define KIND ${K}\n`+VS,fragmentShader:(o.head?'#define HEAD\n':'')+(K&&K<6||K==8?'#define MID\n':'')+`#define KIND ${K}\n`+FS,side:THREE.DoubleSide,transparent:!!o.tr,depthWrite:!o.tr||!!o.dw,uniforms:{cA:{value:C(a)},cB:{value:C(b)},cC:{value:C(c)},uGc:{value:new THREE.Color(1,.55,.06)},uFl:{value:V(0,0,0)},uGl:{value:0},uA:{value:1},uDim:{value:1},uX:{value:0},uT:{value:0},uSq:{value:0},uK:{value:0},uTr:{value:0},uCut:{value:99},uCz:{value:99},uWv:{value:0},uNp:{value:new THREE.Vector2()}}});
+const M=(K,a,b=a,c=a,o={})=>new THREE.ShaderMaterial({vertexShader:(o.head?'#define HEAD\n':'')+`#define KIND ${K}\n`+VS,fragmentShader:(o.head?'#define HEAD\n':'')+(K&&K<6||K==8?'#define MID\n':'')+`#define KIND ${K}\n`+FS,side:THREE.DoubleSide,transparent:!!o.tr,depthWrite:!o.tr||!!o.dw,uniforms:{cA:{value:C(a)},cB:{value:C(b)},cC:{value:C(c)},uGc:{value:new THREE.Color(1,.55,.06)},uFl:{value:V(0,0,0)},uGl:{value:0},uA:{value:1},uDim:{value:1},uX:{value:0},uT:{value:0},uSq:{value:0},uK:{value:0},uTr:{value:0},uCut:{value:99},uCz:{value:99},uCx:{value:999},uWv:{value:0},uNp:{value:new THREE.Vector2()}}});
 export async function nasalParts(){const D=[await(await fetch('/models/nasal.json')).json(),await(await fetch('/models/nasal.bin')).arrayBuffer()],K=kit(),X=(k,a,b)=>K.add(k,geo(D,k),M(7,a,b,undefined,{tr:1}));X('brain','#3a2f55','#d9b8e8');X('stem','#33406a','#a9c8f0');X('thal','#2a4a70','#9fd0f5');K.add('hyp',geo(D,'hyp'),M(4,'#c98a3a','#a8621f'));X('body','#1d4f7c','#a8dcff');X('ribs','#24587f','#b4deff');return K}
 let DATA;const data=async()=>DATA??=[await(await fetch('/models/ear.json')).json(),await(await fetch('/models/ear.bin')).arrayBuffer()];
 const geo=([H,B],k)=>{const q=H[k],G=new THREE.BufferGeometry(),f=(o,n,s)=>new THREE.BufferAttribute(new Float32Array(B,o,n),s);G.setAttribute('position',f(q.p,q.v*3,3));G.setAttribute('normal',f(q.n,q.v*3,3));G.setAttribute('e',f(q.e,q.v*2,2));G.setIndex(new THREE.BufferAttribute(new Uint32Array(B,q.i,q.c),1));return G};

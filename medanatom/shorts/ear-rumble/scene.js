@@ -44,7 +44,7 @@ const SH=()=>[
 [S(5)-.2,t=>{const k=ss(S(5)-.2,S(7),t),o=1-ss(S(5),S(5)+.35,t),no=ss(W(6,'not')-.05,W(6,'not')+.2,t);look(mv([-3.2,.1,5.9],[-5.6,.1,3.8],k),[0,-.18,0],24,-60);face(t,{sq:o});const[x,y]=scr(EAR);waves(x-300,y,t,.85*(1-ss(S(5,1)-.1,S(5,1)+.2,t)),{dir:0,span:.5,r0:20,gap:50});vig();text('RUMBLE?',540,300,165,'#ffd84a',hump(W(5,'rumble')-.2,S(6)-.05,t));text('NOT OUTSIDE',540,300,125,'#ff6a55',hump(W(6,'not')-.05,S(7)-.1,t))}],
 [S(7)-.2,t=>{const k=ss(S(7)-.2,S(8)-.2,t),i=ss(W(7,'inside')-.1,W(7,'inside')+.35,t);back();look(mv([-3.2,.2,6.0],[-1.8,.2,5.4],k),[0,-.12,0],24,-40);xr(t,{gl:i});vig();text('INSIDE',540,260,165,'#ffd84a',hump(W(7,'inside')-.05,S(8)-.1,t))}],
 // құлаққа кіру
-[S(8)-.2,t=>{const a=S(8)-.2,b=S(9)-.35,k=ss(a,b,t);look(mv([-6.6,.1,1.2],[-1.35,-.16,-.15],Math.pow(k,.8)),mv([0,-.18,-.05],[-.5,-.16,-.16],k),24,-60*(1-k));face(t,{});const q=ss(b-.35,b,t);g.fillStyle=`rgba(12,4,3,${q})`;g.fillRect(0,0,1080,1920)}],
+[S(8)-.2,t=>{const a=S(8)-.2,b=S(9)-.35,k=ss(a,b,t);look(mv([-6.6,.1,1.2],[-1.25,-.12,-.19],Math.pow(k,.8)),mv([0,-.18,-.05],[-.6,-.12,-.218],Math.min(1,k*1.6)),24,-60*(1-k));face(t,{});const q=ss(b-.35,b,t);g.fillStyle=`rgba(12,4,3,${q})`;g.fillRect(0,0,1080,1920)}],
 [S(9)-.35,t=>{const a=S(9)-.35,k=ss(a-.4,S(10)-.1,t),x=mix(25,10.5,k),c=MD.cen(x),d=MD.cen(Math.max(0,x-9));back('#2a0f0b','#080202');look([x,c.y,c.z],[d.x-3,mix(d.y,1,k),mix(d.z,0,k)],50,0);MD.by.hairs.visible=true;md({t,wv:.5*ss(W(9,'eardrum'),W(9,'eardrum')+.3,t)},{cz:99});g.fillStyle=`rgba(12,4,3,${1-ss(a,a+.3,t)})`;g.fillRect(0,0,1080,1920);vig(.7);text('EARDRUM',540,330,150,'#ffd84a',ss(W(9,'eardrum')-.05,W(9,'eardrum')+.15,t))}],
 // үш сүйекше
 [S(10)-.2,t=>{const k=ss(S(10)-.2,S(11),t),n=W(10,'three')-.05,q=i=>hump(n+i*.42,n+i*.42+.9,t,.18);back();look(mv([18,8,24],[11,9,28],k),mv([-1.5,2.6,0],[-3,3.2,-.6],k),26,-70);glow('malleus',.55*q(0));glow('incus',.55*q(1));glow('stapes',.55*q(2));md({t},{dim:{ttm:.35,ttt:.55,laby:.55,canal:.7}});vig();const w=ss(n,n+.2,t);label(g,cam,p3(-1.6,8.4,.6),'Hammer',ss(n,n+.2,t),-270,20,'#ffe2a8');label(g,cam,p3(-1.9,7.4,-3.6),'Anvil',ss(n+.42,n+.62,t),190,-130,'#ffe2a8');label(g,cam,p3(-5.6,1.7,-2.2),'Stirrup',ss(n+.84,n+1.04,t),-120,260,'#ffe2a8');text('3 SMALLEST BONES',540,250,100,'#ffd84a',ss(W(10,'smallest')-.05,W(10,'smallest')+.15,t))}],
@@ -65,3 +65,8 @@ const SH=()=>[
 export function frame(t){LIST??=SH();let i=LIST.findLastIndex(s=>s[0]<=t);const go=j=>{reset(t);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none';LIST[j][1](t)};go(i);const f=.18,fr=t-LIST[i][0];
  if(i&&fr<f&&i!=6){const c=X.c;c.getContext('2d').drawImage(cv,0,0);go(i-1);g.globalAlpha=ss(0,f,fr);g.drawImage(c,0,0);g.globalAlpha=1}
  caption(g,T.lines,t);return cv.toDataURL('image/jpeg',.94)}
+export function thumb(v){LIST??=SH();reset(0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none';
+ const ear=(sx,sy,sz,o,a=1)=>{for(const s of[-1,1]){const[x,y]=scr(V(s*sx,sy,sz));waves(x,y,.35,a,{dir:s>0?-(o.up||0):Math.PI+(o.up||0),span:o.sp,r0:o.r,gap:o.g,n:4})}};
+ if(v=='A'){look([.1,.03,9.2],[0,-.10,0],24,-210);room();HD.pose({sq:1});put(X.sH,{bloom:.06});ear(.86,-.16,-.1,{sp:.7,r:45,g:42});vig(.4);text('SHUT YOUR EYES',540,230,108,'#fff');text('THUNDER?',540,400,182,'#ffd84a')}
+ else{look([0,.25,14.2],[0,-.42,0],24,-190);room();HD.pose({});fists(1,1);vig(.35);text('CAN YOU',540,270,170,'#fff');text('HEAR IT?',540,460,196,'#ffd84a')}
+ return cv.toDataURL('image/jpeg',.95)}

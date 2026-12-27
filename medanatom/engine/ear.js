@@ -42,7 +42,7 @@ vec3 lit(vec3 al,vec3 n,vec3 v,float wet,float sss){vec3 L=normalize(vec3(.50,.7
 void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);bool in_=dot(n,v)<0.;if(in_)n=-n;vec3 p=vP,al=cA,c;float a=uA,fr=1.-max(dot(n,v),0.);
 #if KIND==0
  if(uX>0.){float f=pow(fr,2.0);c=mix(vec3(.05,.16,.32),vec3(.45,.78,1.),f);gl_FragColor=vec4(c*uDim,clamp((f*.75+.03)*uX,0.,1.));return;}
- float E=.0035,h0=skH(p);vec3 g=(vec3(skH(p+vec3(E,0,0)),skH(p+vec3(0,E,0)),skH(p+vec3(0,0,E)))-h0)/E,n0=normalize(vN0);g-=n0*dot(g,n0);n=normalize(n-mat3(1.)*g*(in_?0.:.85));
+ float E=.0035,h0=skH(p);vec3 g=(vec3(skH(p+vec3(E,0,0)),skH(p+vec3(0,E,0)),skH(p+vec3(0,0,E)))-h0)/E,n0=normalize(vN0);g-=n0*dot(g,n0);n=normalize(n-mat3(1.)*g*(in_?0.:mix(.22,.85,smoothstep(1.5,5.5,distance(cameraPosition,vW)))));
  al=mix(cA,cB,fb(p*9.)*.8);al=mix(al,cC,.55*smoothstep(.55,.8,fb(p*3.+4.)));
 #ifdef HEAD
  float ck=exp(-pow((abs(p.x)-.38)/.17,2.)-pow((p.y+.24)/.14,2.))*step(.2,p.z),no=exp(-p.x*p.x/.012-pow((p.y+.24)/.09,2.))*step(.7,p.z);al=mix(al,cC*vec3(1.,.82,.80),.45*ck+.45*no+.35*vSq);
@@ -51,6 +51,7 @@ void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);bool in_=dot(n,v
 #endif
  
 #ifndef HEAD
+ if(p.z>-.11&&p.y>-.205&&p.y<-.09)discard;
  al*=mix(.03,1.,smoothstep(.018,.075,length((p.yz-vec2(-.120,-.215))*vec2(1.,1.2))));
 #else
  al*=mix(.03,1.,max(max(smoothstep(.018,.075,length((p.yz-vec2(-.120,-.215))*vec2(1.,1.2))),step(abs(p.x),.55)),smoothstep(-.215,-.185,p.z)));

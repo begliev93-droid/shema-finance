@@ -4,6 +4,7 @@ import json, os, numpy as np
 D0 = os.path.dirname(os.path.abspath(__file__)); src = open(D0 + '/../nasal-cycle/sound.py').read()
 src = src.replace('out/nasal-cycle', 'out/swallow'); exec(src[:src.index('# --- тәжірибе')])
 def gulp(a, g, d=.62, n='жұту'):   # қылқ: тіл шертуі → сұйық «глуг» → төмен сырғу
+    g = g * .6
     put(body, a, F(nz(.05), 700, 2600) * np.exp(-Q(.05) * 90), g * 2.2)
     for u, (dt, f0, f1, k) in enumerate(((.07, 240, 620, 1.), (.20, 330, 250, .8), (.33, 520, 300, .45))):
         q = Q(.17); f = f0 + (f1 - f0) * (q / .17) ** .7; x = np.sin(2 * np.pi * np.cumsum(f) / SR) + .45 * np.sin(4 * np.pi * np.cumsum(f) / SR); put(body, a + dt * d / .62, x * np.sin(np.pi * q / .17) ** 1.3, g * k)
@@ -28,7 +29,7 @@ whoosh(S(8) - .1, .9, .09); clap(W(8, 'choke') - .03, .26, 150, 'тұншығу'
 clap(W(9, 'lockdown') - .05, .20, 180); swell(W(10, 'pushes') - .3, 1.3, .10); [zap(W(10, 'sensors') + u * .16, .06) for u in range(4)]; pulses(W(10, 'fire') - .1, E(10), .065, .30); chime(W(10, 'brainstem') - .1, 880, .08, 'белгі')
 breath(S(11) - .1, W(11, 'pause') - S(11), .13); clap(W(11, 'pause') - .08, .22, 260); pulses(W(11, 'pause') + .1, S(12), .05, .34); chime(W(12, 'swallow') - .1, 523, .07, 'белгі')
 swell(W(13, 'pulls') - .3, 1.2, .13); rub(W(13, 'pulls') - .2, W(13, 'upward') + .5, .06, n='көмей'); pop(W(13, 'epiglottis') - .1, .11, 480); whoosh(W(13, 'folds') - .2, .7, .10); clap(W(13, 'folds') + .55, .26, 210); 
-whoosh(S(14) - .1, 1.0, .07); swell(W(14, 'vocal') + .2, .5, .07); clap(W(14, 'snap') + .12, .28, 330, 'байлам'); pop(W(14, 'second') - .05, .11, 300)
+whoosh(S(14) - .1, 1.0, .07); swell(W(14, 'vocal') + .2, .5, .07); clap(W(14, 'snap') + .12, .20, 330, 'байлам'); pop(W(14, 'second') - .05, .11, 300)
 gulp(W(15, 'food') - .3, .22, 1.1); swell(W(15, 'slide') - .1, 1.6, .09, False); breath(S(16) - .1, 1.8, .14); [tick(S(16) + u * .25, .09) for u in range(5)]
 # --- сәби
 chime(W(17, 'newborn') - .1, 1047, .07, 'белгі'); chime(W(17, 'newborn') + .08, 1319, .06, 'белгі'); breath(W(17, 'breathe') - .1, 1.3, .09)

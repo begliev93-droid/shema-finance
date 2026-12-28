@@ -45,7 +45,7 @@ export function vessel({len=26,n=40,cut=true}={}){const g=new THREE.Group(),B={}
  // s — ағын жолы (бірлік), wx — ақ жасушаның x-і (null: жоқ), jam — артындағы кептеліс 0..1, sp — қызылдардың аралығы
  const set=({t=0,s=0,wx=null,jam=1,sp=.98})=>{W.visible=wx!=null;if(wx!=null){W.position.set(wx,0,0);W.rotation.x=t*.35;W.scale.set(1+.03*Math.sin(t*3),1,1)}
   const L=n*sp;for(let i=0;i<n;i++){let x=((i*sp+s+rn(i)*.18)%L+L)%L-L/2;let k=1;if(wx!=null){ // алдында бос плазма, артында тығыз
-    const d=x-wx;if(d>=0){x=wx+2.9+d*(1+.10*jam)+1.3*jam*Math.exp(-d*.5)}else{const e=-d;x=wx-2.15-(e<6?e*(1-.36*jam*(1-e/6)):e-.0)}k=Math.abs(x)<len/2-.3?1:0}
+    const d=(i+.5)*sp+(rn(i)-.5)*.14-L/2;if(d>=0){x=wx+2.9+d*(1+.10*jam)+1.3*jam*Math.exp(-d*.5)}else{const e=-d;x=wx-2.15+.45*jam-(e<6?e*(1-.36*jam*(1-e/6)):e-.0)}k=Math.abs(x)<len/2-.3?1:0}
    const tl=.16*Math.sin(t*1.7+i*2.3);o.position.set(x,.07*Math.sin(i*1.9+t),.07*Math.cos(i*2.7+t*.8));o.rotation.set((rn(i+50)-.5)*.35+tl*.5,.92+(rn(i+70)-.5)*.34+tl*.5,Math.PI/2+(rn(i+90)-.5)*.30);o.scale.setScalar(k*(.94+.1*rn(i+20)));o.updateMatrix();R.setMatrixAt(i,o.matrix)}R.instanceMatrix.needsUpdate=true};
  return{g,B,set,W,all:f=>Object.values(B).forEach(m=>f(m.uniforms))}}
 // фовеа айналасындағы капилляр торы. onR(u,v,r) → сфера нүктесі; r0 — тамырсыз аймақ радиусы (рад)

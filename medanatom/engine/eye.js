@@ -16,7 +16,7 @@ m=modelMatrix*instanceMatrix;vI=fract(sin(dot(instanceMatrix[3].xz,vec2(12.98,78
 vC=instanceColor;
 #endif
 vP=position;vS=s;vU=uv;vec4 w=m*vec4(position,1.);vW=w.xyz;vN=normalize(mat3(m)*normal);gl_Position=projectionMatrix*viewMatrix*w;}`;
-const FS=`precision highp float;uniform vec3 cA,cB,uGc;uniform float uT,uCut,uA,uDim,uGl,uFog,uPu,uPul,uNos;uniform sampler2D tx;uniform vec3 uDi,uFc;varying vec3 vP,vW,vN,vC;varying float vS,vI;varying vec2 vU;${NO}
+const FS=`precision highp float;uniform vec3 cA,cB,uGc;uniform float uT,uCut,uA,uDim,uGl,uFog,uPu,uPul,uNos;uniform sampler2D tx;uniform vec3 uDi,uFc;uniform vec4 uSp,uSh;varying vec3 vP,vW,vN,vC;varying float vS,vI;varying vec2 vU;${NO}
 vec3 lit(vec3 al,vec3 n,vec3 v,float wet,float sss){vec3 L=normalize(vec3(-.55,.75,.65)),L2=normalize(vec3(.85,.05,-.45)),L3=normalize(vec3(.4,-.5,.8));float d=dot(n,L),w=max((d+sss)/(1.+sss),0.);
  vec3 c=al*(w*vec3(1.18,1.08,.98)+vec3(.09,.12,.17)*(.6+.5*n.y)+max(dot(n,L3),0.)*vec3(.20,.17,.16));c+=al*vec3(1.1,.35,.22)*pow(max(1.-abs(d),0.),3.)*sss*.5;
  vec3 H=normalize(L+v);c+=vec3(1.,.96,.9)*(pow(max(dot(n,H),0.),70.)*.8+pow(max(dot(n,H),0.),14.)*.10)*wet;c+=vec3(.35,.55,.85)*pow(max(dot(n,L2),0.),2.)*pow(1.-max(dot(n,v),0.),2.)*.9;return c;}
@@ -64,13 +64,13 @@ void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);bool in_=dot(n,v
  float k=pow(.5+.5*sin(vS*uFc.x-uT*uFc.y+vI*6.28+uFc.z*vU.y),10.);vec3 al=mix(cA,cB,ns(vP*9.));c=(lit(al,n,v,.5,.6)+al*pow(1.-abs(dot(n,v)),2.)*.4)*(1.-.42*min(uPul,1.));c=mix(c,uGc*1.25,min(k*uPul,1.)*.85);if(p.y>uCut)discard;
 #elif KIND==11
  // таяқша/құтыша: биіктік бойынша бөліктер
- float y=vP.y;vec3 os=mix(cA,cB,vI*.6)*vC,is=vec3(.30,.36,.52),nu=vec3(.30,.13,.42),ax=vec3(.72,.62,.60);vec3 al=y<-.25?os*(.72+.4*step(.45,fract(y*26.))):y<.18?is*(.8+.3*ns(vW*20.)):y>.48&&y<.82?nu*(.7+.7*ns(vW*26.)):ax;c=lit(al,n,v,.7,.7)+al*pow(1.-abs(dot(n,v)),2.)*.8;c+=uGc*uGl*(y<-.2?1.:.15)*(.4+.6*vI);
+ float y=vP.y;vec3 os=mix(cA,cB,vI*.6)*vC,is=vec3(.30,.36,.52),nu=vec3(.30,.13,.42),ax=vec3(.72,.62,.60);vec3 al=y<-.25?os*(.72+.4*step(.45,fract(y*26.))):y<.18?is*(.8+.3*ns(vW*20.)):y>.48&&y<.82?nu*(.7+.7*ns(vW*26.)):ax;c=lit(al,n,v,.7,.7)+al*pow(1.-abs(dot(n,v)),2.)*.8;c+=uGc*uGl*(y<-.2?1.:.15)*(.4+.6*vI);if(uSp.w>0.){vec2 q=(vW.xz-uSp.xy)/vec2(uSp.z*1.25,uSp.z);c+=(al*2.2+uGc*.5)*uSp.w*exp(-dot(q,q))*(y<.2?1.:.55);}if(uSh.w>0.){float q=(vW.z-uSh.x+vW.x*uSh.y)/uSh.z;c*=1.-uSh.w*exp(-q*q*q*q);}
 #elif KIND==12
  vec2 q=vW.xz*3.6;q.x+=.5*mod(floor(q.y),2.);vec2 f=fract(q)-.5;float e=max(abs(f.x),abs(f.y));c=lit(mix(cA,cB,h(vec3(floor(q),1.)))*(1.-.7*smoothstep(.40,.5,e)),n,v,.4,.2);if(uNos>0.&&length(vW.xz)<uNos)discard;
 #endif
  if(uFog>0.)c=mix(c,cl_fog(),1.-exp(-max(distance(cameraPosition,vW)-uFc.x*0.,0.)*uFog));
  gl_FragColor=vec4(pow(aces(c*uDim*1.08),vec3(1./2.2)),a);}`.replace('cl_fog()','vec3(.012,.02,.035)');
-export const M=(k,a='#fff',b=a,o={})=>new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:`#define KIND ${k}\n`+FS,side:o.side??THREE.DoubleSide,transparent:!!o.tr,depthWrite:!o.tr,uniforms:{cA:{value:new THREE.Color(a)},cB:{value:new THREE.Color(b)},uGc:{value:new THREE.Color(o.gc??'#ffb040')},uT:{value:0},uCut:{value:9},uA:{value:1},uDim:{value:1},uGl:{value:0},uFog:{value:o.fog??0},uPu:{value:.2},uPul:{value:0},uNos:{value:o.nos??0},tx:{value:o.tx??null},uDi:{value:DISC},uFc:{value:o.fc??V(1,0,0)}}});
+export const M=(k,a='#fff',b=a,o={})=>new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:`#define KIND ${k}\n`+FS,side:o.side??THREE.DoubleSide,transparent:!!o.tr,depthWrite:!o.tr,uniforms:{cA:{value:new THREE.Color(a)},cB:{value:new THREE.Color(b)},uGc:{value:new THREE.Color(o.gc??'#ffb040')},uT:{value:0},uCut:{value:9},uA:{value:1},uDim:{value:1},uGl:{value:0},uFog:{value:o.fog??0},uPu:{value:.2},uPul:{value:0},uNos:{value:o.nos??0},tx:{value:o.tx??null},uDi:{value:DISC},uFc:{value:o.fc??V(1,0,0)},uSp:{value:new THREE.Vector4(0,0,1,0)},uSh:{value:new THREE.Vector4(0,0,1,0)}}});
 const S=(g,f=()=>0)=>{const n=g.attributes.position.count,a=new Float32Array(n);for(let i=0;i<n;i++)a[i]=f(i);g.setAttribute('s',new THREE.BufferAttribute(a,1));return g};
 const mesh=(g,m,o=0)=>{const x=new THREE.Mesh(g.attributes.s?g:S(g),m);x.frustumCulled=false;x.renderOrder=o;return x};
 export const tube=(pts,r,m,seg=60,rad=14,rf)=>{const c=new THREE.CatmullRomCurve3(pts),g=new THREE.TubeGeometry(c,seg,1,rad),q=g.attributes.position;for(let a=0;a<=seg;a++){const o=c.getPointAt(a/seg),R=typeof r==='function'?r(a/seg):r;for(let b=0;b<=rad;b++){const k=a*(rad+1)+b;q.setXYZ(k,o.x+(q.getX(k)-o.x)*R,o.y+(q.getY(k)-o.y)*R,o.z+(q.getZ(k)-o.z)*R)}}return mesh(S(g,i=>Math.floor(i/(rad+1))/seg),m)};

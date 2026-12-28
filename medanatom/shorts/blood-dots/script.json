@@ -1,0 +1,239 @@
+{
+ "voice": "bm_george",
+ "speed": 1,
+ "lead": 0.15,
+ "tail": 0.35,
+ "lines": [
+  {
+   "id": "s00",
+   "text": "You can see your own blood cells.",
+   "speed": 1,
+   "gap": 0.35,
+   "p": 0
+  },
+  {
+   "id": "s01",
+   "text": "Right now.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 0
+  },
+  {
+   "id": "s02",
+   "text": "Next time you look up at a bright blue sky, relax your eyes, and don't focus on anything.",
+   "speed": 1,
+   "gap": 0.45,
+   "p": 0
+  },
+  {
+   "id": "s03",
+   "text": "You may spot tiny, glowing dots, darting around like sparks.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 0
+  },
+  {
+   "id": "s04",
+   "text": "Those aren't floaters.",
+   "speed": 1,
+   "gap": 0.4,
+   "p": 0
+  },
+  {
+   "id": "s05",
+   "text": "They're the tracks of your own white blood cells, racing through your eye.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 0
+  },
+  {
+   "id": "s06",
+   "text": "Stay until the end, and you can try it on this very screen.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 0
+  },
+  {
+   "id": "s07",
+   "text": "Here's why you can see them.",
+   "speed": 1,
+   "gap": 0.4,
+   "p": 1
+  },
+  {
+   "id": "s08",
+   "text": "At the back of your eye sits the retina, the layer that captures light.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 1
+  },
+  {
+   "id": "s09",
+   "text": "Strangely, many of the tiny blood vessels that feed it don't sit behind the light sensors.",
+   "speed": 1,
+   "gap": 0.35,
+   "p": 1
+  },
+  {
+   "id": "s10",
+   "text": "They sit right in front of them.",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 1
+  },
+  {
+   "id": "s11",
+   "text": "Those vessels are packed with red blood cells, and red blood cells absorb blue light.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 2
+  },
+  {
+   "id": "s12",
+   "text": "So they cast tiny shadows on your retina.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 2
+  },
+  {
+   "id": "s13",
+   "text": "But those shadows never move, so your brain simply edits them out.",
+   "speed": 1,
+   "gap": 1.0,
+   "p": 2
+  },
+  {
+   "id": "s14",
+   "text": "Then, a white blood cell squeezes through.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 3
+  },
+  {
+   "id": "s15",
+   "text": "It's bigger, it's much rarer, and it lets blue light pass straight through.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 3
+  },
+  {
+   "id": "s16",
+   "text": "For a split second, there's a bright gap in the line of red cells.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 3
+  },
+  {
+   "id": "s17",
+   "text": "Blue light shoots through the gap, hits your retina, and your brain sees a bright dot, darting along the vessel.",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 3
+  },
+  {
+   "id": "s18",
+   "text": "Look closer, and you might notice a tiny dark tail behind it.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 4
+  },
+  {
+   "id": "s19",
+   "text": "That's a traffic jam: red cells, piling up behind the slower white one.",
+   "speed": 1,
+   "gap": 1.0,
+   "p": 4
+  },
+  {
+   "id": "s20",
+   "text": "Scientists call this the blue field entoptic phenomenon, and it hides two strange details.",
+   "speed": 1,
+   "gap": 0.7,
+   "p": 5
+  },
+  {
+   "id": "s21",
+   "text": "First, the dots speed up with your heartbeat.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 5
+  },
+  {
+   "id": "s22",
+   "text": "Every time your heart pumps, they surge forward.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 5
+  },
+  {
+   "id": "s23",
+   "text": "You're watching your own pulse.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 5
+  },
+  {
+   "id": "s24",
+   "text": "Second, you'll never see them in the dead center of your vision.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 6
+  },
+  {
+   "id": "s25",
+   "text": "That tiny spot, the fovea, is where your sight is sharpest.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 6
+  },
+  {
+   "id": "s26",
+   "text": "So your body keeps the blood vessels out of the way.",
+   "speed": 1,
+   "gap": 1.0,
+   "p": 6
+  },
+  {
+   "id": "s27",
+   "text": "Now, your turn.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 7
+  },
+  {
+   "id": "s28",
+   "text": "Turn your brightness all the way up, and stare at the middle of this blue.",
+   "speed": 1,
+   "gap": 9.0,
+   "p": 7
+  },
+  {
+   "id": "s29",
+   "text": "Did you see them?",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 8
+  },
+  {
+   "id": "s30",
+   "text": "If not, try the open sky, but never look near the sun.",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 8
+  },
+  {
+   "id": "s31",
+   "text": "So, have you ever noticed these dots before, and what did you think they were?",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 9
+  },
+  {
+   "id": "s32",
+   "text": "Tell me in the comments.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 9
+  }
+ ]
+}

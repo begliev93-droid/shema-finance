@@ -35,7 +35,7 @@ for i in range(len(L)):
     TP = TEMPO
     if TP != 1: y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'atempo={TP}', '-f', 'f32le', '-'], input=y.astype(np.float32).tobytes(), capture_output=True).stdout, np.float32); ws = [(t, a / TP, b / TP) for t, a, b in ws]
     show = L[i][0].split()
-    if len(show) != len(ws): h, d = len(show), len(ws) - len(show); k = next(q for q, z in enumerate(show) if re.search(r'\d', z)); ws = ws[:k] + [(show[k], ws[k][1], ws[k + d][2])] + ws[k + d + 1:]
+    if len(show) != len(ws): h, d = len(show), len(ws) - len(show); k = next(q for q, z in enumerate(show) if re.search(r'\d|\w-\w', z)); ws = ws[:k] + [(show[k], ws[k][1], ws[k + d][2])] + ws[k + d + 1:]
     J.append(dict(id=f's{i:02d}', text=L[i][0], start=round(at + ws[0][1], 3), end=round(at + ws[-1][2], 3), words=[dict(w=t, s=round(at + a, 3), e=round(at + b, 3)) for t, (_, a, b) in zip(show, ws)])); out.append(y); at += len(y) / SR
     g = GAP[i]; pad = max(0, g - (len(y) / SR - ws[-1][2])); out.append(np.zeros(int(pad * SR))); at += int(pad * SR) / SR
 v = np.concatenate(out); os.makedirs(D + '/audio', exist_ok=True); sf.write(D + '/audio/voice.wav', v, SR); json.dump(dict(duration=round(J[-1]['end'] + .6, 3), lines=J), open(D + '/timing.json', 'w'), ensure_ascii=False, indent=1); print('длина', J[-1]['end'] + .6)

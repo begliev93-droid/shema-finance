@@ -17,13 +17,23 @@ for p, ii in P.items():
     for j, i in enumerate(ii):   # граница реплик — самое тихое место паузы
         ws = [z for z in W if z[0] == i]; lo = [z for z in W if z[0] < i]; hi = [z for z in W if z[0] > i]
         def cut(a, b): a, b = int(max(a, 0) * SR), int(min(b, len(w) / SR) * SR); return (a + int(e[a:b].argmin())) / SR if b > a + 10 else a / SR
-        A = max(ws[0][2] - .12, cut(lo[-1][3], ws[0][2]) if lo else 0, 0); B = min(ws[-1][3] + .28, cut(ws[-1][3] + .02, hi[0][2]) if hi else len(w) / SR); y = w[int(A * SR):int(B * SR)].copy(); f = int(.012 * SR); y[:f] *= np.linspace(0, 1, f); f = int(.04 * SR); y[-f:] *= np.linspace(1, 0, f)
-        seg[i] = (y, [(t, a - A, b - A) for _, t, a, b, _ in ws])
+        A = max(ws[0][2] - .22, cut(lo[-1][3], ws[0][2]) if lo else 0, 0); B = min(ws[-1][3] + .28, cut(ws[-1][3] + .02, hi[0][2]) if hi else len(w) / SR); y = w[int(A * SR):int(B * SR)].copy(); f = int(.012 * SR); y[:f] *= np.linspace(0, 1, f); f = int(.04 * SR); y[-f:] *= np.linspace(1, 0, f)
+        ws = [[t, a - A, b - A] for _, t, a, b, _ in ws]; MX = .2   # длинные паузы внутри реплики -> MX
+        for q in range(len(ws) - 1, 0, -1):
+            g0, g1 = int(ws[q - 1][2] * SR), int(ws[q][1] * SR); keep = MX + (.1 if ws[q - 1][0][-1] in ',.:' else 0)
+            if g1 - g0 < .2 * SR: continue
+            ey = np.sqrt(np.convolve(y ** 2, np.ones(480) / 480, 'same')); lo = ey[g0:g1] < ey.max() * .035; ed = np.flatnonzero(np.diff(np.r_[0, lo.astype(int), 0])); rn = max(zip(ed[::2], ed[1::2]), key=lambda z: z[1] - z[0], default=(0, 0))   # только настоящая тишина
+            ex = (rn[1] - rn[0]) / SR - keep + .04
+            if ex > .03:
+                c0 = g0 + int((rn[0] + rn[1]) / 2 - ex * SR / 2); c1 = c0 + int(ex * SR); f = int(.01 * SR); l, r = y[:c0].copy(), y[c1:].copy(); mixed = l[-f:] * np.linspace(1, 0, f) + r[:f] * np.linspace(0, 1, f); y = np.concatenate([l[:-f], mixed, r[f:]])
+                for z in ws[q:]: z[1] -= ex; z[2] -= ex
+        seg[i] = (y, [tuple(z) for z in ws])
 r0 = np.median([np.sqrt((y[np.abs(y) > .015] ** 2).mean()) for y, _ in seg.values()]); out = [np.zeros(int(.12 * SR))]; at = .12; J = []
 import subprocess
 for i in range(len(L)):
     y, ws = seg[i]; y = y * r0 / np.sqrt((y[np.abs(y) > .015] ** 2).mean())
-    if TEMPO != 1: y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'atempo={TEMPO}', '-f', 'f32le', '-'], input=y.astype(np.float32).tobytes(), capture_output=True).stdout, np.float32); ws = [(t, a / TEMPO, b / TEMPO) for t, a, b in ws]
+    rate = len(L[i][2] if len(L[i]) > 2 else L[i][0]) / (ws[-1][2] - ws[0][1]); TP = TEMPO * float(np.clip(15.5 / rate, 1.0, 1.22))   # ровный темп
+    if TP != 1: y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'atempo={TP}', '-f', 'f32le', '-'], input=y.astype(np.float32).tobytes(), capture_output=True).stdout, np.float32); ws = [(t, a / TP, b / TP) for t, a, b in ws]
     show = L[i][0].split()
     if len(show) != len(ws): h, d = len(show), len(ws) - len(show); k = next(q for q, z in enumerate(show) if re.search(r'\d', z)); ws = ws[:k] + [(show[k], ws[k][1], ws[k + d][2])] + ws[k + d + 1:]
     J.append(dict(id=f's{i:02d}', text=L[i][0], start=round(at + ws[0][1], 3), end=round(at + ws[-1][2], 3), words=[dict(w=t, s=round(at + a, 3), e=round(at + b, 3)) for t, (_, a, b) in zip(show, ws)])); out.append(y); at += len(y) / SR

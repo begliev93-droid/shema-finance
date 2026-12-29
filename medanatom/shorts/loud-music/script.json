@@ -1,0 +1,113 @@
+{
+ "voice": "am_puck",
+ "speed": 0.93,
+ "lead": 0.25,
+ "tail": 0.7,
+ "lines": [
+  {
+   "id": "s00",
+   "text": "Turn it up too loud, and something inside your ear starts to break.",
+   "speed": 0.93,
+   "gap": 0.4,
+   "p": 0
+  },
+  {
+   "id": "s01",
+   "text": "It may not hurt. And it never grows back.",
+   "speed": 0.93,
+   "gap": 0.75,
+   "p": 0
+  },
+  {
+   "id": "s02",
+   "text": "Let's go in. Past the eardrum, past three tiny bones, into a snail shell the size of a pea.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 1
+  },
+  {
+   "id": "s03",
+   "text": "Inside, thousands of cells are waiting. And each one wears a crown of tiny hairs.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 1
+  },
+  {
+   "id": "s04",
+   "text": "When music plays, they dance.",
+   "speed": 0.93,
+   "gap": 0.7,
+   "p": 2
+  },
+  {
+   "id": "s05",
+   "text": "Every sway becomes a signal. That's how your brain hears a song.",
+   "speed": 0.93,
+   "gap": 0.7,
+   "p": 2
+  },
+  {
+   "id": "s06",
+   "text": "But turn the volume all the way up, and the dance becomes a storm.",
+   "speed": 0.93,
+   "gap": 0.45,
+   "p": 3
+  },
+  {
+   "id": "s07",
+   "text": "The hairs whip back and forth. And the threads between them snap.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 3
+  },
+  {
+   "id": "s08",
+   "text": "Give them rest, and those threads may grow back.",
+   "speed": 0.93,
+   "gap": 0.45,
+   "p": 4
+  },
+  {
+   "id": "s09",
+   "text": "But too loud, for too long, and the hairs bend, break, and collapse.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 4
+  },
+  {
+   "id": "s10",
+   "text": "Then the cell dies. And your body never makes a new one.",
+   "speed": 0.93,
+   "gap": 0.8,
+   "p": 4
+  },
+  {
+   "id": "s11",
+   "text": "The high notes go first. Birdsong. The letter S.",
+   "speed": 0.93,
+   "gap": 0.8,
+   "p": 5
+  },
+  {
+   "id": "s12",
+   "text": "So try this. Play a song at your usual volume, take out your earbuds, and hold them at arm's length.",
+   "speed": 0.93,
+   "gap": 0.4,
+   "p": 6
+  },
+  {
+   "id": "s13",
+   "text": "Can you still hear it clearly? Then it's probably too loud.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 6
+  },
+  {
+   "id": "s14",
+   "text": "Now tell me your number. What volume are you on, right now?",
+   "speed": 0.93,
+   "gap": 0.4,
+   "p": 6
+  }
+ ]
+}

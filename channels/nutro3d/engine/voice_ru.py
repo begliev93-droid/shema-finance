@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""voice_ru.py <ролик> <папка дублей> <дубли JSON {"абзац":seed}>: абзацы Qwen3-TTS -> точное выравнивание слов (CTC) -> нарезка на реплики, паузы -> audio/voice.wav + timing.json"""
+"""voice_ru.py <ролик> <папка реплик tts_vosk.py> [темп]: реплики -> точное выравнивание слов (CTC) -> нарезка на реплики, паузы -> audio/voice.wav + timing.json"""
 import sys, json, re, os, numpy as np, torch, torchaudio, soundfile as sf, librosa
 from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
-D, T, PICK = sys.argv[1], sys.argv[2], json.loads(sys.argv[3]); SR = 24000; torch.set_num_threads(3)
+D, T = sys.argv[1:3]; SR = 24000; torch.set_num_threads(3)
 L = json.load(open(D + '/lines.json')); GAP = json.load(open(D + '/gaps.json')); n = "jonatasgrosman/wav2vec2-large-xlsr-53-russian"; pr = Wav2Vec2Processor.from_pretrained(n); m = Wav2Vec2ForCTC.from_pretrained(n); vc = pr.tokenizer.get_vocab()
-TEMPO = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
+TEMPO = float(sys.argv[3]) if len(sys.argv) > 3 else 1.0
 cl = lambda w: [vc[c] for c in w.lower() if c in vc and c.isalpha()]
-P = {}; [P.setdefault(l[1], []).append(i) for i, l in enumerate(L)]; seg = {}
+P = {i: [i] for i in range(len(L))}; seg = {}
 for p, ii in P.items():
-    w, _ = librosa.load(f'{T}/P{p:02d}_{PICK.get(str(p), 1)}.wav', sr=SR); x = librosa.resample(w, orig_sr=SR, target_sr=16000)
+    w, _ = librosa.load(f'{T}/L{p:02d}.wav', sr=SR); x = librosa.resample(w, orig_sr=SR, target_sr=16000)
     with torch.no_grad(): lp = m(pr(x, sampling_rate=16000, return_tensors='pt').input_values).logits.log_softmax(-1)
-    words = [(i, t) for i in ii for t in (L[i][2] if len(L[i]) > 2 else L[i][0]).split()]; tok = [cl(t) for _, t in words]; flat = [c for t in tok for c in t]
+    words = [(i, t) for i in ii for t in (L[i][2] if len(L[i]) > 2 else L[i][0]).replace('+', '').split()]; tok = [cl(t) for _, t in words]; flat = [c for t in tok for c in t]
     a, s = torchaudio.functional.forced_align(lp, torch.tensor([flat]), blank=vc['<pad>'] if '<pad>' in vc else 0); sp = torchaudio.functional.merge_tokens(a[0], s[0].exp(), blank=vc['<pad>'] if '<pad>' in vc else 0); k = len(w) / SR / lp.shape[1]; q = 0; W = []
     for (i, t), c in zip(words, tok): g = sp[q:q + len(c)]; q += len(c); W.append([i, t, g[0].start * k, g[-1].end * k, float(np.mean([z.score for z in g]))])
     bad = [(t, round(sc, 2)) for _, t, _, _, sc in W if sc < .55]; e = np.sqrt(np.convolve(w ** 2, np.ones(480) / 480, 'same')); print(f'абзац {p} {len(w)/SR:.1f}с  score {np.mean([z[4] for z in W]):.2f}', bad, flush=True)
@@ -32,7 +32,7 @@ r0 = np.median([np.sqrt((y[np.abs(y) > .015] ** 2).mean()) for y, _ in seg.value
 import subprocess
 for i in range(len(L)):
     y, ws = seg[i]; y = y * r0 / np.sqrt((y[np.abs(y) > .015] ** 2).mean())
-    rate = len(L[i][2] if len(L[i]) > 2 else L[i][0]) / (ws[-1][2] - ws[0][1]); TP = TEMPO * float(np.clip(15.5 / rate, 1.0, 1.22))   # ровный темп
+    TP = TEMPO
     if TP != 1: y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'atempo={TP}', '-f', 'f32le', '-'], input=y.astype(np.float32).tobytes(), capture_output=True).stdout, np.float32); ws = [(t, a / TP, b / TP) for t, a, b in ws]
     show = L[i][0].split()
     if len(show) != len(ws): h, d = len(show), len(ws) - len(show); k = next(q for q, z in enumerate(show) if re.search(r'\d', z)); ws = ws[:k] + [(show[k], ws[k][1], ws[k + d][2])] + ws[k + d + 1:]

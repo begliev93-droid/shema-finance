@@ -1,8 +1,8 @@
-<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}@font-face{font-family:R;font-weight:800;src:url(/fonts/rubik-latin-800-normal.woff2)}@font-face{font-family:R;font-weight:900;src:url(/fonts/rubik-latin-900-normal.woff2)}</style>
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}@font-face{font-family:R;font-weight:800;src:url(/fonts/rubik-latin-800-normal.woff2)}@font-face{font-family:R;font-weight:900;src:url(/fonts/rubik-latin-900-normal.woff2)}@font-face{font-family:F;font-weight:700;src:url(/engine/fonts/fredoka-latin-700-normal.woff2)}</style>
 <canvas id="c" width="1080" height="1920"></canvas>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
 <script type="module">
 const q=new URLSearchParams(location.search);
-try{await Promise.all([document.fonts.load('800 40px R'),document.fonts.load('900 40px R')]);
+try{await Promise.all([document.fonts.load('800 40px R'),document.fonts.load('900 40px R'),document.fonts.load('700 40px F')]);
 const m=await import(`/shorts/${q.get('s')}/scene.js`);await m.init(+q.get('scale')||1);window.frame=m.frame;window.info=m.info;window.thumb=m.thumb;window.ready=1}catch(e){window.ready='ERR '+e.stack}
 </script>

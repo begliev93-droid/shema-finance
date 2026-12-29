@@ -1,0 +1,113 @@
+{
+ "voice": "am_puck",
+ "speed": 0.93,
+ "lead": 0.25,
+ "tail": 0.6,
+ "lines": [
+  {
+   "id": "s00",
+   "text": "There's a hole in your ear, and your body refuses to close it.",
+   "speed": 0.93,
+   "gap": 0.45,
+   "p": 0
+  },
+  {
+   "id": "s01",
+   "text": "Most little cuts heal shut in days. So why not this one?",
+   "speed": 0.93,
+   "gap": 0.7,
+   "p": 0
+  },
+  {
+   "id": "s02",
+   "text": "The moment a needle goes in, your body sees an injury, and it races to seal it.",
+   "speed": 0.93,
+   "gap": 0.35,
+   "p": 1
+  },
+  {
+   "id": "s03",
+   "text": "Take the earring out now, and the hole can close in days.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 1
+  },
+  {
+   "id": "s04",
+   "text": "But leave it in, and something beautiful happens.",
+   "speed": 0.93,
+   "gap": 0.4,
+   "p": 2
+  },
+  {
+   "id": "s05",
+   "text": "New skin cells start creeping in, from both sides of your ear, searching for each other.",
+   "speed": 0.93,
+   "gap": 0.35,
+   "p": 2
+  },
+  {
+   "id": "s06",
+   "text": "But there's metal in the way.",
+   "speed": 0.93,
+   "gap": 0.4,
+   "p": 2
+  },
+  {
+   "id": "s07",
+   "text": "So they crawl along it, cell by cell, until they finally meet in the middle.",
+   "speed": 0.93,
+   "gap": 0.8,
+   "p": 2
+  },
+  {
+   "id": "s08",
+   "text": "And they build a tunnel, made of real skin.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 3
+  },
+  {
+   "id": "s09",
+   "text": "Your body didn't fail to heal that hole. It healed around your earring.",
+   "speed": 0.93,
+   "gap": 0.9,
+   "p": 3
+  },
+  {
+   "id": "s10",
+   "text": "Now, the weird part. Skin sheds. So your tunnel drops dead cells, too.",
+   "speed": 0.93,
+   "gap": 0.35,
+   "p": 4
+  },
+  {
+   "id": "s11",
+   "text": "Add oil and bacteria, and you get that cheesy smell on your earring.",
+   "speed": 0.93,
+   "gap": 0.35,
+   "p": 4
+  },
+  {
+   "id": "s12",
+   "text": "Yes. That's you.",
+   "speed": 0.93,
+   "gap": 0.8,
+   "p": 4
+  },
+  {
+   "id": "s13",
+   "text": "An old piercing can shrink, but it may stay open for years.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 5
+  },
+  {
+   "id": "s14",
+   "text": "So go on. Take one out, and smell it. Then tell me: cheese, or no cheese?",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 5
+  }
+ ]
+}

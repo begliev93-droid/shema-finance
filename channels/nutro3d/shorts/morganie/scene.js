@@ -65,6 +65,6 @@ export function frame(t){LIST??=SH();let i=LIST.findLastIndex(s=>s[0]<=t);const 
  const f=.18,fr=t-LIST[i][0];if(i&&fr<f){go(i-1);const c=X.d??=Object.assign(document.createElement('canvas'),{width:1080,height:1920});c.getContext('2d').drawImage(cv,0,0);go(i);const e=X.e??=Object.assign(document.createElement('canvas'),{width:1080,height:1920});e.getContext('2d').drawImage(cv,0,0);g.globalAlpha=1;g.drawImage(c,0,0);g.globalAlpha=ss(0,f,fr);g.drawImage(e,0,0);g.globalAlpha=1}else go(i);
  timer(t);caption(g,T.lines,t);return cv.toDataURL('image/jpeg',.94)}
 export function thumb(v){LIST??=SH();g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none';
- if(v=='A'){eyeS(1,{red:.9,men:.6,tears:[.25],tw:1.3,vig:.3},[0,.1,9.4],undefined,0,[0,.15,.6],undefined,-60);text('НЕ МОРГАЙ',540,190,170,YE);text('СКОЛЬКО ВЫДЕРЖИШЬ?',540,360,96,'#fff')}
+ if(v=='A'){eyeS(1,{red:.9,men:.6,vig:.3},[0,.1,9.4],undefined,0,[0,.15,.6],undefined,-60);text('НЕ МОРГАЙ',540,190,170,YE);text('СКОЛЬКО ВЫДЕРЖИШЬ?',540,360,96,'#fff')}
  else{eyeS(1,{fl:1,br:.36,men:.4,vig:.3,bloom:.2},[0,.1,8.4],undefined,0,[0,.1,.6],undefined,-60);text('ЕСЛИ НЕ',540,190,180,'#fff');text('МОРГАТЬ',540,380,210,YE)}
  return cv.toDataURL('image/jpeg',.95)}

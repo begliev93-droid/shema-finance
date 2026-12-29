@@ -1,6 +1,0 @@
-import * as THREE from 'three';import {elbow,desk} from '/engine/elbow.js';
-let R,A,sc,cam,cv,g,D;export const info=()=>'';
-export async function init(){cv=document.getElementById('c');g=cv.getContext('2d');R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setSize(1080,1920,false);R.setClearColor(0,0);A=await elbow();sc=new THREE.Scene();sc.add(A.g);cam=new THREE.PerspectiveCamera(26,1080/1920,.05,80)}
-const V=[[0,[6,.6,-6],0,0],[0,[-8,1,0],0,0],[1.6,[7,.6,-4],0,0],[1.6,[4,-1,-7],0,0],[1.6,[7,.6,-4],1,0],[1.6,[3.2,.2,-2.6],1,1],[1.6,[3.2,-.6,-2.6],0,1],[1.2,[1,7,5],0,2],[1.6,[7,.6,-4],2,0],[2.1,[6,1,-5],0,0]];
-export function frame(t){const[th,p,x,f]=V[Math.round(t)];A.Th.value=th;for(const k in A.by)A.by[k].visible=true;const u=A.mats.skin.uniforms;u.uX.value=x?1:0;u.uTe.value=x==2||f==2?1:0;u.uLn.value=0;for(const k of['upper','triceps','fcu','fore','art'])A.by[k].visible=x==1;A.by.bones.visible=A.by.nerve.visible=!!x;A.by.sleeve.visible=!x;A.by.skin.renderOrder=9;A.mats.skin.transparent=!!x;A.mats.skin.depthWrite=!x;
-cam.position.set(...p);const c=f==1?[0,0,0]:f==2?[0,-.3,2.6]:th?[0,-.3,1]:[0,-1,0];cam.lookAt(...c);cam.fov=f==1?22:f==2?22:32;cam.updateProjectionMatrix();R.render(sc,cam);g.fillStyle='#16212c';g.fillRect(0,0,1080,1920);g.drawImage(R.domElement,0,0,1080,1920);return cv.toDataURL('image/jpeg',.9)}

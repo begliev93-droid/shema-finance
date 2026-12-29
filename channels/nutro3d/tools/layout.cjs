@@ -1,4 +1,4 @@
-// Сборка аватара, баннера и обложек из рендеров. node layout.js <папка рендеров> <папка вывода>
+// Сборка аватара, баннера и обложек из рендеров. node layout.cjs <папка рендеров> <папка вывода>
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const [R, O] = process.argv.slice(2);
 const img = n => 'data:image/png;base64,' + fs.readFileSync(path.join(R, n + '.png')).toString('base64');
@@ -18,7 +18,7 @@ const pages = {
     <div style="position:absolute;left:975px;top:560px;width:960px">
       <div class="h" style="font-size:186px;white-space:nowrap">НУТРО <span class="t">3D</span></div>
       <div style="font-size:44px;white-space:nowrap;font-weight:700;line-height:1.2;margin-top:26px">Что происходит внутри тебя прямо сейчас</div>
-      <div style="font-size:36px;font-weight:600;color:#9cc9d6;margin-top:22px">Анатомия за 40 секунд</div></div>`],
+      <div style="font-size:36px;font-weight:600;color:#9cc9d6;margin-top:22px">3D-анатомия простыми словами</div></div>`],
 };
 const cover = (im, st, top, big, sub) => [1080, 1920, `${glow('50%', '42%')}${cells(1080, 1920, 20)}<img src="${img(im)}" style="${st};filter:${im === 'brain' ? 'brightness(1.55) saturate(1.45)' : 'brightness(1.15)'} drop-shadow(0 0 50px #19d3ea66)">
   <div class="bg" style="background:linear-gradient(#04121ce6 0,#04121c00 32%,#04121c00 56%,#04121ccc 78%)"></div>

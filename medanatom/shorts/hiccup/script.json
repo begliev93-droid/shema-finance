@@ -1,0 +1,197 @@
+{
+ "voice": "bm_george",
+ "speed": 1,
+ "lead": 0.85,
+ "tail": 0.35,
+ "lines": [
+  {
+   "id": "s00",
+   "text": "You're sitting quietly, minding your own business, and suddenly,",
+   "speed": 1,
+   "gap": 1.25,
+   "p": 9
+  },
+  {
+   "id": "s01",
+   "text": "Your body jerks, your throat snaps shut, and you can't stop it.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 0
+  },
+  {
+   "id": "s02",
+   "text": "A cough clears your throat. A sneeze clears your nose. But a hiccup seems completely pointless.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 0
+  },
+  {
+   "id": "s03",
+   "text": "So why do we still have it?",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 0
+  },
+  {
+   "id": "s04",
+   "text": "The answer may be hiding in your brainstem: a glitch, more than three hundred million years old.",
+   "speed": 1,
+   "gap": 1.0,
+   "p": 0
+  },
+  {
+   "id": "s05",
+   "text": "Here's a hiccup, in slow motion.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 1
+  },
+  {
+   "id": "s06",
+   "text": "Under your lungs sits a dome of muscle, called the diaphragm. Normally, it moves down smoothly, and pulls air in.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 1
+  },
+  {
+   "id": "s07",
+   "text": "But eat too fast, swallow air, or drink something fizzy, and you can irritate the nerves around it.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 1
+  },
+  {
+   "id": "s08",
+   "text": "Then the phrenic nerve fires, and your diaphragm jerks down, sucking in air at high speed.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 1
+  },
+  {
+   "id": "s09",
+   "text": "Just thirty-five milliseconds later, your vocal cords slam shut, like a trapdoor.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 1
+  },
+  {
+   "id": "s10",
+   "text": "That sudden stop is the hiccup sound.",
+   "speed": 1,
+   "gap": 1.0,
+   "p": 1
+  },
+  {
+   "id": "s11",
+   "text": "You can feel that door right now. Slowly, say: uh oh.",
+   "speed": 1,
+   "gap": 3.2,
+   "p": 2
+  },
+  {
+   "id": "s12",
+   "text": "Feel that tiny catch in the middle? That's your vocal cords, closing.",
+   "speed": 1,
+   "gap": 1.0,
+   "p": 2
+  },
+  {
+   "id": "s13",
+   "text": "But why would your brain breathe in, and slam the door, at the same time?",
+   "speed": 1,
+   "gap": 0.7,
+   "p": 3
+  },
+  {
+   "id": "s14",
+   "text": "Some scientists think the clue is a tadpole.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 3
+  },
+  {
+   "id": "s15",
+   "text": "A tadpole can have both gills and lungs. To use its gills, it sucks in water, and shuts the door to its lungs, so they don't flood.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 3
+  },
+  {
+   "id": "s16",
+   "text": "Water in. Door shut. Sound familiar?",
+   "speed": 1,
+   "gap": 0.8,
+   "p": 3
+  },
+  {
+   "id": "s17",
+   "text": "Our distant ancestors breathed both air and water, too. We lost the gills, but some of the old wiring may still be there.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 4
+  },
+  {
+   "id": "s18",
+   "text": "It's not proven. Another idea says hiccups help milk-drinking babies get rid of trapped air.",
+   "speed": 1,
+   "gap": 0.6,
+   "p": 4
+  },
+  {
+   "id": "s19",
+   "text": "And you started early. Babies hiccup in the womb, months before their first breath.",
+   "speed": 1,
+   "gap": 1.0,
+   "p": 4
+  },
+  {
+   "id": "s20",
+   "text": "So, do home remedies work?",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 5
+  },
+  {
+   "id": "s21",
+   "text": "Holding your breath raises the carbon dioxide in your blood, and that can quiet the reflex.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 5
+  },
+  {
+   "id": "s22",
+   "text": "Sipping cold water, or swallowing a spoonful of sugar, stimulates the vagus nerve in your throat, and that may break the loop.",
+   "speed": 1,
+   "gap": 0.5,
+   "p": 5
+  },
+  {
+   "id": "s23",
+   "text": "The evidence is thin, but plenty of people swear by them.",
+   "speed": 1,
+   "gap": 0.9,
+   "p": 5
+  },
+  {
+   "id": "s24",
+   "text": "Luckily, most hiccups vanish in minutes. Charles Osborne's lasted sixty-eight years.",
+   "speed": 1,
+   "gap": 0.7,
+   "p": 6
+  },
+  {
+   "id": "s25",
+   "text": "If yours last more than two days, see a doctor.",
+   "speed": 1,
+   "gap": 0.7,
+   "p": 6
+  },
+  {
+   "id": "s26",
+   "text": "So, what's the one trick that stops your hiccups? Tell me in the comments.",
+   "speed": 1,
+   "gap": 0.7,
+   "p": 6
+  }
+ ]
+}

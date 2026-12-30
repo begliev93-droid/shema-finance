@@ -1,0 +1,99 @@
+{
+ "voice": "am_puck",
+ "speed": 0.93,
+ "lead": 0.2,
+ "tail": 0.8,
+ "lines": [
+  {
+   "id": "s00",
+   "text": "Try to tickle yourself. Go on. Nothing, right? But if someone else does the exact same thing, it's torture.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 0
+  },
+  {
+   "id": "s01",
+   "text": "Same skin. Same touch. So who's ruining the joke? Your own brain.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 1
+  },
+  {
+   "id": "s02",
+   "text": "Let's test it. Slowly, drag one finger across your palm.",
+   "speed": 0.93,
+   "gap": 2.6,
+   "p": 2
+  },
+  {
+   "id": "s03",
+   "text": "Now get a friend to do it. Much more ticklish, isn't it?",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 3
+  },
+  {
+   "id": "s04",
+   "text": "Here's why. Low at the back of your head, sits the cerebellum. When you move, it seems to predict what you're about to feel.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 4
+  },
+  {
+   "id": "s05",
+   "text": "Your finger hasn't even landed, and your brain already knows. So it turns the feeling down.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 5
+  },
+  {
+   "id": "s06",
+   "text": "And that's useful. It helps you tell your own touch from someone else's. Like, say, a spider on your hand.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 6
+  },
+  {
+   "id": "s07",
+   "text": "But scientists found a way to cheat. They let people tickle their own palm, through a robot. When the robot copied them instantly, it felt weak. But with a delay of just a fifth of a second, it got more ticklish. The prediction didn't match anymore.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 7
+  },
+  {
+   "id": "s08",
+   "text": "By the way, there are two kinds of tickle. The light one, like a feather. And the deep one, that makes you scream with laughter.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 8
+  },
+  {
+   "id": "s09",
+   "text": "But that laugh doesn't mean you like it. In one study, people who didn't enjoy tickling smiled just as much as people who did. And when volunteers thought a machine was tickling them, they still laughed.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 9
+  },
+  {
+   "id": "s10",
+   "text": "Even rats giggle. Tickle them, and they make happy squeaks, too high for us to hear. But make them nervous, and the giggling stops.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 10
+  },
+  {
+   "id": "s11",
+   "text": "So that's the secret. You can't tickle yourself, because you can't surprise yourself.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 11
+  },
+  {
+   "id": "s12",
+   "text": "Now tell me. Where are you most ticklish? Feet, ribs, or neck?",
+   "speed": 0.93,
+   "gap": 0.4,
+   "p": 12
+  }
+ ]
+}

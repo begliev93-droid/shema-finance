@@ -1,6 +1,6 @@
 # Источники (alko)
 - Всасывание: около 20 % в желудке, 75–80 % в тонкой кишке, еда замедляет; расщепление в печени, ацетальдегид токсичен: https://pmc.ncbi.nlm.nih.gov/articles/PMC6527027 , https://pmc.ncbi.nlm.nih.gov/articles/PMC6826790
-- «Час, а то и два на бокал»: осторожная оценка. Бокал вина 150 мл ≈ 14 г спирта, обычная скорость распада порядка 7–10 г в час (расчёт, общие медицинские знания; скорость у людей разная).
+- «Сто граммов водки: от трёх до пяти часов»: расчёт. 100 мл водки 40 % ≈ 32 г спирта, обычная скорость распада порядка 7–10 г в час (общие медицинские знания) = примерно 3,2–4,5 часа. Скорость у людей разная.
 - Мозг (ГАМК, глутамат, мозжечок, лобная кора; часть данных на животных): https://pubmed.ncbi.nlm.nih.gov/15084654/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC6650461/
 - Сосуды кожи и остывание: https://health.clevelandclinic.org/having-a-cold-one-out-in-the-cold-5-safety-tips , https://pubmed.ncbi.nlm.nih.gov/6144116/
 - Вазопрессин, причины похмелья, пик при почти нулевом алкоголе в крови: NIAAA, https://pubs.niaaa.nih.gov/publications/hangoversfactsheet/hangover_fact_sheet.pdf , https://pmc.ncbi.nlm.nih.gov/articles/PMC6761819
@@ -8,4 +8,4 @@
 - Отравление, поза на боку, кофе и душ не помогают, алкоголь в крови растёт после последней порции: NIAAA, https://pubs.niaaa.nih.gov/publications/AlcoholOverdoseFactsheet/Overdosefact.pdf
 - Безопасной дозы нет: NIAAA, https://niaaa.nih.gov/health-professionals-communities/core-resource-on-alcohol/medical-complications-common-alcohol-related-concerns
 - Время на экране (22:00–07:00) и график сна — иллюстрация.
-- Модели: BodyParts3D, © The Database Center for Life Science, CC BY 4.0. Бокал и клетки печени — свои модели.
+- Модели: BodyParts3D, © The Database Center for Life Science, CC BY 4.0. Стакан, бутылка и клетки печени — свои модели.

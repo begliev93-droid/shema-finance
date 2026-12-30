@@ -64,5 +64,5 @@ const SH=()=>{const pr=.95;return[
 export function frame(t){LIST??=SH();let i=LIST.findLastIndex(s=>s[0]<=t);const go=j=>{g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none';g.shadowBlur=0;g.shadowOffsetY=0;LIST[j][1](t)},f=.22,fr=t-LIST[i][0];
  if(i&&fr<f){go(i-1);X.c1.getContext('2d').drawImage(cv,0,0);go(i);X.c2.getContext('2d').drawImage(cv,0,0);const q=ss(0,f,fr);g.globalAlpha=1;g.drawImage(X.c1,0,0);g.globalAlpha=q;const z=1+.05*(1-q);g.drawImage(X.c2,540-540*z,960-960*z,1080*z,1920*z);g.globalAlpha=1}else go(i);
  SUB(t);return cv.toDataURL('image/jpeg',.95)}
-export function thumb(v){LIST??=SH();if(v=='A'){bg(1,...BL);lookF([-1.0,.4,8.6],[0,-.05,0],26,-190);tipS(1,1);vig(.3);TX('It’s NOT',540,190,190);TX('the water',540,390,190,{c:AQC})}
- else{bg(1,...PL);look([-.4,.6,16.4],[.45,.55,0],26,-130);palmS(1,[1,1,1,1,1],{n:1});for(let i=0;i<5;i++)pulse(1,i,1);vig(.3);TX('Your NERVES',540,180,170,{c:cGO});TX('do this',540,360,170)}return cv.toDataURL('image/jpeg',.95)}
+export function thumb(v){LIST??=SH();if(v=='A'){bg(1,...BL);look([-.6,1.6,17.5],[.62,1.55,0],26,-250);palmS(1,[1,1,1,1,1],{rx:-.03});drops(1.2,.8);vig(.3);TX('Why do they',540,180,150);TX('WRINKLE?',540,350,205,{c:AQC})}
+ else{bg(1,...PL);look([-.4,.6,21],[.55,.62,0],26,-190);palmS(1,[1,1,1,1,1],{n:1});for(let i=0;i<5;i++)pulse(1,i,1);vig(.3);TX('Your NERVES',540,180,170,{c:cGO});TX('do this',540,345,170)}return cv.toDataURL('image/jpeg',.95)}

@@ -13,73 +13,108 @@
   },
   {
    "id": "s01",
-   "text": "For years, people blamed the diaphragm. The breathing muscle under your ribs. Not enough oxygen, they said.",
+   "text": "It's incredibly common. In one survey, about seven in ten runners had it within a year. Swimmers? Even more.",
    "speed": 0.93,
    "gap": 0.5,
    "p": 1
   },
   {
    "id": "s02",
-   "text": "But horse riders get it too. Even camel riders! And they're barely out of breath.",
+   "text": "So who's the culprit? Let's investigate.",
    "speed": 0.93,
    "gap": 0.7,
    "p": 1
   },
   {
    "id": "s03",
-   "text": "So look closer. Your belly has two thin, slippery layers. One lines the wall. One wraps your organs.",
+   "text": "Suspect number one. The diaphragm, the breathing muscle under your ribs. For years, people said it was running out of oxygen.",
    "speed": 0.93,
    "gap": 0.5,
    "p": 2
   },
   {
    "id": "s04",
-   "text": "With every step, your organs bounce. And the layers slide.",
+   "text": "But horse riders get it too. Even camel riders! And they're barely out of breath.",
    "speed": 0.93,
    "gap": 0.5,
    "p": 2
   },
   {
    "id": "s05",
-   "text": "Usually, you feel nothing. But the outer layer is full of pain nerves. Rub it the wrong way, and it stabs.",
+   "text": "Scientists even tested people in the middle of a stitch. Their breathing looked normal.",
    "speed": 0.93,
-   "gap": 0.4,
+   "gap": 0.7,
    "p": 2
   },
   {
    "id": "s06",
-   "text": "That's the best explanation so far. Not proven yet.",
+   "text": "Suspect number two. Your organs. They bounce with every step, and tug on the ligaments that hold them up.",
    "speed": 0.93,
-   "gap": 0.6,
-   "p": 2
+   "gap": 0.5,
+   "p": 3
   },
   {
    "id": "s07",
-   "text": "A big meal, or a sugary drink before a run, can make it worse. A full stomach may push the layers together.",
+   "text": "But remember the swimmers? In water, there's almost no bouncing. And it still hurts.",
    "speed": 0.93,
    "gap": 0.7,
    "p": 3
   },
   {
    "id": "s08",
-   "text": "So next time, slow down. Press where it hurts. Bend forward. And breathe out slowly, through tight lips.",
+   "text": "So look closer. Your belly has two thin, slippery layers. One lines the wall. One wraps your organs. When you move, they slide.",
    "speed": 0.93,
    "gap": 0.5,
    "p": 4
   },
   {
    "id": "s09",
-   "text": "It usually fades soon after you stop.",
+   "text": "Usually, you feel nothing. But the outer layer is full of pain nerves. Rub it the wrong way, and it stabs.",
    "speed": 0.93,
-   "gap": 0.7,
+   "gap": 0.6,
    "p": 4
   },
   {
    "id": "s10",
+   "text": "And here's a strange clue. Some people feel it in the tip of their shoulder. Part of that layer shares a nerve pathway with it.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 5
+  },
+  {
+   "id": "s11",
+   "text": "So that's the best explanation so far. Not proven yet.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 5
+  },
+  {
+   "id": "s12",
+   "text": "A big meal, or a sugary drink before a run, can make it worse. A full stomach may push the layers together. So give it about two hours.",
+   "speed": 0.93,
+   "gap": 0.7,
+   "p": 6
+  },
+  {
+   "id": "s13",
+   "text": "And if it hits anyway? Slow down. Press where it hurts. Bend forward. And breathe out slowly, through tight lips.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 7
+  },
+  {
+   "id": "s14",
+   "text": "It usually fades soon after you stop.",
+   "speed": 0.93,
+   "gap": 0.7,
+   "p": 7
+  },
+  {
+   "id": "s15",
    "text": "Now tell me. Which side gets you? Left, or right?",
    "speed": 0.93,
    "gap": 0.4,
-   "p": 5
+   "p": 8
   }
  ]
 }

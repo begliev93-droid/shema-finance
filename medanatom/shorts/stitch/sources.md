@@ -5,3 +5,5 @@
 - Тамақ/тәтті сусын, терең тыныс, басу, еңкею: https://health.clevelandclinic.org/why-do-i-sometimes-get-a-side-stitch-when-i-run · https://pubmed.ncbi.nlm.nih.gov/17067495/ . Тәсілдердің дәлелі шағын — сипаттамада айтылады.
 - «A full stomach MAY push the layers together» — болжам, сондықтан «may».
 - Тері, қаңқа, ағзалар: BodyParts3D, © The Database Center for Life Science, CC BY 4.0 (сипаттамада МІНДЕТТІ). Бауыр, екі ішперде, ат, түйе, бургер — өз модельдеріміз. Ат/түйе ойыншық стилінде.
+- 1:36 нұсқаға қосылғандар (Википедия, Morton & Callister 2000/2015 сілтемелерімен): ағым-көлем ілмегі шаншу кезінде қалыпты; ағзалар байламды тартады деген болжамға жүзу қарсы; иық ұшының ауырсынуы — диафрагма астындағы ішперде мен көкет жүйкесі; «7/10» — 965 адамдық сауалнамадағы жүгірушілер 69%.
+- «About two hours»: шолуда жиі айтылатын кеңес, дәлелденген емес: https://pubmed.ncbi.nlm.nih.gov/25178498/ · https://www.healthline.com/health/how-to-get-rid-of-a-stitch

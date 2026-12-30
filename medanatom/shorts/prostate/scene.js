@@ -68,4 +68,4 @@ export function frame(t){LIST??=SH();let i=LIST.findLastIndex(s=>s[0]<=t);const 
  if(i&&fr<f){go(i-1);X.c1.getContext('2d').drawImage(cv,0,0);go(i);X.c2.getContext('2d').drawImage(cv,0,0);const q=ss(0,f,fr);g.globalAlpha=1;g.drawImage(X.c1,0,0);g.globalAlpha=q;const z=1+.05*(1-q);g.drawImage(X.c2,540-540*z,960-960*z,1080*z,1920*z);g.globalAlpha=1}else go(i);
  SUB(t);return cv.toDataURL('image/jpeg',.95)}
 export function thumb(v){LIST??=SH();if(v=='A'){bg(1,...WM);LK([-1.6,.7,14.5],[0,0,1],0,.6);urP(1,{g:1,v:.75,th:.5,q:.75});const c=scr(V(0,D().yp,0));arrows(c,60,140,1,0,2,'#ffd76a');vig(.3);TX('1 IN 2 MEN',540,195,200,{c:cGO});TX('in their 50s',540,375,140)}
- else{bg(1,...NT);moon(1,220,690,125);P.stand();look([-9.5,1.4,23],[0,1.6,.2],30,-60);manP(1,{});pain(w3(V(0,-.55,.5)),210,1,'255,150,60');vig(.3);clock(1,540,215,135,1);TX('UP TO PEE AGAIN?',540,440,130,{c:cGO})}return cv.toDataURL('image/jpeg',.95)}
+ else{bg(1,...NT);moon(1,200,820,120);P.stand();look([-12,3,31],[0,3.0,.2],30,0);manP(1,{});pain(w3(V(0,-.55,.5)),210,1,'255,150,60');vig(.3);clock(1,540,215,135,1);TX('UP TO PEE AGAIN?',540,440,130,{c:cGO})}return cv.toDataURL('image/jpeg',.95)}

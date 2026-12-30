@@ -30,7 +30,7 @@ def ova():
     return f
 def put(n, f, k=.7): p, i, nn, _ = marching_cubes(nd.gaussian_filter(f.astype(np.float32), k), 0); out[n] = (p * h + np.array(lo), -nn, i); print(n, len(p)); return p
 T_ = tubes(); put('tube', T_); put('ova', ova()); put('full', body)
-lt = 1.95 - .10 * (np.abs(P[0]) - 2.0) ** 2; lb = -1.5 + 1.05 * np.maximum(np.abs(P[0]) - .7, 0) ** 1.05; put('lig', np.maximum(np.maximum(np.abs(P[2] + .10) - .045, np.maximum(P[1] - lt, lb - P[1])), np.maximum(np.abs(P[0]) - 3.0, .55 - np.abs(P[0]))) * .8, .6)
+lt = 1.95 - .10 * (np.abs(P[0]) - 2.0) ** 2; lb = -1.5 + 1.05 * np.maximum(np.abs(P[0]) - .7, 0) ** 1.05; put('lig', np.maximum(np.maximum(np.abs(P[2] + .10) - .045, np.maximum(P[1] - lt, lb - P[1])), np.maximum(np.abs(P[0]) - 3.0, -body - .35)) * .8, .6)
 cut = np.maximum(np.maximum(body, P[2]), -np.maximum(cav2, -P[2] - .42)); q = put('cut', cut, .55); at['cut'] = nd.map_coordinates(cav2, q.T, order=1)
 # --- шаш (T координаты: бас сүйегі x±.75, y 5.6–7.75, z −.9…1.3)
 h = .05; lo, hi = (-1.5, 3.9, -1.7), (1.5, 8.4, 1.9); P = grid(lo, hi, h)

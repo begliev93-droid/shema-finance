@@ -1,0 +1,106 @@
+{
+ "voice": "am_puck",
+ "speed": 0.93,
+ "lead": 0.2,
+ "tail": 0.8,
+ "lines": [
+  {
+   "id": "s00",
+   "text": "Put your hand over your heart. For about one in twelve thousand people, that's the wrong side.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 0
+  },
+  {
+   "id": "s01",
+   "text": "But first, a secret. Your heart isn't really on the left. It sits almost in the middle, with its tip pointing left.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 1
+  },
+  {
+   "id": "s02",
+   "text": "In some people, that tip points right. It's called dextrocardia.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 2
+  },
+  {
+   "id": "s03",
+   "text": "Sometimes, only the heart is flipped. But sometimes, everything is. The liver moves left. The stomach moves right. A whole body, in the mirror.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 3
+  },
+  {
+   "id": "s04",
+   "text": "So how does a body mix up left and right? It starts in the first weeks, when an embryo is smaller than a grain of rice.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 4
+  },
+  {
+   "id": "s05",
+   "text": "On it, there's a tiny pit, lined with spinning hairs. They push fluid to the left. And that little current tells the body, this side is left.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 5
+  },
+  {
+   "id": "s06",
+   "text": "In mouse embryos, scientists reversed that current. And the organs flipped.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 6
+  },
+  {
+   "id": "s07",
+   "text": "And if the hairs can't move at all? It's a coin toss. About half of people with that condition are mirrored.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 7
+  },
+  {
+   "id": "s08",
+   "text": "So, is it dangerous? If everything is flipped together, most people feel perfectly fine. Some only find out from an X-ray.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 8
+  },
+  {
+   "id": "s09",
+   "text": "But if it's only the heart, other heart defects are more likely. So doctors look closely.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 9
+  },
+  {
+   "id": "s10",
+   "text": "And a mirrored body can fool a doctor. Appendix pain usually ends up on the right. Here, it can be on the left. So if you're mirrored, tell every doctor you meet.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 10
+  },
+  {
+   "id": "s11",
+   "text": "Now, check yourself. Press your fingers under your left chest, and hold still.",
+   "speed": 0.93,
+   "gap": 2.6,
+   "p": 11
+  },
+  {
+   "id": "s12",
+   "text": "Feel a tap? That's the tip of your heart. Can't feel it? That's normal, too.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 12
+  },
+  {
+   "id": "s13",
+   "text": "So, tell me. Left, right, or no idea?",
+   "speed": 0.93,
+   "gap": 0.4,
+   "p": 13
+  }
+ ]
+}

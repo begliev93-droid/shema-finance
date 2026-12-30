@@ -17,11 +17,12 @@ cav2 = su(tri(P), np.hypot(P[0], np.maximum(np.maximum(-.3 - P[1] - 9, P[1] + .3
 def tubes():
     f = np.full(P[0].shape, 9., np.float32)
     for s in (1, -1):
-        c = [V3(1.05 * s, 1.72, 0), V3(1.65 * s, 2.10, -.02), V3(2.35 * s, 2.28, 0), V3(3.0 * s, 1.98, .06), V3(3.30 * s, 1.38, .14)]; r = [.20, .165, .18, .25, .36]
-        for i in range(4): f = su(f, cap(P, c[i], c[i + 1], r[i], r[i + 1]), .10)
-        d = V3(-.16 * s, -1, .22); d /= np.linalg.norm(d); u = np.cross(d, [0, 0, 1]); u /= np.linalg.norm(u); v = np.cross(d, u)
-        for k in range(11): a = k / 11 * 6.283; q = u * np.cos(a) + v * np.sin(a); p0 = c[4] + q * .24; f = su(f, cap(P, p0, p0 + d * .30 + q * .14, .12, .10), .05); f = su(f, cap(P, p0 + d * .30 + q * .14, p0 + d * (.52 + .10 * (k % 3)) + q * (.12 + .10 * (k % 2)), .10, .055), .05)
-        f = sub(f, cap(P, c[4] - d * .05, c[4] + d * .9, .14, .26), .06)
+        K = np.array([[1.05, 1.62, 0], [1.6, 2.02, -.02], [2.2, 2.22, 0], [2.75, 2.12, .04], [3.08, 1.78, .10], [3.14, 1.42, .14]]) * [s, 1, 1]; from scipy.interpolate import CubicSpline; C = CubicSpline(np.linspace(0, 1, 6), K); q = C(np.linspace(0, 1, 19)); rr = np.interp(np.linspace(0, 1, 19), [0, .35, .7, .9, 1], [.19, .15, .20, .27, .36])
+        for i in range(18): f = su(f, cap(P, q[i], q[i + 1], rr[i], rr[i + 1]), .06)
+        e = q[-1]; d = C(1, 1); d /= np.linalg.norm(d); u = np.cross(d, [0, 0, 1]); u /= np.linalg.norm(u); v = np.cross(d, u); N = 17
+        for k in range(N):   # шашақ: қысқа, жиі, сыртқа жайылған, толқынды
+            a = k / N * 6.283; w = u * np.cos(a) + v * np.sin(a); L = .30 + .07 * np.sin(k * 2.4); p0 = e + w * .30; p1 = p0 + d * L * .55 + w * .16; p2 = p1 + d * L * .35 + w * (.20 + .04 * np.cos(k * 1.7)); f = su(f, cap(P, p0, p1, .085, .078), .035); f = su(f, cap(P, p1, p2, .078, .070), .03)
+        f = sub(f, cap(P, e - d * .10, e + d * .7, .13, .42), .05)
     return f
 def ova():
     f = np.full(P[0].shape, 9., np.float32)

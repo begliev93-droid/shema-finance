@@ -1,0 +1,127 @@
+{
+ "voice": "am_puck",
+ "speed": 0.93,
+ "lead": 0.2,
+ "tail": 0.8,
+ "lines": [
+  {
+   "id": "s00",
+   "text": "Three a.m. He's up to pee. Again. The culprit? An organ about the size of a walnut, wrapped around the worst possible place.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 0
+  },
+  {
+   "id": "s01",
+   "text": "Meet the prostate. It makes part of the fluid that carries sperm. And the tube that drains your bladder, runs straight through the middle of it.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 1
+  },
+  {
+   "id": "s02",
+   "text": "Picture a straw, through a donut. Now, let the donut grow.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 2
+  },
+  {
+   "id": "s03",
+   "text": "In puberty, the prostate doubles in size. That's normal. But later in life, it often starts growing again.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 3
+  },
+  {
+   "id": "s04",
+   "text": "Why? Nobody has the full answer. But age, and hormones, seem to drive it.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 4
+  },
+  {
+   "id": "s05",
+   "text": "And here's the cruel part. It mostly grows in the zone right around the tube. So the tube gets squeezed.",
+   "speed": 0.93,
+   "gap": 0.7,
+   "p": 5
+  },
+  {
+   "text": "Try this. Open your mouth wide, and blow.",
+   "speed": 0.93,
+   "gap": 1.3,
+   "id": "s06",
+   "p": 6
+  },
+  {
+   "text": "Now, almost close your lips, and blow again.",
+   "speed": 0.93,
+   "gap": 1.4,
+   "id": "s07",
+   "p": 7
+  },
+  {
+   "text": "Feel how much harder you have to push?",
+   "speed": 0.93,
+   "gap": 0.7,
+   "id": "s08",
+   "p": 8
+  },
+  {
+   "id": "s09",
+   "text": "That's his bladder, every day. It pushes harder, and its wall gets thicker. It can even start squeezing before it's full. That's why he's up at three a.m.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 9
+  },
+  {
+   "id": "s10",
+   "text": "And over time, a tired bladder may stop emptying all the way. So he goes, and soon, he has to go again.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 10
+  },
+  {
+   "id": "s11",
+   "text": "He's not alone. In their fifties, about half of men have this growth. Past eighty, up to nine in ten.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 11
+  },
+  {
+   "id": "s12",
+   "text": "Now, breathe. This is not cancer. But the symptoms can look alike. So don't guess. Get checked.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 12
+  },
+  {
+   "id": "s13",
+   "text": "Watch out for some cold medicines. Decongestants can tighten the exit even more.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 13
+  },
+  {
+   "id": "s14",
+   "text": "The good news? Some pills relax the muscle. Others slowly shrink the gland. And drinking less before bed can help, too.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 14
+  },
+  {
+   "id": "s15",
+   "text": "But if you suddenly can't pee at all, that's an emergency. Don't wait for morning.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 15
+  },
+  {
+   "id": "s16",
+   "text": "So, be honest. How many times do you get up at night? Zero, one, or more?",
+   "speed": 0.93,
+   "gap": 0.4,
+   "p": 16
+  }
+ ]
+}

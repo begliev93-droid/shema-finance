@@ -1,0 +1,13 @@
+# Источники (pereed)
+- Желудок вмещает около 2–3 литров пищи: https://www.ncbi.nlm.nih.gov/books/NBK482334 ; расслабление стенки (аккомодация): https://pubmed.ncbi.nlm.nih.gov/34337824/
+- Растяжение → блуждающий нерв, гормон сытости CCK растёт через 10–15 минут; «20 минут» не точное правило: https://www.livescience.com/health/food-diet/does-it-really-take-20-minutes-to-realize-youre-full , https://pmc.ncbi.nlm.nih.gov/articles/PMC3471210
+- Разнообразие блюд увеличивает количество съеденного (сенсорно-специфическая сытость, Rolls): https://pure.psu.edu/en/publications/pleasantness-changes-and-food-intake-in-a-varied-four-course-meal/
+- Большая порция повышает давление в желудке, рефлюкс: https://www.health.harvard.edu/digital_first_content/gerd-diet-foods-to-avoid-to-reduce-acid-reflux ; ложиться не раньше чем через 3 часа: NIDDK, https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults/eating-diet-nutrition
+- Жирная еда выходит из желудка медленнее; кровоток к кишечнику выше 1,5–2 часа: https://pubmed.ncbi.nlm.nih.gov/10095388/ , https://doi.org/10.1136/gut.33.4.497 ; сердечный выброс после большой порции выше и дольше: https://pubmed.ncbi.nlm.nih.gov/1877363/
+- Сонливость: отток крови от мозга — миф, точная причина не установлена: https://www.sleepfoundation.org/physical-health/why-do-i-get-sleepy-after-eating , https://my.clevelandclinic.org/health/symptoms/food-coma
+- Алкоголь замедляет желудок (фондю, 20 человек): BMJ 2010, https://pmc.ncbi.nlm.nih.gov/articles/PMC3272707
+- Прогулка после еды: https://health.clevelandclinic.org/walking-after-eating
+- Очень тяжёлая еда и сердечный приступ (Lipovetzky 2004; AHA 2000): https://www.ima.org.il/MedicineIMAJ/Article.aspx?aId=2063 , https://www.sciencedaily.com/releases/2000/11/001120072759.htm
+- Признаки панкреатита: NIDDK, https://www.niddk.nih.gov/health-information/digestive-diseases/pancreatitis/symptoms-causes
+- Без отдельной ссылки (общие медицинские знания): желудок подпирает диафрагму, желчный пузырь сжимается после жирной еды, ферменты и инсулин поджелудочной.
+- Модели: BodyParts3D, © The Database Center for Life Science, CC BY 4.0. Стол и еда — свои модели.

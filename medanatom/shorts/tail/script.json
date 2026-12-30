@@ -1,0 +1,92 @@
+{
+ "voice": "am_puck",
+ "speed": 0.93,
+ "lead": 0.2,
+ "tail": 0.8,
+ "lines": [
+  {
+   "id": "s00",
+   "text": "You had a tail.",
+   "speed": 0.93,
+   "gap": 0.35,
+   "p": 0
+  },
+  {
+   "id": "s01",
+   "text": "A real one. And then, your own body destroyed it.",
+   "speed": 0.93,
+   "gap": 0.7,
+   "p": 0
+  },
+  {
+   "id": "s02",
+   "text": "Go back to about week four, inside your mother. You were smaller than a pea.",
+   "speed": 0.93,
+   "gap": 0.4,
+   "p": 1
+  },
+  {
+   "id": "s03",
+   "text": "And right here, you had a tail, with tiny segments, just like the rest of your spine.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 1
+  },
+  {
+   "id": "s04",
+   "text": "Then the order flips. Cells inside the tail start to self-destruct.",
+   "speed": 0.93,
+   "gap": 0.45,
+   "p": 1
+  },
+  {
+   "id": "s05",
+   "text": "And by about week eight, it's gone.",
+   "speed": 0.93,
+   "gap": 0.7,
+   "p": 1
+  },
+  {
+   "id": "s06",
+   "text": "Well, almost. Sit down, and lean back. You're pressing on what's left of it. Your tailbone.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 2
+  },
+  {
+   "id": "s07",
+   "text": "And it isn't useless. It anchors muscles that hold up your pelvic organs.",
+   "speed": 0.93,
+   "gap": 0.7,
+   "p": 2
+  },
+  {
+   "id": "s08",
+   "text": "So who took our tails away? About twenty-five million years ago, a tiny piece of DNA slipped into a gene that builds them.",
+   "speed": 0.93,
+   "gap": 0.45,
+   "p": 3
+  },
+  {
+   "id": "s09",
+   "text": "Scientists copied that change in mice. Some grew short tails. Some grew none.",
+   "speed": 0.93,
+   "gap": 0.7,
+   "p": 3
+  },
+  {
+   "id": "s10",
+   "text": "And very rarely, a baby is still born with a soft little tail. Usually just skin, fat and muscle. No bone.",
+   "speed": 0.93,
+   "gap": 0.7,
+   "p": 4
+  },
+  {
+   "id": "s11",
+   "text": "So be honest. If you could have kept yours, would you? Yes, or no?",
+   "speed": 0.93,
+   "gap": 0.4,
+   "p": 5
+  }
+ ]
+}

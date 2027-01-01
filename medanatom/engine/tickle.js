@@ -30,4 +30,4 @@ export async function tickle(){const[P,Wr,Ta]=await Promise.all([puff(),wrinkle(
  // --- мишық: ми діңінің артқы жағы алтын түспен жанады
  const cb={value:0};P.E.stem.material=SF('stm',{c:'#f0a6a8',r:.36,cc:.7,ss:'#ff7a8a',sk:.55,u:{uCb:cb}},'float k=smoothstep(.10,-.04,vL.z)*uCb;c=mix(c,vec3(1.,.62,.10),k*.85);c*=1.+k*.35;','uniform float uCb;');
  const rat=new THREE.Group();rat.add(Ta.mice[0]);Ta.mice[0].position.set(0,0,0);
- return{...P,pal,Wr,own,fr,fr2,fea,rob,spi,cb,rat,mouse:Ta.mice[0]}}
+ return{...P,hand,pal,Wr,own,fr,fr2,fea,rob,spi,cb,rat,mouse:Ta.mice[0]}}

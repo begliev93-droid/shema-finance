@@ -1,0 +1,106 @@
+{
+ "voice": "am_puck",
+ "speed": 0.93,
+ "lead": 0.2,
+ "tail": 0.8,
+ "lines": [
+  {
+   "id": "s00",
+   "text": "You hear your voice on a recording. And you think, no way. That's not me. Bad news. That's exactly you.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 0
+  },
+  {
+   "id": "s01",
+   "text": "So who have you been listening to, all your life? A private version. One that only you can hear.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 1
+  },
+  {
+   "id": "s02",
+   "text": "Try this. Say something out loud. Like, hello, it's me.",
+   "speed": 0.93,
+   "gap": 2.8,
+   "p": 2
+  },
+  {
+   "id": "s03",
+   "text": "Now plug both ears with your fingers, and say it again.",
+   "speed": 0.93,
+   "gap": 3.0,
+   "p": 3
+  },
+  {
+   "id": "s04",
+   "text": "Hear that? Louder. Deeper. Like you're inside a barrel.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 4
+  },
+  {
+   "id": "s05",
+   "text": "When you speak, your vocal folds buzz, more than a hundred times a second. And that buzz takes two roads to your ears.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 5
+  },
+  {
+   "id": "s06",
+   "text": "Road one is the air. Out of your mouth, into your ear, and onto the eardrum. That's the road everyone else hears.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 6
+  },
+  {
+   "id": "s07",
+   "text": "Road two is private. The buzz also travels through your skull, straight to the inner ear. And bone is great at carrying the deep notes.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 7
+  },
+  {
+   "id": "s08",
+   "text": "So inside your head, you sound like this. Rich, and deep.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 8
+  },
+  {
+   "id": "s09",
+   "text": "But a microphone only catches the air. So on a recording, you sound like this. Thin, and strange. Psychologists even gave that shock a name. Voice confrontation.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 9
+  },
+  {
+   "id": "s10",
+   "text": "Some headphones even use the secret road. They skip your ear canal, and buzz the bone instead.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 10
+  },
+  {
+   "id": "s11",
+   "text": "And here's the funny part. In one study, people rated voices, without knowing their own was hidden in the mix. They scored their own voice higher than other people did.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 11
+  },
+  {
+   "id": "s12",
+   "text": "So that voice you can't stand? It's still you. Just without the bone.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 12
+  },
+  {
+   "id": "s13",
+   "text": "Now be honest. Your recorded voice. Love it, hate it, or can't even listen?",
+   "speed": 0.93,
+   "gap": 0.4,
+   "p": 13
+  }
+ ]
+}

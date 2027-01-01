@@ -72,6 +72,6 @@ strike(S(11) + .2, .16, 1.0); i_ = W(11, 'inside') - .3; whoosh(i_, .5, .08); cl
 # --- сана
 rain(S(12), S(13) - .1, .020); pop(S(12) - .05, .12, 659); strike(W(12, 'see'), .20, .35); [tap(W(12, w) - .06, .16) for w in ('one', 'two', 'three', 'four', 'five')]; thunder(W(12, "that's") - .42, 1.8, .15); ring(W(12, "that's") - .1, (523, 659, 784), .06)
 # --- соңы
-rain(S(13), DUR - .2, .022); [pop(W(13, w) - .2, .15, f) for w, f in (('run', 659), ('watch', 523))]; [step(W(13, 'run') + .12 * k, .09) for k in range(4)]; strike(W(13, 'watch') + .05, .16, 1.3)
+rain(S(13), DUR - .2, .022); [pop(W(13, w) - .2, .15, f) for w, f in (('run', 659), ('watch', 523))]; [step(W(13, 'run') + .12 * k, .09) for k in range(4)]; strike(W(13, 'storm') - .05, .18, .9); strike(W(13, 'watch') + .05, .16, 1.3)
 src2 = open(D0 + '/../missing-tendon/sound.py').read(); tail_ = src2[src2.index('# --- әуен'):].replace("S(18) - 1 < x0 < S(22) - 1", "S(5) - 1 < x0 < S(8) - 1").replace('GB, GM = .62, .40', 'GB, GM = .62, .25')
 exec(tail_)

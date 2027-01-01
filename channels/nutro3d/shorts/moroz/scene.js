@@ -67,6 +67,6 @@ export function frame(t){LIST??=SH();let i=LIST.findLastIndex(s=>s[0]<=t);const 
  const f=.18,fr=t-LIST[i][0];if(i&&fr<f){go(i-1);const c=X.d??=Object.assign(document.createElement('canvas'),{width:1080,height:1920});c.getContext('2d').drawImage(cv,0,0);go(i);const e=X.e??=Object.assign(document.createElement('canvas'),{width:1080,height:1920});e.getContext('2d').drawImage(cv,0,0);g.globalAlpha=1;g.drawImage(c,0,0);g.globalAlpha=ss(0,f,fr);g.drawImage(e,0,0);g.globalAlpha=1}else go(i);
  caption(g,T.lines,t);return cv.toDataURL('image/jpeg',.94)}
 export function thumb(v){LIST??=SH();g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none';
- if(v=='A'){arm(1,{c:.85,fr:1,p:[-1.5,4.0,-5.6],q:[0,.1,.05]});snow(3,.9);rim(.7);text('МОРОЗ',540,200,230,CY);text('ПОЧЕМУ ТЕЛО БРОСАЕТ ПАЛЬЦЫ?',540,370,68,'#fff')}
+ if(v=='A'){arm(1,{c:.85,fr:1,p:[-1.5,4.0,-5.6],q:[0,.1,.05]});snow(3,.9);rim(.7);text('МОРОЗ',540,200,230,CY);text('ЗАБИРАЕТ ПАЛЬЦЫ',540,380,104,'#fff')}
  else{bod(1,{...BODY,t:1,tf:1.05,tg:.5,red:.9,heart:1,hb:.5,brain:1,bx:.3},[0,140,210],[0,137,0],undefined,undefined,0,{bc:'#7a2c18',bloom:.24,oy:-30});snow(3,1);text('ЗАМЕРЗАЕТ',540,190,160,CY);text('А ЕМУ ЖАРКО?',540,360,136,'#ff9a50')}
  return cv.toDataURL('image/jpeg',.95)}

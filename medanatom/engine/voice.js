@@ -27,4 +27,4 @@ export async function voice(){const[P,E]=await Promise.all([tickle(),loud()]);
  for(const s of[1,-1]){const b=ME(new THREE.CapsuleGeometry(.125,.16,12,30),hm);b.position.set(s*.80,6.50,.52);b.rotation.set(.3,0,s*.12);hp.add(b);const q=ME(new THREE.SphereGeometry(.09,26,18),hd);q.position.set(s*.90,6.50,.53);hp.add(q);hp.add(ME(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[.82,6.58,.50],[.90,6.86,.30],[.95,6.94,.08],[.93,6.72,-.18],[.86,6.50,-.45],[.55,6.42,-.86],[0,6.40,-1.0]].map(a=>V(a[0]*s,a[1],a[2]))),80,.048,14),hd))}P.man.add(hp);hp.visible=false;
  // екі «өз» қолы: оң/сол
  const hR=P.hand('#eeb096','#ff4a2a','#2fa8a0',-1),hL=P.hand('#eeb096','#ff4a2a','#2fa8a0',1);P.man.add(hR,hL);
- return{...P,E,pin,gl,inner,lar,lm,mic,hp,hR,hL}}
+ return{...P,EN:P.E,E,pin,gl,inner,lar,lm,mic,hp,hR,hL}}

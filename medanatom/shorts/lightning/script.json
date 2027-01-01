@@ -1,0 +1,106 @@
+{
+ "voice": "am_puck",
+ "speed": 0.93,
+ "lead": 0.2,
+ "tail": 0.8,
+ "lines": [
+  {
+   "id": "s00",
+   "text": "Lightning is five times hotter than the surface of the sun. And it just hit a person. So how do nine out of ten survive?",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 0
+  },
+  {
+   "id": "s01",
+   "text": "Because it's over in a flash. And much of the current can race over your skin, instead of through you.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 1
+  },
+  {
+   "id": "s02",
+   "text": "On the way, it turns your sweat into steam. Instantly.",
+   "speed": 0.93,
+   "gap": 0.5,
+   "p": 2
+  },
+  {
+   "id": "s03",
+   "text": "Then comes the thunder. And you're standing inside it. That shock wave can burst your eardrums.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 3
+  },
+  {
+   "id": "s04",
+   "text": "Now look at the skin. Within an hour, some people get this. A red fern. It's not a burn. Doctors still aren't sure what draws it. And in a day or two, it's gone.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 4
+  },
+  {
+   "id": "s05",
+   "text": "Your legs can turn cold and blue, and refuse to move. Usually, they wake up within a few hours.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 5
+  },
+  {
+   "id": "s06",
+   "text": "But the real danger is here. That giant shock can stop your heart. And the strange part? It often restarts on its own.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 6
+  },
+  {
+   "id": "s07",
+   "text": "Your breathing may not. The brain's breathing center is still knocked out. So without help, the heart can stop again.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 7
+  },
+  {
+   "id": "s08",
+   "text": "That's why CPR matters so much. And no, the person is not electrified. You can touch them safely.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 8
+  },
+  {
+   "id": "s09",
+   "text": "One park ranger was reportedly struck seven times. He survived them all.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 9
+  },
+  {
+   "id": "s10",
+   "text": "And lightning doesn't have to hit you. It can strike nearby, and reach you through the ground.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 10
+  },
+  {
+   "id": "s11",
+   "text": "So when you hear thunder, get inside. A house, or a car. Never under a tree.",
+   "speed": 0.93,
+   "gap": 0.6,
+   "p": 11
+  },
+  {
+   "id": "s12",
+   "text": "Next storm, try this. See the flash, and count until the thunder. One, two, three, four, five. That's about one mile away.",
+   "speed": 0.93,
+   "gap": 0.7,
+   "p": 12
+  },
+  {
+   "id": "s13",
+   "text": "So be honest. When a storm hits, do you run inside, or watch from the window?",
+   "speed": 0.93,
+   "gap": 0.4,
+   "p": 13
+  }
+ ]
+}

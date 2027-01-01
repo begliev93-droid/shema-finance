@@ -92,4 +92,4 @@ export function frame(t){LIST??=SH();let i=LIST.findLastIndex(s=>s[0]<=t);const 
  if(i&&fr<f){go(i-1);X.c1.getContext('2d').drawImage(cv,0,0);go(i);X.c2.getContext('2d').drawImage(cv,0,0);const q=ss(0,f,fr);g.globalAlpha=1;g.drawImage(X.c1,0,0);g.globalAlpha=q;const z=1+.05*(1-q);g.drawImage(X.c2,540-540*z,960-960*z,1080*z,1920*z);g.globalAlpha=1}else go(i);
  SUB(t);return cv.toDataURL('image/jpeg',.95)}
 export function thumb(v){LIST??=SH();if(v=='A'){bg(1,...PL);face(400,900,330,1,...YF,'shock');phone(790,1180,.82,1,{rot:.10});vig(.3);TX("THAT'S",540,190,170);TX('NOT MY VOICE!',540,370,150,{c:cRO})}
- else{bg(1,...NT);HF(.6,-110);man(1,{v:1,in:1});bone(1.2,1);R1.forEach(c=>road(c,1,1,AQ,'150,225,255'));inG(.9);vig(.3);TX('ONLY YOU',540,190,180,{c:cGO});TX('HEAR THIS VOICE',540,375,140)}return cv.toDataURL('image/jpeg',.95)}
+ else{bg(1,...NT);HF(.6,-110);man(1,{v:1,in:1});bone(1.2,1);inG(.9);vig(.3);TX('ONLY YOU',540,190,180,{c:cGO});TX('HEAR THIS VOICE',540,375,140)}return cv.toDataURL('image/jpeg',.95)}

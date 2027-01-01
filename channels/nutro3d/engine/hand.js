@@ -33,7 +33,7 @@ float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h
 float fb(vec3 p){return ns(p)*.5+ns(p*2.03+3.1)*.28+ns(p*4.1+7.7)*.22;}
 float wor(vec3 x){vec3 i=floor(x),f=fract(x);float m=1.;for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++)for(int c=-1;c<=1;c++){vec3 g=vec3(a,b,c),o=vec3(h(i+g),h(i+g+19.3),h(i+g+41.7));m=min(m,length(g+o-f));}return m;}
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}`;
-const FS=`precision highp float;uniform float uIn,uTab,uX,uFr,uSl[5],uGf[5],uAct[5],uTk,uA,uDim,uT,uPulse;uniform float uPl,uRg;uniform vec3 uGc,cA,cB,cC;varying vec2 vS;varying vec3 vX;varying vec3 vP,vW,vN,vN0;varying vec2 vE;varying vec4 vL;varying vec3 vF;varying float vU;
+const FS=`precision highp float;uniform float uIn,uTab,uX,uFr,uSl[5],uGf[5],uAct[5],uTk,uA,uDim,uT,uPulse;uniform float uPl,uRg;uniform float uCold,uFro;uniform vec3 uGc,cA,cB,cC;varying vec2 vS;varying vec3 vX;varying vec3 vP,vW,vN,vN0;varying vec2 vE;varying vec4 vL;varying vec3 vF;varying float vU;
 ${NO}
 float arr(float a[5],float i){return i<.5?a[0]:i<1.5?a[1]:i<2.5?a[2]:i<3.5?a[3]:a[4];}
 const float NT=.0062;float nail(){float x=vF.x/(vF.z<.5?.0068:vF.z>3.5?.0046:.0054),s=vL.z-NT;float t=smoothstep(.0,.0006,-s+.0012-x*x*.0030)*smoothstep(.0,.0010,s+.0108-x*x*x*x*.0034);return t*smoothstep(1.,.93,abs(x))*smoothstep(.20,.45,vF.y);}
@@ -72,7 +72,9 @@ void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);bool inn=dot(n,v
 #ifdef PALM
  nc*=mix(.22,1.,smoothstep(.02,.35,cA.r));
 #endif
- al=mix(al,nc,nl);float ng=nail();al*=1.-.45*smoothstep(.0,.5,ng)*(1.-smoothstep(.5,1.,ng));wet=mix(.30,.75,nl);
+ al=mix(al,nc,nl);
+ {float cw=smoothstep(mix(-.11,.26,uCold)+.05,mix(-.11,.26,uCold)-.05,p.z)*step(.001,uCold),m1=fb(p*55.);al=mix(al,mix(vec3(.40,.36,.50),vec3(.56,.53,.60),m1),cw*.72);al=mix(al,vec3(.30,.27,.42),nl*cw*.8);float fr=smoothstep(.62-.5*uFro,.80-.3*uFro,ns(p*420.)*.55+ns(p*1500.)*.25+.35*smoothstep(.02,-.085,p.z))*uFro*(1.-.7*nl);al=mix(al,vec3(.86,.92,1.),fr*.85);}
+ float ng=nail();al*=1.-.45*smoothstep(.0,.5,ng)*(1.-smoothstep(.5,1.,ng));wet=mix(.30,.75,nl);
 #ifdef PALM
  if(dors<.2){float pf=smoothstep(.2,-.3,dors);al=mix(al,al*vec3(.80,.55,.50),.75*min(lines(p),1.)*pf*step(-.004,p.z));float fa=smoothstep(.07,.11,p.z)*pf;al=mix(al,cA*1.10,fa*.45);float vv=ns(vec3(p.x*95.+fb(p*40.)*2.4,p.z*16.,3.));al=mix(al,al*vec3(.66,.80,.98),fa*.42*pow(1.-abs(vv*2.-1.),7.));al=mix(al,al*1.16+vec3(.03,.025,.02),rg*min(uPl*700.,1.)*.55);}
  gl+=uGc*uRg*rg*.55;
@@ -116,7 +118,7 @@ void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);bool inn=dot(n,v
 #endif
  gl_FragColor=vec4(c,al_);}`;
 export async function hand(file='hand'){const PM=file=='palm',M=await(await fetch(`/models/${file}.json`)).json(),B=await(await fetch(`/models/${file}.bin`)).arrayBuffer(),F=M.rig,v3=a=>new THREE.Vector3(...a);
- const U={J:{value:F.flatMap(f=>f.j.map(v3))},D:{value:F.flatMap(f=>f.dir.map(v3))},X:{value:F.map(f=>v3(f.axis))},X0:{value:F.map(f=>v3(f.axis))},uPl:{value:0},uRg:{value:0},Tp:{value:F.map(f=>v3(f.tip))},An:{value:Array(15).fill(0)},uWr:{value:0},uSl:{value:Array(5).fill(0)},uGf:{value:Array(5).fill(0)},uAct:{value:Array(5).fill(0)},uGc:{value:new THREE.Color(1,.12,.06)},uT:{value:0}};
+ const U={J:{value:F.flatMap(f=>f.j.map(v3))},D:{value:F.flatMap(f=>f.dir.map(v3))},X:{value:F.map(f=>v3(f.axis))},X0:{value:F.map(f=>v3(f.axis))},uPl:{value:0},uRg:{value:0},Tp:{value:F.map(f=>v3(f.tip))},An:{value:Array(15).fill(0)},uWr:{value:0},uSl:{value:Array(5).fill(0)},uGf:{value:Array(5).fill(0)},uAct:{value:Array(5).fill(0)},uGc:{value:new THREE.Color(1,.12,.06)},uT:{value:0},uCold:{value:0},uFro:{value:0}};
  const col={skin:[0,'#a26a52','#895341','#9d5143'],bones:[1,'#94805a','#786340','#fff'],edc:[2,'#8e2119','#5a0f0d','#a39a86'],ei:[2,'#8e2119','#5a0f0d','#a39a86'],edm:[2,'#8e2119','#5a0f0d','#a39a86'],others:[2,'#7c1d17','#4e0d0c','#8f8672'],deep:[2,'#6e1a16','#430b0b','#857b68'],veins:[3,'#3b3a5e','#2a2744','#fff'],band:[3,'#b3aa94','#8c8069','#fff'],pl:[2,'#97231b','#64120f','#c2b79c'],ret:[3,'#a89f8c','#7f7565','#fff'],fcr:[2,'#8a201a','#560f0d','#a0967f'],fcu:[2,'#85201a','#520f0d','#9a907a'],fds:[2,'#7c1d17','#4e0d0c','#9a917c'],fpl:[2,'#7c1d17','#4e0d0c','#8f8672'],thenar:[2,'#8a221b','#58110f','#8f8672'],art:[3,'#a3170f','#6d0c08','#fff'],hum:[1,'#94805a','#786340','#fff']};
  if(PM)col.skin=[0,'#a9806c','#946854','#a06556'];const mat=k=>{const[K,a,b,c]=col[k],C=x=>({value:new THREE.Color(x)});return new THREE.ShaderMaterial({vertexShader:(PM?'#define PALM\n':'')+(K?'':'#define SKIN\n')+VS,fragmentShader:(PM?'#define PALM\n':'')+`#define KIND ${K}\n`+FS,side:THREE.DoubleSide,transparent:k==='skin',uniforms:{...U,cA:C(a),cB:C(b),cC:C(c),uX:{value:0},uFr:{value:{edc:.118,ei:.052,edm:.10,others:.115,deep:.13,pl:.185,fcr:.095,fcu:.085,fds:.115,fpl:.11,thenar:-.3}[k]??0},uTk:{value:0},uA:{value:1},uGc:{value:new THREE.Color(1,.12,.06)},uDim:{value:1},uPulse:{value:0},uTab:{value:k==='skin'?1:0},uIn:{value:k==='deep'?1:0},uGf:{value:Array(5).fill(0)},uAct:{value:Array(5).fill(0)},uSl:{value:Array(5).fill(0)}}})};
  const by={},root=new THREE.Group(),add=(k,G)=>{const m=new THREE.Mesh(G,mat(k));m.name=k;m.frustumCulled=false;by[k]=m;root.add(m);return m};

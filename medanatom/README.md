@@ -35,3 +35,18 @@ node engine/render.mjs <slug> --workers 4              # video.mp4
 3. What happens inside your chest when you panic?
 4. What happens inside your body when you stand up too fast?
 5. Why does your heart skip a beat?
+
+## Күнделікті алгоритм (күніне 6 ролик, 90–120 с, дауысты өзіміз жасаймыз)
+Мақсат — YouTube монетизация шегі. 6 роликтің тақырыбы, форматы, дауысы, түсі бөлек болсын (анатомия, патология, миф, алғашқы көмек, «өзің жасап көр»).
+1. Сценарий: `batches/<күн>.txt` → `engine/mkscript.py`; әр ролик: хук → не болады → дәлел → пайдалы кеңес → оңай сұрақ (пікірге). Фактіні іздеп тексеру.
+2. Дауыс: `engine/voices.sh` (Kokoro, әр роликке бөлек дауыс) → `engine/check_voice.py`.
+3. Көрініс: `shorts/<slug>/scene.js` — `engine/kit.js` (ортақ құралдар) + `engine/body.js` (рентген-адам, ағзалар, `fixSkin`/`cutFor` — иілген қалыпта жыртылған теріні алады).
+4. Тексеру: `SL=<slug> bash engine/w.sh <баған> <ен> <ат.jpg> <уақыттар>`; кадр бір қарағанда түсінікті болсын. Дайын болса `touch out/<slug>/scene.ok` және `out/queue.txt`-ке жазу.
+5. Рендер: `engine/queue.sh` (18 бөлік × 3 ағын, ролигіне шамамен 10–15 мин).
+6. Дыбыс: `shorts/<slug>/sound.py` — `engine/sfx.py` (барлық эффект + `music()`), `engine/snd.sh <slug…>`.
+7. Жинау: `engine/finish.sh <slug…>` (рендер біткенін күтіп, `final.sh` жібереді) → LUFS, кадр саны, қара кадр, телефондағы сөз, sheet.jpg-ді көзбен қарау.
+8. Превью A/B, youtube.txt, sources.md → қолданушыға беру → commit, push.
+9. Әр 3 күн сайын YouTube аналитикасын (қарау, ұстау %, жазылу) қолданушыдан алып, келесі топтың тақырыбын соған қарай таңдау.
+
+Топ 1 (2027-01-02): brain-freeze, knee-jerk, kidney-stone, swallowed-gum, stroke-signs, broken-bone.
+Бос тақырыптар: химеризм, бас айналу, ұйқыда селк ету, қорқыныш/адреналин, іш шұрылдауы, ащы бұрыш, тұншығу, бір түн ұйқысыз, есінеу жұғады, аяқ ұйып қалу, ұйқы параличі, фантом қол, үнсіз инфаркт, жұмыртқа жасушасының жолы, эндометриоз, зәр ұстау.

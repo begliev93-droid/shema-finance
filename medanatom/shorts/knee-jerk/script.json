@@ -1,0 +1,92 @@
+{
+ "voice": "af_heart",
+ "speed": 0.95,
+ "lead": 0.2,
+ "tail": 0.9,
+ "lines": [
+  {
+   "id": "s00",
+   "text": "Somebody taps your knee, and your leg kicks. You didn't decide that. Your brain didn't, either. It found out after it happened.",
+   "speed": 0.95,
+   "gap": 0.6,
+   "p": 0
+  },
+  {
+   "id": "s01",
+   "text": "Here's the trick. Right below your kneecap, there's a thick tendon. One tap pulls on it, and your thigh muscle gets stretched. Just a tiny bit.",
+   "speed": 0.95,
+   "gap": 0.5,
+   "p": 1
+  },
+  {
+   "id": "s02",
+   "text": "Inside that muscle, sensors are wrapped around the fibers, like little springs. They feel the stretch, and fire.",
+   "speed": 0.95,
+   "gap": 0.5,
+   "p": 2
+  },
+  {
+   "id": "s03",
+   "text": "The signal races up your leg, and into your spinal cord. And there, instead of calling the brain, it makes one single jump. One nerve cell, straight to the next.",
+   "speed": 0.95,
+   "gap": 0.6,
+   "p": 3
+  },
+  {
+   "id": "s04",
+   "text": "The order comes back down: kick! In about twenty milliseconds, the muscle is already firing. A blink takes at least five times longer.",
+   "speed": 0.95,
+   "gap": 0.5,
+   "p": 4
+  },
+  {
+   "id": "s05",
+   "text": "At the same moment, another message tells the muscle behind your thigh to let go. Otherwise, the two would fight.",
+   "speed": 0.95,
+   "gap": 0.5,
+   "p": 5
+  },
+  {
+   "id": "s06",
+   "text": "So why do we have this? Because it helps keep you standing. When your knee starts to buckle, this loop catches you before you even notice.",
+   "speed": 0.95,
+   "gap": 0.6,
+   "p": 6
+  },
+  {
+   "id": "s07",
+   "text": "And that's why doctors tap. No kick can mean a damaged nerve. A wild one can mean trouble in the brain or spinal cord.",
+   "speed": 0.95,
+   "gap": 0.5,
+   "p": 7
+  },
+  {
+   "id": "s08",
+   "text": "But some healthy people barely kick at all. So doctors use a secret weapon. Want to try it?",
+   "speed": 0.95,
+   "gap": 0.5,
+   "p": 8
+  },
+  {
+   "id": "s09",
+   "text": "Sit up high, with your legs hanging. Hook your fingers together, and pull hard. Now have a friend tap just below your kneecap. Gently.",
+   "speed": 0.95,
+   "gap": 0.9,
+   "p": 9
+  },
+  {
+   "id": "s10",
+   "text": "Often, the kick gets bigger. Pulling with your hands turns up the volume in your legs.",
+   "speed": 0.95,
+   "gap": 0.5,
+   "p": 10
+  },
+  {
+   "id": "s11",
+   "text": "So tell me. Did your leg kick, or did nothing happen?",
+   "speed": 0.95,
+   "gap": 0.5,
+   "p": 11
+  }
+ ]
+}

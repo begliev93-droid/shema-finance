@@ -1,0 +1,92 @@
+{
+ "voice": "am_fenrir",
+ "speed": 0.92,
+ "lead": 0.2,
+ "tail": 0.9,
+ "lines": [
+  {
+   "id": "s00",
+   "text": "You swallowed your gum. And somebody told you it'll stay in there for seven years. So let's follow it.",
+   "speed": 0.92,
+   "gap": 0.6,
+   "p": 0
+  },
+  {
+   "id": "s01",
+   "text": "Down the hatch. A ring of muscle squeezes behind it, and a few seconds later, splash. It lands in your stomach.",
+   "speed": 0.92,
+   "gap": 0.5,
+   "p": 1
+  },
+  {
+   "id": "s02",
+   "text": "Now the acid attacks. The sugar? Gone. The flavor? Gone. The softeners? Gone.",
+   "speed": 0.92,
+   "gap": 0.5,
+   "p": 2
+  },
+  {
+   "id": "s03",
+   "text": "But one part just sits there, laughing. The gum base. It's a kind of rubber, and your body has no tool to cut it.",
+   "speed": 0.92,
+   "gap": 0.6,
+   "p": 3
+  },
+  {
+   "id": "s04",
+   "text": "So is it stuck? Nope. Lots of things you eat can't be fully digested. Corn skins. Seeds. Fiber. And your gut has one answer for all of them. Just push it out.",
+   "speed": 0.92,
+   "gap": 0.6,
+   "p": 4
+  },
+  {
+   "id": "s05",
+   "text": "When your stomach is empty, it runs a cleaning wave. A strong squeeze, every hour and a half or so. Some of that hungry growling? That's the broom.",
+   "speed": 0.92,
+   "gap": 0.5,
+   "p": 5
+  },
+  {
+   "id": "s06",
+   "text": "So out goes the gum, into about six meters of small intestine. Twisting, turning, around every bend. Then, the large intestine. And then... well. You know.",
+   "speed": 0.92,
+   "gap": 0.7,
+   "p": 6
+  },
+  {
+   "id": "s07",
+   "text": "And it never sticks to the walls on the way. Your gut is coated with slippery mucus, and everything keeps sliding.",
+   "speed": 0.92,
+   "gap": 0.5,
+   "p": 7
+  },
+  {
+   "id": "s08",
+   "text": "The whole trip usually takes a few days. Not seven years.",
+   "speed": 0.92,
+   "gap": 0.5,
+   "p": 8
+  },
+  {
+   "id": "s09",
+   "text": "But don't make it a habit. In rare cases, children who swallowed gum all the time ended up with a sticky lump, and a blocked gut. One lump even had coins in it.",
+   "speed": 0.92,
+   "gap": 0.6,
+   "p": 9
+  },
+  {
+   "id": "s10",
+   "text": "So, once, by accident? Relax. Every day? Please, use the bin. And if there's belly pain and vomiting, see a doctor.",
+   "speed": 0.92,
+   "gap": 0.5,
+   "p": 10
+  },
+  {
+   "id": "s11",
+   "text": "Now confess. Have you ever swallowed your gum? Never, once, or every single time?",
+   "speed": 0.92,
+   "gap": 0.5,
+   "p": 11
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "voice": "bm_george",
+ "speed": 0.96,
+ "lead": 0.2,
+ "tail": 0.9,
+ "lines": [
+  {
+   "id": "s00",
+   "text": "This is smaller than a grain of rice. And it can bring a grown adult to their knees.",
+   "speed": 0.96,
+   "gap": 0.6,
+   "p": 0
+  },
+  {
+   "id": "s01",
+   "text": "It's a kidney stone. About one in ten people will get one.",
+   "speed": 0.96,
+   "gap": 0.5,
+   "p": 1
+  },
+  {
+   "id": "s02",
+   "text": "It starts quietly. Your kidneys filter your blood all day, and wash the waste into urine. But when there isn't enough water, the minerals get crowded.",
+   "speed": 0.96,
+   "gap": 0.5,
+   "p": 2
+  },
+  {
+   "id": "s03",
+   "text": "Two crystals stick together. Then ten. Then thousands. Most are calcium oxalate, and up close, they can look like a ball of tiny blades.",
+   "speed": 0.96,
+   "gap": 0.6,
+   "p": 3
+  },
+  {
+   "id": "s04",
+   "text": "For months, you may feel nothing. A stone that just sits in the kidney often doesn't hurt.",
+   "speed": 0.96,
+   "gap": 0.5,
+   "p": 4
+  },
+  {
+   "id": "s05",
+   "text": "Then, it moves. It drops into this tube, the ureter, which is only a few millimeters wide. And it gets stuck.",
+   "speed": 0.96,
+   "gap": 0.6,
+   "p": 5
+  },
+  {
+   "id": "s06",
+   "text": "Urine backs up behind it. The tube swells. The kidney stretches. And the walls squeeze harder, and harder, trying to push it out.",
+   "speed": 0.96,
+   "gap": 0.5,
+   "p": 6
+  },
+  {
+   "id": "s07",
+   "text": "That's the pain. It's not so much the sharp edges. It's the pressure.",
+   "speed": 0.96,
+   "gap": 0.5,
+   "p": 7
+  },
+  {
+   "id": "s08",
+   "text": "It comes in waves, from your back down to your groin. People can't lie still. They pace, they curl up, and nothing helps.",
+   "speed": 0.96,
+   "gap": 0.6,
+   "p": 8
+  },
+  {
+   "id": "s09",
+   "text": "The good news? Most stones under five millimeters come out on their own. Bigger ones can be shattered with shock waves, or with a laser.",
+   "speed": 0.96,
+   "gap": 0.5,
+   "p": 9
+  },
+  {
+   "id": "s10",
+   "text": "But pain with a fever? Don't wait. That's an emergency.",
+   "speed": 0.96,
+   "gap": 0.6,
+   "p": 10
+  },
+  {
+   "id": "s11",
+   "text": "Want a quick check? Look at the color, next time you go. Pale yellow is good. Dark, like apple juice, means drink up.",
+   "speed": 0.96,
+   "gap": 0.5,
+   "p": 11
+  },
+  {
+   "id": "s12",
+   "text": "So be honest. How many glasses of water have you had today?",
+   "speed": 0.96,
+   "gap": 0.5,
+   "p": 12
+  }
+ ]
+}

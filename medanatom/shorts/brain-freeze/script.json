@@ -1,0 +1,99 @@
+{
+ "voice": "am_puck",
+ "speed": 0.91,
+ "lead": 0.2,
+ "tail": 0.9,
+ "lines": [
+  {
+   "id": "s00",
+   "text": "Eat ice cream too fast, and your forehead screams. But here's the weird part. Nothing is wrong with your forehead.",
+   "speed": 0.91,
+   "gap": 0.6,
+   "p": 0
+  },
+  {
+   "id": "s01",
+   "text": "And your brain isn't freezing, either. It can't even feel the cold.",
+   "speed": 0.91,
+   "gap": 0.5,
+   "p": 1
+  },
+  {
+   "id": "s02",
+   "text": "The trouble starts here, on the roof of your mouth. It's warm, it's thin, and it's packed with tiny blood vessels.",
+   "speed": 0.91,
+   "gap": 0.5,
+   "p": 2
+  },
+  {
+   "id": "s03",
+   "text": "Ice cream lands. The vessels clamp shut. Then they snap wide open, and warm blood rushes back in.",
+   "speed": 0.91,
+   "gap": 0.6,
+   "p": 3
+  },
+  {
+   "id": "s04",
+   "text": "The nerves around them sound the alarm. And that alarm travels up one big cable: the trigeminal nerve.",
+   "speed": 0.91,
+   "gap": 0.5,
+   "p": 4
+  },
+  {
+   "id": "s05",
+   "text": "But that same nerve also carries feeling from your forehead. So your brain gets the call, and blames the wrong address.",
+   "speed": 0.91,
+   "gap": 0.6,
+   "p": 5
+  },
+  {
+   "id": "s06",
+   "text": "Doctors call it referred pain. It's the same kind of mix-up that can make a heart attack hurt in your arm.",
+   "speed": 0.91,
+   "gap": 0.5,
+   "p": 6
+  },
+  {
+   "id": "s07",
+   "text": "And speed matters. In one study, eating ice cream in under five seconds doubled the odds, compared with taking thirty.",
+   "speed": 0.91,
+   "gap": 0.5,
+   "p": 7
+  },
+  {
+   "id": "s08",
+   "text": "You're not alone, by the way. In one survey of more than eight thousand teenagers, four out of ten had felt it. And if you get migraines, you may be an easier target, too.",
+   "speed": 0.91,
+   "gap": 0.5,
+   "p": 8
+  },
+  {
+   "id": "s09",
+   "text": "Now try this. Next time it hits, press your tongue flat against the roof of your mouth, and hold it there. Your tongue is a tiny heater, warming the exact spot that panicked.",
+   "speed": 0.91,
+   "gap": 0.6,
+   "p": 9
+  },
+  {
+   "id": "s10",
+   "text": "No luck? Sip something warm. Almost every brain freeze is gone within five minutes anyway.",
+   "speed": 0.91,
+   "gap": 0.5,
+   "p": 10
+  },
+  {
+   "id": "s11",
+   "text": "Its real name, by the way? Sphenopalatine ganglioneuralgia. Try saying that with a frozen tongue.",
+   "speed": 0.91,
+   "gap": 0.6,
+   "p": 11
+  },
+  {
+   "id": "s12",
+   "text": "So, what gets you every time? Ice cream, slushies, or cold water?",
+   "speed": 0.91,
+   "gap": 0.5,
+   "p": 12
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "voice": "bf_emma",
+ "speed": 0.94,
+ "lead": 0.2,
+ "tail": 0.9,
+ "lines": [
+  {
+   "id": "s00",
+   "text": "Smile. Raise both arms. Say one simple sentence. Those three things can save a life. Let me show you why.",
+   "speed": 0.94,
+   "gap": 0.6,
+   "p": 0
+  },
+  {
+   "id": "s01",
+   "text": "Your brain can't store oxygen. It lives from one heartbeat to the next.",
+   "speed": 0.94,
+   "gap": 0.5,
+   "p": 1
+  },
+  {
+   "id": "s02",
+   "text": "Then a clot floats up, and gets stuck, right here. Behind it, there's no blood, and no oxygen. That's a stroke. And almost nine out of ten strokes are blockages, just like this one.",
+   "speed": 0.94,
+   "gap": 0.6,
+   "p": 2
+  },
+  {
+   "id": "s03",
+   "text": "And every minute, almost two million brain cells die. Every single minute.",
+   "speed": 0.94,
+   "gap": 0.5,
+   "p": 3
+  },
+  {
+   "id": "s04",
+   "text": "But here's the trap. Often, it doesn't hurt. So people lie down, and wait for it to pass.",
+   "speed": 0.94,
+   "gap": 0.6,
+   "p": 4
+  },
+  {
+   "id": "s05",
+   "text": "Don't wait. Look for this. The face: one side droops when they smile. The arms: one drifts down. The speech: slurred, or strange. Sudden trouble with balance or vision counts, too.",
+   "speed": 0.94,
+   "gap": 0.6,
+   "p": 5
+  },
+  {
+   "id": "s06",
+   "text": "Notice something? It's often just one side. Each half of your brain runs the opposite half of your body. So a clot on the left, and the right arm falls.",
+   "speed": 0.94,
+   "gap": 0.5,
+   "p": 6
+  },
+  {
+   "id": "s07",
+   "text": "See even one sign? Call emergency services. Right now. And check the clock, because doctors will ask when it started.",
+   "speed": 0.94,
+   "gap": 0.6,
+   "p": 7
+  },
+  {
+   "id": "s08",
+   "text": "Why the rush? Around the clot, there's a ring of cells that are stunned, but still alive. They can be saved, if the blood comes back in time.",
+   "speed": 0.94,
+   "gap": 0.5,
+   "p": 8
+  },
+  {
+   "id": "s09",
+   "text": "Clot-busting drugs are generally given within the first four and a half hours. And for some big clots, doctors can go in through an artery, and pull the clot out.",
+   "speed": 0.94,
+   "gap": 0.5,
+   "p": 9
+  },
+  {
+   "id": "s10",
+   "text": "And if it all goes away after ten minutes? Still call. It can be a warning, before the big one.",
+   "speed": 0.94,
+   "gap": 0.6,
+   "p": 10
+  },
+  {
+   "id": "s11",
+   "text": "Face. Arms. Speech. Time. Teach it to one person you love. Who will it be?",
+   "speed": 0.94,
+   "gap": 0.5,
+   "p": 11
+  }
+ ]
+}

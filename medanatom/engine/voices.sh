@@ -1,0 +1,1 @@
+for s in "$@"; do v=$(python3 -c "import json;print(json.load(open(\"shorts/$s/script.json\"))[\"voice\"])"); mkdir -p out/$s; python3 engine/voice_para.py shorts/$s models/kokoro $v shorts/$s > out/$s/voice.log 2>&1; tail -1 out/$s/voice.log; done
